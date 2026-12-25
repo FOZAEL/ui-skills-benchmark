@@ -1,0 +1,13 @@
+services:
+  arena:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD to at least 12 characters}
+    expose:
+      - "3000"
+    volumes:
+      - arena-data:/data
+
+volumes:
+  arena-data:

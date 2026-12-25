@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Underhay Furniture</title>
+<meta name="description" content="Pay for your order and choose a delivery day.">
+
+
+
+<style>
+/* Light: the room by day. Dark: the same room with the lamp on. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --ink: #1b2431;
+  --ink-2: #4d5968;
+  --wall: #b4cadc;
+  --skirt: #d3e0ea;
+  --skirt-line: #8fa9be;
+  --tint: #e9f0f5;
+  --rule: #c3d0db;
+  --field: #ffffff;
+  --field-line: #7a8795;
+  --accent: #7b1e34;
+  --accent-hover: #621528;
+  --on-accent: #ffffff;
+  --accent-soft: #faf1f3;
+  --title: #7b1e34;
+  --focus: #1d5fa6;
+  --bad: #bf3a0b;
+  --good: #22603d;
+
+  --wool: #7b1e34;
+  --wool-hi: #913049;
+  --wool-lo: #571122;
+  --boucle: #6b7139;
+  --boucle-hi: #7f8649;
+  --boucle-lo: #4e532a;
+  --oak: #c8965a;
+  --oak-lo: #a37341;
+  --shade: #f2c94f;
+  --stem: #d5a836;
+  --frame: #f4f8fb;
+  --frame-line: #8fa9be;
+  --beyond: #8ba6bc;
+  --beyond-floor: #a9bfd0;
+  --shadow: rgba(27, 36, 49, .17);
+  --glow: 0;
+
+  --wrap: min(1200px, calc(100vw - 96px));
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131a24;
+  --ink: #edf1f5;
+  --ink-2: #a9b5c3;
+  --wall: #22324a;
+  --skirt: #2d4059;
+  --skirt-line: #0d131b;
+  --tint: #1c2634;
+  --rule: #38475a;
+  --field: #18212d;
+  --field-line: #6f7f93;
+  --accent: #f2cf72;
+  --accent-hover: #ffe09a;
+  --on-accent: #2a1e05;
+  --accent-soft: #262a30;
+  --title: #fdf2d6;
+  --focus: #9cc6f2;
+  --bad: #ff9a76;
+  --good: #9ad3ae;
+
+  --wool: #8f2c44;
+  --wool-hi: #a83d57;
+  --wool-lo: #611a2d;
+  --boucle: #6d733c;
+  --boucle-hi: #838a4e;
+  --boucle-lo: #484c27;
+  --oak: #b98a53;
+  --oak-lo: #8d6338;
+  --shade: #ffe7a6;
+  --stem: #caa03c;
+  --frame: #93a3b6;
+  --frame-line: #0d131b;
+  --beyond: #6d5f40;
+  --beyond-floor: #85744e;
+  --shadow: rgba(4, 8, 14, .5);
+  --glow: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 17px/1.5 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Room ------------------------------------------------------------ */
+.room { position: relative; isolation: isolate; }
+.wall {
+  position: absolute; z-index: -1; inset: 0 0 32px; overflow: hidden;
+  background: var(--wall);
+}
+.wall::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 17px;
+  background: var(--skirt); border-bottom: 2px solid var(--skirt-line);
+}
+.glow, .pool {
+  position: absolute; left: calc(50% - var(--wrap) * .1083);
+  opacity: var(--glow); pointer-events: none;
+}
+.glow {
+  z-index: 1; top: 146px; width: 1500px; height: 1500px; margin: -750px 0 0 -750px;
+  background: radial-gradient(circle closest-side,
+    rgba(255, 226, 158, .66) 0, rgba(255, 210, 128, .38) 13%,
+    rgba(255, 198, 112, .17) 38%, rgba(255, 190, 100, 0) 78%);
+}
+.pool {
+  z-index: -1; bottom: -58px; width: 1000px; height: 90px; margin-left: -500px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(255, 214, 134, .2), rgba(255, 214, 134, 0));
+}
+.lit .wall, .lit .glow, .lit .pool { transition: background-color .35s, opacity .35s; }
+
+.bar { display: flex; align-items: center; gap: 32px; height: 76px; }
+.brand { font-size: 27px; font-weight: 700; letter-spacing: -.035em; text-decoration: none; }
+.bar .help { margin-left: auto; }
+.bar a:not(.brand), .bar .help { font-size: 16px; }
+.theme {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  background: transparent; border: 1.5px solid currentColor; border-radius: 8px;
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.theme:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.theme svg { width: 14px; height: 18px; }
+html[data-theme="dark"] .day-only, html:not([data-theme="dark"]) .night-only { display: none; }
+
+.stage { position: relative; }
+.stage > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sign { position: absolute; top: 2px; left: 0; }
+.sign h1 {
+  margin-left: -4px; color: var(--title);
+  font-size: min(88px, 6.8vw); line-height: 1; font-weight: 600; letter-spacing: -.045em;
+  outline: none;
+}
+.sign p { margin-top: 8px; font-size: 18px; line-height: 1.3; }
+.lamp-switch {
+  position: absolute; left: 39.17%; top: 6%; width: 7.4%; height: 90%;
+  transform: translateX(-50%); padding: 0; border: 0; background: none; border-radius: 8px;
+}
+
+.labels { position: relative; height: 60px; margin-top: 10px; }
+.labels li { position: absolute; top: 0; font-size: 15px; line-height: 1.35; color: var(--ink-2); white-space: nowrap; }
+.labels b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.labels li:nth-child(1) { left: 0; }
+.labels li:nth-child(2) { left: 37.1%; }
+.labels li:nth-child(3) { left: 49.17%; }
+.labels li:nth-child(4) { left: 78.33%; }
+
+/* Layout ---------------------------------------------------------- */
+main {
+  display: grid; grid-template-columns: minmax(0, 1fr) 408px; column-gap: 96px;
+  align-items: start; padding: 44px 0 104px;
+}
+.step + .step { margin-top: 68px; }
+h2 { font-size: 31px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.lede { margin-top: 8px; color: var(--ink-2); max-width: 60ch; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.head p { font-size: 16px; color: var(--ink-2); }
+
+.fields { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px 16px; margin-top: 22px; }
+.w3 { grid-column: span 3; } .w4 { grid-column: span 4; } .w5 { grid-column: span 5; }
+.w6 { grid-column: span 6; } .w7 { grid-column: span 7; } .w12 { grid-column: span 12; }
+.label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 16px; line-height: 1.3; font-weight: 600; }
+.label span { font-weight: 400; color: var(--ink-2); }
+.hint { margin-top: 6px; font-size: 15px; line-height: 1.35; color: var(--ink-2); }
+.input {
+  display: block; width: 100%; height: 52px; padding: 0 14px;
+  background: var(--field); border: 1.5px solid var(--field-line); border-radius: 8px;
+  font-size: 18px;
+}
+textarea.input { height: 84px; padding: 12px 14px; line-height: 1.4; resize: vertical; }
+select.input {
+  appearance: none; padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%);
+  background-size: 6px 6px; background-position: right 21px top 22px, right 15px top 22px; background-repeat: no-repeat;
+}
+.input::placeholder { color: var(--ink-2); opacity: .85; }
+.input:hover { border-color: var(--ink); }
+.input:focus { outline: 3px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+.input[aria-invalid="true"] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.error { display: flex; gap: 6px; margin-top: 6px; font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--bad); }
+.error::before {
+  content: "!"; flex: none; width: 17px; height: 17px; margin-top: 2px; border-radius: 50%;
+  background: var(--bad); color: var(--page); font-size: 13px; line-height: 17px; text-align: center; font-weight: 700;
+}
+
+/* Choices --------------------------------------------------------- */
+.group { margin-top: 26px; }
+.group > legend { margin-bottom: 10px; font-size: 16px; font-weight: 600; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.choice {
+  position: relative; display: grid; grid-template-columns: 20px 1fr auto; column-gap: 12px; align-items: start;
+  padding: 15px 16px; border: 1.5px solid var(--field-line); border-radius: 8px;
+  background: var(--field); cursor: pointer; line-height: 1.35;
+}
+.choice:hover { border-color: var(--ink); }
+.choice input, .tick input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); cursor: inherit; }
+.choice input:focus-visible { outline: none; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.choice b { font-size: 18px; font-weight: 600; }
+.choice .cost { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.choice small { grid-column: 2 / -1; margin-top: 4px; font-size: 16px; color: var(--ink-2); }
+.tick { display: grid; grid-template-columns: 20px 1fr auto; column-gap: 12px; cursor: pointer; line-height: 1.4; }
+.tick .cost { font-weight: 600; }
+.tick small { grid-column: 2; font-size: 15px; color: var(--ink-2); }
+
+.week { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.weekdays { margin-bottom: 4px; font-size: 15px; color: var(--ink-2); text-align: center; }
+.date { position: relative; display: block; cursor: pointer; }
+.date input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.date span {
+  display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px;
+  border: 1.5px solid var(--field-line); border-radius: 8px; background: var(--field);
+  font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.date:hover span { border-color: var(--ink); }
+.date input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.date input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.date.full { cursor: not-allowed; }
+.date.full span { border-color: transparent; background: var(--tint); color: var(--ink-2); font-weight: 400; }
+.date.full s { text-decoration-thickness: 1.5px; }
+.date.full small { font-size: 15px; }
+.phone-note { margin-top: 22px; padding: 16px 18px; border-radius: 8px; background: var(--tint); }
+
+/* Doorway --------------------------------------------------------- */
+.fit { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; margin-top: 24px; align-items: start; }
+.fit-panel { border-radius: 12px; overflow: hidden; background: var(--wall); }
+.fit-panel svg { display: block; width: 100%; height: auto; }
+.fit-panel text { fill: var(--ink); font-size: 16px; font-weight: 600; text-anchor: middle; }
+.dim { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.width-label { display: flex; align-items: baseline; justify-content: space-between; font-size: 16px; font-weight: 600; }
+.width-label output { font-size: 44px; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.range {
+  appearance: none; display: block; width: 100%; height: 32px; margin: 12px 0 0; background: none; cursor: pointer; border-radius: 8px;
+  --track: linear-gradient(to right, var(--accent) var(--p, 40%), var(--rule) var(--p, 40%));
+}
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+.range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+.range::-webkit-slider-thumb {
+  appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%;
+  background: var(--accent); border: 4px solid var(--page); box-shadow: 0 0 0 1.5px var(--accent);
+}
+.range::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); border: 4px solid var(--page); box-shadow: 0 0 0 1.5px var(--accent);
+}
+.ends { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink-2); }
+.verdict { margin-top: 16px; min-height: 104px; line-height: 1.4; }
+.verdict b { display: block; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--good); }
+.verdict.tight b { color: var(--ink); }
+.verdict.no b { color: var(--bad); }
+.fit .field + .tick { margin-top: 14px; }
+.extras { display: grid; gap: 24px; margin-top: 30px; }
+
+/* Pay ------------------------------------------------------------- */
+.pay {
+  display: block; width: 100%; min-height: 62px; margin-top: 32px; padding: 12px 24px;
+  border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+  font-size: 21px; font-weight: 600; letter-spacing: -.01em;
+}
+.pay:hover { background: var(--accent-hover); }
+.pay:active { transform: translateY(1px); }
+.small { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 66ch; }
+.method { margin-top: 22px; }
+#form-error { margin-top: 18px; font-size: 16px; }
+
+/* Receipt --------------------------------------------------------- */
+.receipt { position: sticky; top: 24px; padding: 26px 28px 28px; border-radius: 12px; background: var(--tint); }
+.receipt h2 { font-size: 24px; }
+.receipt .head a { font-size: 16px; }
+.trip { margin-top: 20px; }
+.trip h3 { font-size: 16px; line-height: 1.35; font-weight: 600; }
+.trip ul { margin-top: 10px; display: grid; gap: 12px; }
+.item { display: grid; grid-template-columns: 44px 1fr auto; column-gap: 14px; align-items: center; line-height: 1.3; }
+.item svg { width: 44px; height: 44px; }
+.item small { display: block; font-size: 15px; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.code { margin-top: 20px; font-size: 16px; }
+.code summary { cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; list-style: none; width: fit-content; }
+.code summary::-webkit-details-marker { display: none; }
+.code div { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.code .input { height: 46px; font-size: 17px; }
+.code button { height: 46px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: transparent; font-weight: 600; }
+.code button:hover { background: var(--ink); color: var(--page); }
+.sums { margin-top: 18px; padding-top: 16px; border-top: 1.5px solid var(--rule); }
+.sums div { display: flex; justify-content: space-between; gap: 16px; }
+.sums div + div { margin-top: 5px; }
+.sums dd { font-variant-numeric: tabular-nums; }
+.sums .total { margin-top: 12px; align-items: baseline; font-weight: 600; font-size: 20px; }
+.sums .total dd { font-size: 38px; line-height: 1.1; letter-spacing: -.035em; }
+.sums .vat { font-size: 15px; color: var(--ink-2); margin-top: 0; }
+.sums .split { margin-top: 12px; }
+.sums .split + .split { margin-top: 5px; }
+.cut { margin-top: 18px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+/* Done ------------------------------------------------------------ */
+.done dl { margin-top: 28px; display: grid; gap: 22px; }
+.done dl div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; }
+.done dt { font-weight: 600; }
+.done > a { display: inline-block; margin-top: 36px; font-weight: 600; }
+
+footer { background: var(--tint); font-size: 16px; color: var(--ink-2); }
+footer .wrap { display: flex; justify-content: space-between; gap: 48px; padding: 34px 0 40px; }
+footer nav { display: flex; gap: 24px; }
+
+@media (max-height: 780px) { .receipt { position: static; } }
+@media (max-width: 1240px) {
+  main { column-gap: 48px; grid-template-columns: minmax(0, 1fr) 372px; }
+  .fit { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
+  .sign p { font-size: 15px; margin-top: 2px; }
+}
+@media (max-width: 1020px) {
+  :root { --wrap: calc(100vw - 40px); }
+  main { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .receipt { position: static; }
+  .sign { position: static; }
+  .sign h1 { font-size: 56px; margin-left: -2px; }
+  .sign p { margin-bottom: 20px; }
+  .lamp-switch, .glow { display: none; }
+  .labels { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .labels li { position: static; white-space: normal; }
+  footer .wrap { flex-direction: column; gap: 20px; }
+}
+@media (max-width: 640px) {
+  .bar { gap: 14px; flex-wrap: wrap; height: auto; padding: 14px 0 20px; }
+  .bar .help { order: 3; margin: 0; width: 100%; }
+  .theme { margin-left: auto; }
+  .fields > * { grid-column: 1 / -1; }
+  .pair, .trio, .fit, .done dl div { grid-template-columns: minmax(0, 1fr); }
+  .done dl div { gap: 2px; }
+  .head { flex-wrap: wrap; gap: 4px 24px; }
+  .date.full span { flex-direction: column; gap: 0; line-height: 1.1; }
+  .receipt { padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<style>/* Fonts packed in by the arena */
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:block;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style></head>
+<body>
+
+<!-- Every piece is drawn in centimetres, with 0 at floor level. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="sofa">
+      <path fill="var(--oak-lo)" d="M16-13h9l-2.5 13H18zM193-13h9l-2 13h-4.5z"/>
+      <rect x="12" y="-75" width="194" height="58" rx="9" fill="var(--wool-lo)"/>
+      <g fill="var(--wool)" stroke="var(--wool-lo)" stroke-width=".9">
+        <rect x="20" y="-78" width="59.3" height="42" rx="8"/>
+        <rect x="79.3" y="-78" width="59.4" height="42" rx="8"/>
+        <rect x="138.7" y="-78" width="59.3" height="42" rx="8"/>
+        <rect x="10" y="-28" width="198" height="16" rx="3"/>
+      </g>
+      <g fill="var(--wool-hi)" stroke="var(--wool-lo)" stroke-width=".9">
+        <rect x="21" y="-43" width="58.3" height="17" rx="5"/>
+        <rect x="79.3" y="-43" width="59.4" height="17" rx="5"/>
+        <rect x="138.7" y="-43" width="58.3" height="17" rx="5"/>
+      </g>
+      <g fill="var(--wool)" stroke="var(--wool-lo)" stroke-width=".9">
+        <rect x=".5" y="-61" width="23" height="49" rx="9"/>
+        <rect x="194.5" y="-61" width="23" height="49" rx="9"/>
+      </g>
+      <g fill="none" stroke="var(--wool-hi)" stroke-width="1.2" stroke-linecap="round">
+        <path d="M4-50q0-7.500 7.500-7.500h1q7.500 0 7.500 7.500M198-50q0-7.500 7.500-7.500h1q7.500 0 7.500 7.500"/>
+        <path d="M28-75h43M87.500-75h43M147-75h43"/>
+      </g>
+    </g>
+
+    <g id="lamp">
+      <rect x="-14" y="-2.400" width="28" height="2.400" rx="1.200" fill="var(--stem)"/>
+      <rect x="-1" y="-124" width="2" height="122.500" fill="var(--stem)"/>
+      <path d="M9-121v17" stroke="var(--stem)" stroke-width=".6"/>
+      <circle cx="9" cy="-103" r="1.500" fill="var(--stem)"/>
+      <path d="M-10.500-150h21q1 0 1.300 1L21-121.300q.4 1.300-1 1.300h-40q-1.400 0-1-1.300l9.200-27.700q.3-1 1.300-1z" fill="var(--shade)"/>
+      <path d="M-20.600-122.400h41.200" stroke="var(--stem)" stroke-width=".8"/>
+    </g>
+
+    <g id="table">
+      <path fill="var(--oak-lo)" d="M13-33h9l-3.500 33h-4zM88-33h9l-1.500 33h-4z"/>
+      <rect x="17" y="-15" width="76" height="2.600" fill="var(--oak-lo)"/>
+      <rect x="0" y="-36" width="110" height="4.200" rx="2.100" fill="var(--oak)"/>
+      <path d="M7-34.200h38M53-33.700h29M88-34.300h14" stroke="var(--oak-lo)" stroke-width=".5" stroke-linecap="round"/>
+    </g>
+
+    <g id="chair">
+      <rect x="9" y="-74" width="46" height="38" rx="9" fill="var(--boucle)" stroke="var(--boucle-lo)" stroke-width=".8"/>
+      <path d="M17-70.500h30" stroke="var(--boucle-hi)" stroke-width="1.200" stroke-linecap="round"/>
+      <rect x="4" y="-29" width="56" height="5" fill="var(--oak-lo)"/>
+      <rect x="8" y="-43" width="48" height="15" rx="5.500" fill="var(--boucle-hi)" stroke="var(--boucle-lo)" stroke-width=".8"/>
+      <path fill="var(--oak)" d="M2-55h5l-.6 55H3zM57-55h5l-1 55h-3.400z"/>
+      <rect x="0" y="-58" width="10" height="4" rx="2" fill="var(--oak)"/>
+      <rect x="54" y="-58" width="10" height="4" rx="2" fill="var(--oak)"/>
+    </g>
+
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h2M2 3h2" stroke="#fff" stroke-opacity=".24"/>
+      <path d="M1 2v2M3 0v2" stroke="#000" stroke-opacity=".22"/>
+    </pattern>
+    <pattern id="nub" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.500" cy="1.500" r="1.200" fill="#fff" fill-opacity=".24"/>
+      <circle cx="4.500" cy="4.500" r="1.300" fill="#000" fill-opacity=".2"/>
+      <circle cx="4.600" cy="1.400" r=".8" fill="#fff" fill-opacity=".14"/>
+    </pattern>
+    <!-- Fabric sample with pinked edges -->
+    <path id="pinked" d="M2 2l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2l2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2l-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2l-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2-2-2 2-2z"/>
+  </defs>
+</svg>
+
+<div class="room">
+  <div class="wall" aria-hidden="true"><div class="glow"></div></div>
+  <div class="pool" aria-hidden="true"></div>
+
+  <header class="bar wrap">
+    <a class="brand" href="#" aria-label="Underhay, home">Underhay</a>
+    <a href="#">Back to basket</a>
+    <p class="help">Need a hand? <a href="tel:+441174960182">0117 496 0182</a></p>
+    <button class="theme" type="button" data-lamp>
+      <svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 1h6l3 7H1zM7 8v8.500M3.500 17h7"/></svg>
+      <span class="day-only">Dark view</span><span class="night-only">Light view</span>
+    </button>
+  </header>
+
+  <div class="stage wrap">
+    <div class="sign">
+      <h1 id="title" tabindex="-1">Checkout</h1>
+      <p id="subtitle">Five pieces, drawn to scale.</p>
+    </div>
+    <svg viewBox="0 0 1200 304" role="img" aria-label="Your order standing in a room, drawn to scale: a burgundy three-seat sofa, a yellow floor lamp, a low oak table and two olive lounge chairs.">
+      <g fill="var(--shadow)">
+        <ellipse cx="196" cy="293" rx="194" ry="5"/>
+        <ellipse cx="470" cy="293" rx="32" ry="3.500"/>
+        <ellipse cx="689" cy="293" rx="96" ry="4"/>
+        <ellipse cx="997" cy="293" rx="62" ry="4"/>
+        <ellipse cx="1142" cy="293" rx="62" ry="4"/>
+      </g>
+      <use href="#sofa" transform="translate(0 292) scale(1.800)"/>
+      <use href="#lamp" transform="translate(470 292) scale(1.800)"/>
+      <use href="#table" transform="translate(590 292) scale(1.800)"/>
+      <use href="#chair" transform="translate(940 292) scale(1.800)"/>
+      <use href="#chair" transform="translate(1084.800 292) scale(1.800)"/>
+    </svg>
+    <button class="lamp-switch" type="button" data-lamp title="Switch the lamp"><span class="vh">Switch the lamp on or off, which changes between light and dark view</span></button>
+  </div>
+</div>
+
+<ul class="labels wrap">
+  <li><b>Ashcombe three-seat sofa</b>218 × 92 × 78 cm</li>
+  <li><b>Nib floor lamp</b>150 cm tall</li>
+  <li><b>Severn coffee table</b>110 × 60 × 36 cm</li>
+  <li><b>Two Wick lounge chairs</b>64 × 70 × 74 cm each</li>
+</ul>
+
+<main class="wrap">
+  <div>
+    <form id="checkout" novalidate>
+
+      <section class="step" aria-labelledby="h-contact">
+        <div class="head">
+          <h2 id="h-contact">Contact</h2>
+          <p>Signed in as Imogen Adeyemi. <a href="#">Not you?</a></p>
+        </div>
+        <div class="fields">
+          <div class="w7">
+            <label class="label" for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email" value="imogen.adeyemi@example.com" aria-describedby="email-hint" data-check="email">
+            <p class="hint" id="email-hint">For your receipt and delivery updates.</p>
+          </div>
+          <div class="w5">
+            <label class="label" for="phone">Mobile</label>
+            <input class="input" id="phone" type="tel" autocomplete="tel" value="07700 900142" aria-describedby="phone-hint" data-check="phone">
+            <p class="hint" id="phone-hint">The driver rings 30 minutes ahead.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-address">
+        <h2 id="h-address">Delivery address</h2>
+        <div class="fields">
+          <div class="w6">
+            <label class="label" for="name">Full name</label>
+            <input class="input" id="name" autocomplete="name" value="Imogen Adeyemi" data-check="required" data-msg="Enter the name of the person receiving the order.">
+          </div>
+          <div class="w6">
+            <label class="label" for="street">House number and street</label>
+            <input class="input" id="street" autocomplete="address-line1" value="18 Cotham Vale" data-check="required" data-msg="Enter a house number and street.">
+          </div>
+          <div class="w5">
+            <label class="label" for="flat">Flat or buzzer <span>Optional</span></label>
+            <input class="input" id="flat" autocomplete="address-line2" value="Flat 3, top buzzer">
+          </div>
+          <div class="w4">
+            <label class="label" for="town">Town or city</label>
+            <input class="input" id="town" autocomplete="address-level2" value="Bristol" data-check="required" data-msg="Enter a town or city.">
+          </div>
+          <div class="w3">
+            <label class="label" for="postcode">Postcode</label>
+            <input class="input" id="postcode" autocomplete="postal-code" value="BS6 6HR" data-check="postcode">
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-day">
+        <h2 id="h-day">Delivery day</h2>
+        <p class="lede">The lamp, table and chairs are in our warehouse now. Your sofa is made to order and takes about eight weeks.</p>
+
+        <fieldset class="group">
+          <legend class="vh">One trip or two</legend>
+          <div class="pair">
+            <label class="choice">
+              <input type="radio" name="trips" value="two" checked>
+              <b>Two trips</b><span class="cost">£75</span>
+              <small>Most of it in January, then the sofa in the week of 22 February.</small>
+            </label>
+            <label class="choice">
+              <input type="radio" name="trips" value="one">
+              <b>One trip</b><span class="cost">£45</span>
+              <small>Everything together in the week of 22 February.</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="january">
+          <fieldset class="group">
+            <legend>January delivery date</legend>
+            <div class="week weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="week">
+              <label class="date full"><input type="radio" name="day" disabled aria-label="Monday 4 January, full"><span><s>4</s><small>Full</small></span></label>
+              <label class="date full"><input type="radio" name="day" disabled aria-label="Tuesday 5 January, full"><span><s>5</s><small>Full</small></span></label>
+              <label class="date"><input type="radio" name="day" value="Wednesday 6 January" aria-label="Wednesday 6 January"><span>6</span></label>
+              <label class="date"><input type="radio" name="day" value="Thursday 7 January" aria-label="Thursday 7 January"><span>7</span></label>
+              <label class="date"><input type="radio" name="day" value="Friday 8 January" aria-label="Friday 8 January"><span>8</span></label>
+              <label class="date full"><input type="radio" name="day" disabled aria-label="Saturday 9 January, full"><span><s>9</s><small>Full</small></span></label>
+              <label class="date"><input type="radio" name="day" value="Monday 11 January" aria-label="Monday 11 January"><span>11</span></label>
+              <label class="date"><input type="radio" name="day" value="Tuesday 12 January" aria-label="Tuesday 12 January" checked><span>12</span></label>
+              <label class="date"><input type="radio" name="day" value="Wednesday 13 January" aria-label="Wednesday 13 January"><span>13</span></label>
+              <label class="date full"><input type="radio" name="day" disabled aria-label="Thursday 14 January, full"><span><s>14</s><small>Full</small></span></label>
+              <label class="date"><input type="radio" name="day" value="Friday 15 January" aria-label="Friday 15 January"><span>15</span></label>
+              <label class="date"><input type="radio" name="day" value="Saturday 16 January" aria-label="Saturday 16 January"><span>16</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Time of day</legend>
+            <div class="pair">
+              <label class="choice"><input type="radio" name="slot" value="8am to 12 noon" checked><b>Morning</b><span>8am to 12 noon</span></label>
+              <label class="choice"><input type="radio" name="slot" value="12 noon to 5pm"><b>Afternoon</b><span>12 noon to 5pm</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="phone-note" id="feb-note">We'll phone you once the sofa is finished, around 15 February, to agree the day.</p>
+      </section>
+
+      <section class="step" aria-labelledby="h-fit">
+        <h2 id="h-fit">Will it fit through the door?</h2>
+        <p class="lede">Measure your narrowest doorway from frame to frame, including the ones on the stairs. The sofa is the widest thing we'll carry.</p>
+        <div class="fit">
+          <div>
+            <label class="width-label" for="door">Narrowest doorway <output id="door-out" for="door">76 cm</output></label>
+            <input class="range" id="door" type="range" min="60" max="100" step="1" value="76" aria-valuetext="76 centimetres">
+            <div class="ends" aria-hidden="true"><span>60 cm</span><span>100 cm</span></div>
+            <p class="verdict" id="verdict" role="status"><b>It fits, with 10 cm to spare.</b> We tip the sofa on its back and take the feet off, which brings it down to 66 cm.</p>
+            <div class="field">
+              <label class="label" for="floor">Which floor are you on?</label>
+              <select class="input" id="floor">
+                <option>Ground floor</option>
+                <option>First floor</option>
+                <option selected>Second floor</option>
+                <option>Third floor or higher</option>
+              </select>
+            </div>
+            <label class="tick" id="lift-row"><input type="checkbox" id="lift"><span>There's a lift we can use</span></label>
+          </div>
+          <div class="fit-panel">
+            <svg viewBox="0 0 340 412" role="img" aria-label="The sofa, tipped on its back, standing in your doorway. Drawn to scale.">
+              <rect width="340" height="354" fill="var(--wall)"/>
+              <rect y="340" width="340" height="14" fill="var(--skirt)"/>
+              <rect y="354" width="340" height="58" fill="var(--tint)"/>
+              <rect y="353" width="340" height="1.500" fill="var(--skirt-line)"/>
+              <rect id="d-frame" y="77" height="277" fill="var(--frame)" stroke="var(--frame-line)"/>
+              <rect id="d-open" y="87" height="267" fill="var(--beyond)"/>
+              <rect id="d-floor" y="336" height="18" fill="var(--beyond-floor)"/>
+              <path id="d-dim" class="dim"/>
+              <text x="170" y="42" id="d-text">76 cm</text>
+              <!-- Sofa end-on, tipped back: 66 cm wide, 92 cm tall, feet off -->
+              <g stroke="var(--wool-lo)" stroke-width="1.500">
+                <rect x="125.500" y="319" width="89" height="35" rx="11" fill="var(--wool)"/>
+                <rect x="125.500" y="230" width="65" height="124" rx="13" fill="var(--wool-hi)"/>
+              </g>
+              <rect x="131.500" y="236" width="53" height="112" rx="8" fill="none" stroke="var(--wool)" stroke-width="1.500"/>
+              <path class="dim" d="M125.500 366v12M214.500 366v12M125.500 372h89"/>
+              <text x="170" y="398">Sofa, 66 cm</text>
+            </svg>
+          </div>
+        </div>
+        <div class="extras">
+          <label class="tick"><input type="checkbox" id="old-sofa"><span>Take my old sofa away</span><span class="cost">£40</span><small>We strip it for parts and recycle the rest. It needs to be empty and ready to lift.</small></label>
+          <div>
+            <label class="label" for="note">Note for the driver <span>Optional</span></label>
+            <textarea class="input" id="note" placeholder="For example, permit parking outside until 6pm"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-pay">
+        <h2 id="h-pay">Payment</h2>
+
+        <fieldset class="group">
+          <legend>How much to pay today</legend>
+          <div class="pair">
+            <label class="choice">
+              <input type="radio" name="amount" value="full" checked>
+              <b>All of it</b><span class="cost" id="c-full">£3,415</span>
+              <small>Nothing more to pay later.</small>
+            </label>
+            <label class="choice">
+              <input type="radio" name="amount" value="half">
+              <b>Half now</b><span class="cost" id="c-half">£1,707.50</span>
+              <small>The rest on 15 February, before the sofa arrives. No interest.</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>How to pay</legend>
+          <div class="trio">
+            <label class="choice"><input type="radio" name="method" value="card" checked><b>Card</b></label>
+            <label class="choice"><input type="radio" name="method" value="paypal"><b>PayPal</b></label>
+            <label class="choice"><input type="radio" name="method" value="bank"><b>Bank transfer</b></label>
+          </div>
+        </fieldset>
+
+        <div id="m-card">
+          <div class="fields">
+            <div class="w12">
+              <label class="label" for="card">Card number <span id="brand"></span></label>
+              <input class="input" id="card" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456" data-check="card">
+            </div>
+            <div class="w6">
+              <label class="label" for="cardname">Name on card</label>
+              <input class="input" id="cardname" autocomplete="cc-name" data-check="required" data-msg="Enter the name as it appears on the card.">
+            </div>
+            <div class="w3">
+              <label class="label" for="expiry">Expiry date</label>
+              <input class="input" id="expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" data-check="expiry">
+            </div>
+            <div class="w3">
+              <label class="label" for="cvc">Security code</label>
+              <input class="input" id="cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="3 or 4 digits" data-check="cvc">
+            </div>
+            <div class="w12">
+              <label class="tick"><input type="checkbox" id="same" checked><span>My billing address is the same as my delivery address</span></label>
+            </div>
+            <div class="w7 billing" hidden>
+              <label class="label" for="b-street">Billing address</label>
+              <input class="input" id="b-street" autocomplete="billing address-line1" data-check="required" data-msg="Enter a billing address.">
+            </div>
+            <div class="w5 billing" hidden>
+              <label class="label" for="b-post">Billing postcode</label>
+              <input class="input" id="b-post" autocomplete="billing postal-code" data-check="postcode">
+            </div>
+          </div>
+        </div>
+        <p class="phone-note" id="m-paypal" hidden>You'll approve the payment on PayPal's site, then come straight back here.</p>
+        <p class="phone-note" id="m-bank" hidden>We'll email our account details and hold your delivery day for three working days while the money arrives.</p>
+
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button class="pay" type="submit" id="pay">Pay £3,415</button>
+        <p class="small">By placing the order you agree to our <a href="#">terms of sale</a>. We never store card details.</p>
+      </section>
+    </form>
+
+    <section class="done" id="done" hidden aria-labelledby="h-done">
+      <h2 id="h-done">What happens next</h2>
+      <p class="lede">We've sent a receipt to <span id="done-email"></span>. Your order number is 20418.</p>
+      <dl id="done-list"></dl>
+      <a href="#">Back to the shop</a>
+    </section>
+  </div>
+
+  <aside class="receipt" aria-labelledby="h-order">
+    <div class="head">
+      <h2 id="h-order">Your order</h2>
+      <a href="#" id="edit">Edit basket</a>
+    </div>
+
+    <div class="trip">
+      <h3 id="trip-1">Tuesday 12 January, 8am to 12 noon</h3>
+      <ul>
+        <li class="item">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><use href="#pinked" fill="var(--boucle)"/><use href="#pinked" fill="url(#nub)"/></svg>
+          <span>Wick lounge chair × 2<small>Olive bouclé, oak frame</small></span><span class="num">£790</span>
+        </li>
+        <li class="item">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="3" fill="var(--oak)"/><path d="M1 8q14-4 22 0t20-1M1 15q12-3 21 1t21-1M1 36q14 4 23 0t19 1M1 29q9 3 17 0M43 29q-8 3-15 0M1 22h12M33 22h10M23 18q8 0 8 4t-8 4-8-4 8-4zM23 20.500q4 0 4 1.500t-4 1.500-4-1.500 4-1.500z" fill="none" stroke="var(--oak-lo)" stroke-width="1.200"/></svg>
+          <span>Severn coffee table<small>Solid oak, oiled</small></span><span class="num">£420</span>
+        </li>
+        <li class="item">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="3" fill="#f2c94f"/><path d="M1 30 30 1h9L1 39z" fill="#fff" fill-opacity=".28"/></svg>
+          <span>Nib floor lamp<small>Butter yellow steel</small></span><span class="num">£185</span>
+        </li>
+      </ul>
+    </div>
+    <div class="trip" id="trip-b">
+      <h3 id="trip-2">Week of 22 February</h3>
+      <ul>
+        <li class="item">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><use href="#pinked" fill="var(--wool)"/><use href="#pinked" fill="url(#weave)"/></svg>
+          <span>Ashcombe three-seat sofa<small>Burgundy wool, oak feet</small></span><span class="num">£1,945</span>
+        </li>
+      </ul>
+    </div>
+
+    <details class="code" id="code">
+      <summary>Add a gift card or discount code</summary>
+      <div>
+        <label class="vh" for="code-input">Gift card or discount code</label>
+        <input class="input" id="code-input" autocomplete="off" spellcheck="false">
+        <button type="button" id="code-apply">Apply</button>
+      </div>
+      <p class="error" id="code-error" role="alert" hidden></p>
+    </details>
+
+    <dl class="sums">
+      <div><dt>Furniture</dt><dd>£3,340</dd></div>
+      <div><dt id="s-del-label">Delivery, two trips</dt><dd id="s-del">£75</dd></div>
+      <div id="s-old" hidden><dt>Old sofa taken away</dt><dd>£40</dd></div>
+      <div id="s-code" hidden><dt>Welcome code</dt><dd>−£50</dd></div>
+      <div class="total"><dt>Total</dt><dd id="s-total" aria-live="polite">£3,415</dd></div>
+      <div class="vat"><dt>Includes VAT of</dt><dd id="s-vat">£569.17</dd></div>
+      <div class="split" hidden><dt><b>To pay today</b></dt><dd><b id="s-now"></b></dd></div>
+      <div class="split" hidden><dt>On 15 February</dt><dd id="s-later"></dd></div>
+    </dl>
+
+    <p class="cut">We cut your sofa fabric on Monday 4 January. You can change or cancel the sofa free until then. Everything else can come back within 30 days.</p>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Underhay Furniture, The Old Glassworks, Bristol. Phones are closed 25 to 28 December.</p>
+    <nav aria-label="Help"><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const form = $('checkout');
+  const picked = name => form.querySelector(`[name="${name}"]:checked`).value;
+  const money = n => '£' + n.toLocaleString('en-GB', {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2
+  });
+
+  /* Lamp = theme */
+  document.querySelectorAll('[data-lamp]').forEach(b => b.addEventListener('click', () => {
+    root.classList.add('lit');
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTimeout(() => root.classList.remove('lit'), 450);
+  }));
+
+  /* Totals and dates */
+  const GOODS = 3340;
+  let discount = 0;
+  let due = 0;
+
+  function update() {
+    const two = picked('trips') === 'two';
+    const method = picked('method');
+    const half = picked('amount') === 'half';
+    const oldSofa = $('old-sofa').checked;
+    const delivery = two ? 75 : 45;
+    const total = GOODS + delivery + (oldSofa ? 40 : 0) - discount;
+    due = half ? total / 2 : total;
+
+    $('january').hidden = !two;
+    $('feb-note').textContent = two
+      ? "We'll phone you once the sofa is finished, around 15 February, to agree the day for the second trip."
+      : "We'll keep everything in our warehouse and phone you around 15 February to agree the day.";
+    $('trip-1').textContent = two ? `${picked('day')}, ${picked('slot')}` : 'All together, week of 22 February';
+    $('trip-2').hidden = !two;
+    $('trip-b').style.marginTop = two ? '' : '12px';
+
+    $('s-del-label').textContent = two ? 'Delivery, two trips' : 'Delivery, one trip';
+    $('s-del').textContent = money(delivery);
+    $('s-old').hidden = !oldSofa;
+    $('s-code').hidden = !discount;
+    $('s-total').textContent = money(total);
+    $('s-vat').textContent = money(Math.round(total / 6 * 100) / 100);
+    document.querySelectorAll('.split').forEach(el => el.hidden = !half);
+    $('s-now').textContent = money(due);
+    $('s-later').textContent = money(total - due);
+    $('c-full').textContent = money(total);
+    $('c-half').textContent = money(total / 2);
+
+    ['card', 'paypal', 'bank'].forEach(m => $('m-' + m).hidden = m !== method);
+    $('pay').textContent = method === 'card' ? `Pay ${money(due)}`
+      : method === 'paypal' ? `Pay ${money(due)} with PayPal`
+      : `Place order and transfer ${money(due)}`;
+
+    document.querySelectorAll('.billing').forEach(el => el.hidden = $('same').checked);
+    $('lift-row').hidden = $('floor').selectedIndex === 0;
+  }
+
+  /* Doorway drawing: 1.35 px per cm, sofa needs 66 cm */
+  const NEED = 66;
+  function drawDoor() {
+    const cm = +$('door').value;
+    const w = cm * 1.35, x = 170 - w / 2;
+    const set = (id, attrs) => { for (const k in attrs) $(id).setAttribute(k, attrs[k]); };
+    set('d-frame', { x: x - 10, width: w + 20 });
+    set('d-open', { x, width: w });
+    set('d-floor', { x, width: w });
+    set('d-dim', { d: `M${x} 52v12M${x + w} 52v12M${x} 58h${w}` });
+    $('d-text').textContent = `Doorway, ${cm} cm`;
+    $('door-out').textContent = `${cm} cm`;
+    $('door').setAttribute('aria-valuetext', `${cm} centimetres`);
+    $('door').style.setProperty('--p', `${(cm - 60) / 40 * 100}%`);
+
+    const spare = cm - NEED;
+    const [cls, head, body] =
+      spare >= 5 ? ['', `It fits, with ${spare} cm to spare.`, 'We tip the sofa on its back and take the feet off, which brings it down to 66 cm.']
+      : spare >= 1 ? ['tight', `Tight, but it goes. ${spare} cm to spare.`, "We'll lift the door off its hinges first and hang it again before we leave."]
+      : ['no', 'Too narrow for this sofa.', "Place your order as normal. We'll phone before we cut the fabric to talk through a frame that bolts together indoors."];
+    const v = $('verdict');
+    v.className = 'verdict ' + cls;
+    v.innerHTML = `<b>${head}</b> ${body}`;
+  }
+
+  /* Checks */
+  const digits = s => s.replace(/\D/g, '');
+  const luhn = n => [...n].reverse().reduce((sum, d, i) => {
+    d = +d; if (i % 2) { d *= 2; if (d > 9) d -= 9; } return sum + d;
+  }, 0) % 10 === 0;
+
+  const checks = {
+    required: (v, el) => v ? '' : el.dataset.msg,
+    email: v => /^\S+@\S+\.\S{2,}$/.test(v) ? '' : 'Enter an email address, like name@example.com.',
+    phone: v => /^(0|44)\d{9,10}$/.test(digits(v)) ? '' : 'Enter a UK phone number, like 07700 900142.',
+    postcode: v => /^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/i.test(v) ? '' : 'Enter a full UK postcode, like BS6 6HR.',
+    card: v => {
+      const n = digits(v);
+      if (!n) return 'Enter your card number.';
+      return n.length >= 13 && luhn(n) ? '' : 'Check the card number. A digit looks wrong or missing.';
+    },
+    expiry: v => {
+      const m = v.match(/^(0[1-9]|1[0-2])\/(\d\d)$/);
+      if (!m) return 'Enter the date as MM/YY.';
+      return new Date(2000 + +m[2], +m[1], 1) > new Date() ? '' : 'This card has expired.';
+    },
+    cvc: v => /^\d{3,4}$/.test(v) ? '' : 'Enter 3 or 4 digits.'
+  };
+
+  function check(el) {
+    const msg = checks[el.dataset.check](el.value.trim(), el);
+    let p = $(el.id + '-error');
+    if (msg) {
+      if (!p) {
+        p = document.createElement('p');
+        p.className = 'error';
+        p.id = el.id + '-error';
+        el.after(p);
+        el.dataset.hint = el.getAttribute('aria-describedby') || '';
+      }
+      p.textContent = msg;
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', `${p.id} ${el.dataset.hint}`.trim());
+    } else if (p) {
+      p.remove();
+      el.removeAttribute('aria-invalid');
+      el.dataset.hint ? el.setAttribute('aria-describedby', el.dataset.hint) : el.removeAttribute('aria-describedby');
+    }
+    return !msg;
+  }
+
+  form.querySelectorAll('[data-check]').forEach(el => {
+    el.addEventListener('blur', () => { if (el.value) check(el); });
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(el); });
+  });
+
+  /* Tidy while typing, only when the caret is at the end */
+  const atEnd = el => el.selectionStart === el.value.length;
+  $('card').addEventListener('input', e => {
+    const n = digits(e.target.value).slice(0, 19);
+    if (atEnd(e.target)) e.target.value = n.replace(/(\d{4})(?=\d)/g, '$1 ');
+    $('brand').textContent = /^4/.test(n) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(n) ? 'Mastercard' : /^3[47]/.test(n) ? 'American Express' : '';
+  });
+  $('expiry').addEventListener('input', e => {
+    if (!atEnd(e.target)) return;
+    const n = digits(e.target.value).slice(0, 4);
+    e.target.value = n.length > 2 ? `${n.slice(0, 2)}/${n.slice(2)}` : n;
+  });
+  $('cvc').addEventListener('input', e => { e.target.value = digits(e.target.value); });
+  ['postcode', 'b-post'].forEach(id => $(id).addEventListener('blur', e => { e.target.value = e.target.value.trim().toUpperCase(); }));
+
+  /* Discount code */
+  function applyCode() {
+    const v = $('code-input').value.trim().toUpperCase();
+    const ok = v === 'WELCOME50';
+    $('code-error').hidden = ok;
+    if (ok) { discount = 50; $('code').hidden = true; update(); }
+    else $('code-error').textContent = v ? "We don't recognise that code. Check it and try again." : 'Enter a code first.';
+  }
+  $('code-apply').addEventListener('click', applyCode);
+  $('code-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
+
+  form.addEventListener('change', update);
+  $('door').addEventListener('input', drawDoor);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const visible = [...form.querySelectorAll('[data-check]')].filter(el => !el.closest('[hidden]'));
+    const wrong = visible.filter(el => !check(el));
+    const box = $('form-error');
+    box.hidden = !wrong.length;
+    if (wrong.length) {
+      box.textContent = wrong.length === 1 ? 'One field above needs fixing.' : `${wrong.length} fields above need fixing.`;
+      wrong[0].focus();
+      return;
+    }
+
+    const two = picked('trips') === 'two';
+    const steps = [];
+    if (picked('method') === 'bank') steps.push(['Next 3 working days', `Transfer ${money(due)} using the details in our email.`]);
+    steps.push(['Monday 4 January', 'We cut the wool for your sofa. Until then you can change or cancel it free.']);
+    if (two) steps.push([picked('day'), `Lamp, table and chairs arrive, ${picked('slot')}. The driver rings 30 minutes before.`]);
+    steps.push(['Around 15 February', picked('amount') === 'half'
+      ? `The sofa is finished. We take the remaining ${money(due)} and phone you to agree a day.`
+      : 'The sofa is finished. We phone you to agree a day.']);
+    steps.push(['Week of 22 February', two
+      ? 'The sofa arrives. We fit the feet and take the packaging away.'
+      : 'Everything arrives. We fit the feet and take the packaging away.']);
+
+    $('done-list').innerHTML = steps.map(([d, t]) => `<div><dt>${d}</dt><dd>${t}</dd></div>`).join('');
+    $('done-email').textContent = $('email').value.trim();
+    form.hidden = true;
+    $('done').hidden = false;
+    $('edit').hidden = true;
+    $('code').hidden = true;
+    $('title').textContent = 'Thank you';
+    $('subtitle').textContent = 'Your order is placed.';
+    document.title = 'Order placed | Underhay Furniture';
+    window.scrollTo(0, 0);
+    $('title').focus({ preventScroll: true });
+  });
+
+  update();
+  drawDoor();
+})();
+</script>
+</body>
+</html>
