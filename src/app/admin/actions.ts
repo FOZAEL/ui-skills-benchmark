@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin, signIn, signOut } from "@/lib/auth";
 import { deleteOutputFiles, MAX_HTML, saveOutput } from "@/lib/bundle";
 import { db, now, setSetting } from "@/lib/db";
+import { isAsked } from "@/lib/identity";
 
 export type Told = { ok: boolean; text: string } | null;
 const ok = (text: string): Told => (revalidatePath("/", "layout"), { ok: true, text });
@@ -110,8 +111,9 @@ export async function uploadPage(_: Told, f: FormData): Promise<Told> {
   if (!type) return no("Pick a page type.");
   const html = Buffer.from(await file.arrayBuffer());
   if (!/<(html|body|!doctype)/i.test(html.toString("utf8", 0, 4000))) return no("That file does not look like a web page.");
-  const done = saveOutput({ skillId: num(f, "skill"), modelId: num(f, "model"), typeId: type.id, html, prompt: type.prompt, source: "upload" });
-  return ok({ added: "The page was added.", replaced: "The page was replaced. Votes on the old one no longer count.", same: "That is the page already in this place, so nothing changed." }[done]);
+  const figure = (k: string) => (str(f, k) ? Math.max(0, Number(str(f, k))) : undefined);
+  const done = saveOutput({ skillId: num(f, "skill"), modelId: num(f, "model"), typeId: type.id, html, prompt: type.prompt, meta: { seconds: figure("seconds"), tokens: figure("tokens") }, source: "upload" });
+  return ok({ added: "The page was added.", replaced: "The page was replaced. Votes on the old one no longer count.", noted: "That page was already here. Its time and tokens were saved.", same: "That is the page already in this place, so nothing changed." }[done]);
 }
 export async function setPageState(id: string, state: "live" | "hidden") {
   await requireAdmin();
@@ -130,9 +132,16 @@ export async function setVoteRemoved(id: number, removed: boolean) {
   db().prepare("UPDATE votes SET removed = ? WHERE id = ?").run(removed ? 1 : 0, Number(id));
   revalidatePath("/", "layout");
 }
-export async function setVoterRemoved(by: "voter" | "ip", value: string, removed: boolean) {
+export async function setVoterRemoved(by: "person" | "ip", value: string, removed: boolean) {
   await requireAdmin();
-  db().prepare(`UPDATE votes SET removed = ? WHERE ${by === "ip" ? "ip" : "voter"} = ?`).run(removed ? 1 : 0, String(value));
+  db().prepare(`UPDATE votes SET removed = ? WHERE ${by === "ip" ? "ip = ?" : "voter IN (SELECT browser FROM people_browsers WHERE person_id = ?)"}`).run(removed ? 1 : 0, String(value));
+  revalidatePath("/", "layout");
+}
+
+/** Forgets who someone is. Their votes stay, with no name on them. */
+export async function deletePerson(id: number) {
+  await requireAdmin();
+  db().prepare("DELETE FROM people WHERE id = ?").run(Number(id));
   revalidatePath("/", "layout");
 }
 
@@ -145,11 +154,17 @@ export async function setSuggestion(id: number, status: "new" | "accepted" | "re
 
 export async function saveSettings(_: Told, f: FormData): Promise<Told> {
   await requireAdmin();
-  const name = str(f, "site_name", 40), min = num(f, "min_votes");
+  const name = str(f, "site_name", 40), min = num(f, "min_votes"), ask = str(f, "identity"), size = num(f, "round_size");
   if (!name) return no("The site needs a name.");
   if (min < 1 || min > 1000) return no("Votes needed can be from 1 to 1,000.");
+  if (size < 1 || size > 100) return no("A round can have from 1 to 100 pairs.");
+  if (!isAsked(ask)) return no("Pick when to ask for details.");
   setSetting("site_name", name);
   setSetting("min_votes", String(min));
+  setSetting("round_size", String(size));
+  setSetting("identity", ask);
+  // Nothing has to wait for details that are no longer needed.
+  if (ask !== "required") db().prepare("UPDATE votes SET pending = 0 WHERE pending = 1").run();
   setSetting("voting", f.get("voting") === "closed" ? "closed" : "open");
   return ok("Saved.");
 }

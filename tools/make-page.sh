@@ -1,7 +1,7 @@
 #!/bin/bash
 # make-page.sh <skills folder> <runs folder> <skill|none> <page type> <model>
-# Makes one page with Claude Code in its own empty folder. The first finished result is kept.
-# <model> is the part after "claude-" in a model ID. A file named STOP in the runs folder ends a queue early.
+# Makes one page in its own empty folder. The first finished result is kept.
+# <model> is a model ID, without "claude-" for Claude. Claude pages are made with Claude Code, Gemini pages with the Antigravity CLI (see tools/agy). A file named STOP in the runs folder ends a queue early.
 set -u
 SKILLS=$(cd "$1" && pwd); mkdir -p "$2"; G=$(cd "$2" && pwd); S=$3; T=$4; M=$5; D=$G/$S/$T/$M; HERE=$(cd "$(dirname "$0")" && pwd)
 # No secrets and no outside services for the skill.
@@ -15,8 +15,13 @@ for b in google-chrome google-chrome-stable chromium chromium-browser; do comman
 [ -d "$D" ] && mv "$D" "$D.failed-$(date +%s)"
 mkdir -p "$D"; P=$(python3 -c "import json;print(next(t['prompt'] for t in json.load(open('$HERE/plan.json'))['types'] if t['slug']=='$T'))")
 SK=""; TOOLS="Read,Write,Edit,Glob,Grep"; X=(--disable-slash-commands)
-if [ "$S" != none ]; then
-  mkdir -p "$D/.claude/skills"; cp -a "$SKILLS/$S" "$D/.claude/skills/$S"; SK="Use the $S skill that is installed in this project. If you run its scripts, run one plain command at a time from the current folder, without pipes, variables or other folders."; TOOLS="Skill,$TOOLS,Bash"
+SAY="If you run its scripts, run one plain command at a time from the current folder, without pipes, variables or other folders."
+if [ "$S" != none ] && [[ $M == gemini-* ]]; then
+  # Impeccable ships its own copy for Antigravity, which lives in .agent. The other skills are the same for every tool.
+  A=.agents; [ "$S" = impeccable ] && A=.agent
+  mkdir -p "$D/$A/skills"; cp -a "$SKILLS/$S" "$D/$A/skills/$S"; SK="Use the $S skill that is installed in this project. $SAY"
+elif [ "$S" != none ]; then
+  mkdir -p "$D/.claude/skills"; cp -a "$SKILLS/$S" "$D/.claude/skills/$S"; SK="Use the $S skill that is installed in this project. $SAY"; TOOLS="Skill,$TOOLS,Bash"
   K=.claude/skills/$S/scripts; A=("Skill($S)" "Read" "Write" "Edit" "Glob" "Grep")
   for p in "$K" "$D/$K" "./$K" "\"$K" "\"$D/$K"; do case $S in
     ui-ux-pro-max) A+=("Bash(python3 $p/search.py *)" "Bash(python $p/search.py *)");;
@@ -38,6 +43,7 @@ Write one file, index.html, in the current folder.
 P2
 } > "$D/prompt.txt"
 cd "$D"; s=$(date +%s)
+if [[ $M == gemini-* ]]; then exec bash "$HERE/agy/one.sh" "$S" "$T" "$M" "${A:-}" "$G"; fi
 timeout 2400 claude -p --model claude-$M --effort xhigh --output-format json --strict-mcp-config --setting-sources project --permission-mode acceptEdits --permission-prompts none --no-session-persistence --tools "$TOOLS" "${X[@]}" < prompt.txt > result.json 2> err.txt
 echo "$S/$T/$M $(( $(date +%s)-s ))s html=$(wc -c < index.html 2>/dev/null) $(python3 - <<'PY' 2>&1 | tail -1
 import json,os

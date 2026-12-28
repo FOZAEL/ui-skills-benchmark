@@ -5,9 +5,10 @@ import { Down } from "@/components/icons";
 import { PageShot } from "@/components/shot";
 import { TypeSelect } from "@/components/type-select";
 import { setting } from "@/lib/db";
-import { activeModels, activeTypes, board, testedSkills } from "@/lib/queries";
+import { activeModels, activeTypes, board, costs, testedSkills } from "@/lib/queries";
 import { rateModels, rateSkills } from "@/lib/rating";
 import { signed, slot, type Mode } from "@/lib/types";
+import { clock, many, times } from "@/lib/usage";
 
 export const metadata: Metadata = { title: "Ranking" };
 
@@ -16,8 +17,8 @@ const tint = (v: number) => (v < 0 ? { background: "#FBE3D3", color: "#8A2F0A" }
 
 export default async function Ranking({ searchParams }: PageProps<"/ranking">) {
   const q = await searchParams, types = activeTypes(), models = activeModels(), skills = testedSkills(), base = skills.find((s) => s.baseline), b = board();
-  const type = types.find((t) => t.slug === q.type), mode: Mode | undefined = q.mode === "light" || q.mode === "dark" ? q.mode : undefined, by = q.by === "models" ? "models" : "skills", sort = q.sort === "votes" ? "votes" : "rating", cut = q.cut === "model" ? "model" : "type";
-  const now: Record<string, string | undefined> = { by: by === "models" ? by : undefined, type: type?.slug, mode, sort: sort === "votes" ? sort : undefined, cut: cut === "model" ? cut : undefined };
+  const type = types.find((t) => t.slug === q.type), mode: Mode | undefined = q.mode === "light" || q.mode === "dark" ? q.mode : undefined, by = q.by === "models" ? "models" : "skills", sort = q.sort === "votes" ? "votes" : "rating", cut = q.cut === "model" ? "model" : "type", least = q.least === "tokens" ? "tokens" : "seconds";
+  const now: Record<string, string | undefined> = { by: by === "models" ? by : undefined, type: type?.slug, mode, sort: sort === "votes" ? sort : undefined, cut: cut === "model" ? cut : undefined, least: least === "tokens" ? least : undefined };
   const href = (change: Record<string, string | undefined>) => {
     const p = new URLSearchParams(Object.entries({ ...now, ...change }).filter((e): e is [string, string] => !!e[1])).toString();
     return p ? `/ranking?${p}` : "/ranking";
@@ -38,6 +39,9 @@ export default async function Ranking({ searchParams }: PageProps<"/ranking">) {
 
   const cols = cut === "type" ? types.map((t) => ({ key: t.slug, name: t.name, f: { typeId: t.id, mode } })) : models.map((m) => ({ key: m.slug, name: m.name, f: { modelId: m.id, mode } }));
   const cells = base ? cols.map((c) => new Map(rateSkills(skills.map((s) => s.id), base.id, c.f).map((r) => [r.id, r]))) : [], heat = skills.filter((s) => !s.baseline), anyHeat = cells.some((c) => heat.some((s) => c.get(s.id)?.rating != null));
+  const spent = costs(by, type?.id).filter((c) => c.pages).sort((p, r) => (p[least] ?? 1e15) - (r[least] ?? 1e15)), most = { seconds: Math.max(1, ...spent.map((c) => c.seconds ?? 0)), tokens: Math.max(1, ...spent.map((c) => c.tokens ?? 0)) };
+  const nameOf = (id: number) => (sk ? skills : models).find((v) => v.id === id)!.name;
+  const meter = (v: number | null, top: number, text: string) => <td>{v === null ? <span className="mut">Not recorded</span> : <div className="meter"><span className="num">{text}</span><i><b style={{ width: `${((v / top) * 100).toFixed(1)}%` }} /></i></div>}</td>;
   const sorter = (name: string, on: boolean, to: Record<string, string | undefined>) => <Link className="sort" href={href(to)} scroll={false} aria-current={on ? "true" : undefined}><Down />{name}</Link>;
   return (
     <>
@@ -74,6 +78,24 @@ export default async function Ranking({ searchParams }: PageProps<"/ranking">) {
         </div>
         <p className="mut">{sk ? "The dashed line is the same model with no skill." : "The dashed line is the average of all the models."} If two ranges overlap, treat the order as undecided.</p>
       </section>
+      {spent.length > 0 && (
+        <section className="wrap" aria-labelledby="spent" style={{ paddingBottom: 72, display: "flex", flexDirection: "column", gap: 28 }}>
+          <div><h2 id="spent">Time and tokens for one page</h2><p className="mut" style={{ marginTop: 8, maxWidth: 820 }}>The middle value of all pages {sk ? "each skill" : "each model"} made{type ? ` for ${type.name}` : ""}. Time runs from the prompt to the finished page, so a busy AI service makes it longer. Tokens count everything the model read and wrote, including text it read again.</p></div>
+          <div className="card scroll"><table className="table spent" style={{ minWidth: 980, tableLayout: "fixed" }}>
+            <thead><tr><th scope="col" style={{ width: "20%" }}>{sk ? "Skill" : "AI model"}</th><th scope="col">{sorter("Time", least === "seconds", { least: undefined })}</th><th scope="col">{sorter("Tokens used", least === "tokens", { least: "tokens" })}</th><th scope="col" className="right" style={{ width: "13%" }}>Tokens written</th>{sk && <th scope="col" className="right" style={{ width: "17%" }}>Against no skill</th>}<th scope="col" className="right" style={{ width: "8%" }}>Pages</th></tr></thead>
+            <tbody>{spent.map((c) => (
+              <tr key={c.id}>
+                <th scope="row">{nameOf(c.id)}</th>
+                {meter(c.seconds, most.seconds, clock(c.seconds ?? 0))}
+                {meter(c.tokens, most.tokens, many(c.tokens ?? 0))}
+                <td className="right num">{c.written === null ? "\u2013" : many(c.written)}</td>
+                {sk && <td className="right num">{c.id === base?.id ? <span className="mut">Baseline</span> : c.slower && c.heavier ? <>{times(c.slower)} time<br />{times(c.heavier)} tokens</> : "\u2013"}</td>}
+                <td className="right num mut">{c.pages}</td>
+              </tr>
+            ))}</tbody>
+          </table></div>
+        </section>
+      )}
       <section className="band"><div className="wrap page" style={{ paddingTop: 72 }}>
         <div className="between"><div><h2>Where each skill helps, and where it hurts</h2><p className="mut" style={{ marginTop: 8 }}>Points of lift over the same model with no skill. Darker blue means more lift. Orange means the skill made the result worse.</p></div>{seg("Columns", [["By page type", cut === "type", { cut: undefined }], ["By AI model", cut === "model", { cut: "model" }]])}</div>
         {anyHeat ? (

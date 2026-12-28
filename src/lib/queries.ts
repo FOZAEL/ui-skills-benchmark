@@ -1,5 +1,6 @@
 import { db } from "./db";
 import { rateSkills } from "./rating";
+import { median, parseUsage, type Usage } from "./usage";
 import { slot, type Board, type Model, type Output, type PageType, type Shot, type Skill, type SkillFile } from "./types";
 
 const all = <T>(sql: string, ...args: unknown[]) => db().prepare(sql).all(...args) as T[];
@@ -33,7 +34,7 @@ export function board(): Board {
   const shots: Record<string, Shot> = {};
   for (const o of all<Output>("SELECT * FROM outputs WHERE state = 'live'")) {
     const a = s.get(o.skill_id), b = m.get(o.model_id), c = t.get(o.type_id);
-    if (a && b && c) shots[slot(a, b, c)] = { id: o.id, thumbs: !!o.thumbs };
+    if (a && b && c) shots[slot(a, b, c)] = { id: o.id, thumbs: !!o.thumbs, use: parseUsage(o.meta_json) ?? undefined };
   }
   const items = skills.map((x) => {
     const r = rated.get(x.id);
@@ -61,4 +62,25 @@ export function featured(b: Board): { skill: string; model: string; type: string
     }
   for (const t of b.types) for (const m of b.models) if (b.shots[slot(base.slug, m.slug, t.slug)]) return { skill: base.slug, model: m.slug, type: t.slug };
   return null;
+}
+
+export type Cost = { id: number; pages: number; seconds: number | null; tokens: number | null; written: number | null; slower: number | null; heavier: number | null };
+/**
+ * Typical time and tokens for one page, by skill or by model. Each figure is the middle one of all its pages, so one odd run does not move it.
+ * slower and heavier compare each page with the one the same model made for the same prompt with no skill.
+ */
+export function costs(by: "skills" | "models", typeId?: number): Cost[] {
+  const skills = testedSkills(), models = activeModels(), types = new Set(activeTypes().map((t) => t.id)), base = skills.find((s) => s.baseline)?.id;
+  const known = new Set(skills.map((s) => s.id)), on = new Set(models.map((m) => m.id));
+  const rows = all<Output>("SELECT * FROM outputs WHERE state = 'live'").flatMap((o) => {
+    const use = known.has(o.skill_id) && on.has(o.model_id) && types.has(o.type_id) && (!typeId || o.type_id === typeId) ? parseUsage(o.meta_json) : null;
+    return use ? [{ ...o, use }] : [];
+  });
+  const without = new Map(rows.filter((o) => o.skill_id === base).map((o) => [`${o.model_id}/${o.type_id}`, o.use]));
+  return (by === "skills" ? skills : models).map(({ id }) => {
+    const mine = rows.filter((o) => (by === "skills" ? o.skill_id : o.model_id) === id);
+    const mid = (k: keyof Usage) => median(mine.flatMap((o) => o.use[k] ?? []));
+    const against = (k: keyof Usage) => (by === "models" || id === base ? null : median(mine.flatMap((o) => { const a = o.use[k], b = without.get(`${o.model_id}/${o.type_id}`)?.[k]; return a && b ? a / b : []; })));
+    return { id, pages: mine.length, seconds: mid("seconds"), tokens: mid("tokens"), written: mid("written"), slower: against("seconds"), heavier: against("tokens") };
+  });
 }

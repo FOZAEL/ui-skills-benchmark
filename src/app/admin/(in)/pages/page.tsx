@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ActForm, Do } from "@/components/admin-ui";
 import { PageShot } from "@/components/shot";
+import { UseTag } from "@/components/usage";
 import { requireAdmin } from "@/lib/auth";
 import { currentOutputs, listModels, listSkills, listTypes } from "@/lib/queries";
+import { parseUsage } from "@/lib/usage";
 import { deletePage, setPageState, uploadPage } from "../../actions";
 
 export default async function Pages({ searchParams }: PageProps<"/admin/pages">) {
@@ -23,10 +25,11 @@ export default async function Pages({ searchParams }: PageProps<"/admin/pages">)
             {models.map((m) => {
               const o = outs.get(`${t.id}/${m.id}`);
               if (!o) return <div key={m.id} className="none">Not made yet</div>;
-              const live = o.state === "live", what = `${t.name} by ${m.name}`;
+              const live = o.state === "live", use = parseUsage(o.meta_json), what = `${t.name} by ${m.name}`;
               return (
                 <div key={m.id} className={`slot ${live ? "" : "off"}`}>
                   <div style={{ borderRadius: 8, overflow: "hidden", boxShadow: "0 0 0 1px var(--line)" }}><PageShot shot={{ id: o.id, thumbs: !!o.thumbs }} alt={what} /></div>
+                  {use ? <UseTag use={use} /> : <span className="mut" style={{ fontSize: 14 }}>No time or tokens saved</span>}
                   <div className="slot-acts">
                     <Do label={`${live ? "Hide" : "Show"} ${what}`} run={setPageState.bind(null, o.id, live ? "hidden" : "live")}>{live ? "Hide" : "Show"}</Do>
                     <Do className="text danger" label={`Delete ${what}`} sure="Delete it and its votes?" run={deletePage.bind(null, o.id)}>Delete</Do>
@@ -45,6 +48,8 @@ export default async function Pages({ searchParams }: PageProps<"/admin/pages">)
           <label className="label">AI model<select className="field" name="model">{models.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
           <label className="label">Page type<select className="field" name="type">{types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
           <label className="label">HTML file, up to 6 MB<input className="field" style={{ paddingTop: 11 }} type="file" name="html" accept=".html,text/html" required /></label>
+          <label className="label">Time to make it, in seconds<input className="field" type="number" name="seconds" min={0} step="any" placeholder="Optional" /></label>
+          <label className="label">Tokens used<input className="field" type="number" name="tokens" min={0} placeholder="Optional" /></label>
         </ActForm>
       </section>
     </>

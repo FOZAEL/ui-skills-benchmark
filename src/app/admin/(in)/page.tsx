@@ -9,7 +9,7 @@ export default async function Overview() {
   await requireAdmin();
   const models = activeModels(), types = activeTypes(), skills = listSkills().filter((s) => s.status === "tested"), outs = currentOutputs().filter((o) => o.state === "live" && types.some((t) => t.id === o.type_id));
   const made = (skill: number, model: number) => outs.filter((o) => o.skill_id === skill && o.model_id === model).length;
-  const facts = [["Pages on show", outs.length], ["Votes counted", n("SELECT COUNT(*) n FROM votes WHERE removed = 0")], ["People who voted", n("SELECT COUNT(DISTINCT voter) n FROM votes WHERE removed = 0")], ["New suggestions", n("SELECT COUNT(*) n FROM suggestions WHERE status = 'new'")]] as const;
+  const facts = [["Pages on show", outs.length], ["Votes counted", n("SELECT COUNT(*) n FROM votes WHERE removed = 0 AND pending = 0")], ["People who voted", n("SELECT COUNT(DISTINCT COALESCE(CAST(b.person_id AS TEXT), v.voter)) n FROM votes v LEFT JOIN people_browsers b ON b.browser = v.voter WHERE v.removed = 0 AND v.pending = 0")], ["New suggestions", n("SELECT COUNT(*) n FROM suggestions WHERE status = 'new'")]] as const;
   return (
     <>
       <div><h1>Overview</h1><p className="sub">Voting is {setting("voting")}. <Link href="/admin/settings">Change it in Settings</Link>.</p></div>

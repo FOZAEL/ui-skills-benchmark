@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const LINKS = [["/admin", "Overview"], ["/admin/pages", "Pages"], ["/admin/skills", "Skills"], ["/admin/prompts", "Page types and prompts"], ["/admin/models", "AI models"], ["/admin/votes", "Votes"], ["/admin/suggestions", "Suggestions"], ["/admin/data", "Import and backup"], ["/admin/settings", "Settings"]];
+const LINKS = [["/admin", "Overview"], ["/admin/pages", "Pages"], ["/admin/skills", "Skills"], ["/admin/prompts", "Page types and prompts"], ["/admin/models", "AI models"], ["/admin/votes", "Votes"], ["/admin/voters", "Voters"], ["/admin/suggestions", "Suggestions"], ["/admin/data", "Import and backup"], ["/admin/settings", "Settings"]];
 
 export function AdminLinks({ fresh }: { fresh: number }) {
   const path = usePathname();

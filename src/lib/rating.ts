@@ -15,7 +15,7 @@ type Filter = { typeId?: number; modelId?: number; mode?: Mode };
 export type Rated = { id: number; votes: number; rating: number | null; margin: number };
 
 function rows(f: Filter): Row[] {
-  const where = ["v.removed = 0", "a.state = 'live'", "b.state = 'live'", "ka.status = 'tested'", "kb.status = 'tested'"];
+  const where = ["v.removed = 0", "v.pending = 0", "a.state = 'live'", "b.state = 'live'", "ka.status = 'tested'", "kb.status = 'tested'"];
   const args: (number | string)[] = [];
   if (f.typeId) { where.push("v.type_id = ?"); args.push(f.typeId); }
   if (f.modelId) { where.push("a.model_id = ? AND b.model_id = ?"); args.push(f.modelId, f.modelId); }

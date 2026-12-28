@@ -5,6 +5,7 @@
  *
  * The runs folder holds <skill, or its "folder" in the plan>/<page type>/<model>/index.html. plan.json is a manifest without "outputs".
  * For each page this packs its Google Fonts into the file, takes a light and a dark picture and adds it to manifest.json.
+ * Time and tokens come from result.json, which Claude Code and the Antigravity CLI write in their own forms. Nothing is estimated: a missing figure stays missing.
  * The page itself is not changed in any other way. Needs Playwright and sharp. Pages already in the output folder are reused.
  */
 import { createHash } from "node:crypto";
@@ -75,6 +76,24 @@ async function shoot(html, mode) {
   return { webp: await sharp(png).webp({ quality: 82 }).toBuffer(), light: stats.channels.slice(0, 3).reduce((s, c) => s + c.mean, 0) / 3, spread: Math.max(...stats.channels.slice(0, 3).map((c) => c.stdev)), errors, size };
 }
 
+/** Time and tokens for one run. written has the thinking in it, read is new text, again is text read back from the cache. */
+function usage(dir) {
+  const file = path.join(dir, "result.json");
+  if (!existsSync(file)) return;
+  const r = JSON.parse(readFileSync(file, "utf8")), all = (o) => ({ ...o, tokens: o.written + o.read + o.again });
+  // Claude Code: modelUsage has every call, also the ones made by helpers.
+  if (r.modelUsage) {
+    const sum = (k) => Object.values(r.modelUsage).reduce((n, m) => n + (m[k] ?? 0), 0);
+    return all({ seconds: Math.round(r.duration_ms / 1000), written: sum("outputTokens"), read: sum("inputTokens") + sum("cacheCreationInputTokens"), again: sum("cacheReadInputTokens") });
+  }
+  // Antigravity CLI: its total is input + output, with thinking inside output. Text read back from the cache is counted apart from both.
+  if (typeof r.duration_seconds === "number" && r.usage) {
+    const { input_tokens: read = 0, output_tokens: written = 0, cache_read_tokens: again = 0, total_tokens: total } = r.usage;
+    if (total !== read + written) throw new Error(`${file}: the token counts do not add up`);
+    return all({ seconds: Math.round(r.duration_seconds), written, read, again });
+  }
+}
+
 const jobs = plan.types.flatMap((t) => plan.skills.flatMap((s) => plan.models.map((m) => ({ s, m, t })))), outputs = [], notes = [];
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let j; (j = jobs.shift()); ) {
@@ -96,7 +115,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       writeFileSync(stamp, JSON.stringify(info));
     }
     const ask = path.join(dir, "prompt.txt");
-    outputs.push({ skill: s.slug, model: m.slug, type: t.slug, html: `${base}.html`, light: `${base}-light.webp`, dark: `${base}-dark.webp`, prompt: existsSync(ask) ? readFileSync(ask, "utf8").trim() : t.prompt });
+    outputs.push({ skill: s.slug, model: m.slug, type: t.slug, html: `${base}.html`, light: `${base}-light.webp`, dark: `${base}-dark.webp`, prompt: existsSync(ask) ? readFileSync(ask, "utf8").trim() : t.prompt, meta: usage(dir) });
+    if (!outputs.at(-1).meta) notes.push(`${name}: no time or tokens were recorded`);
     for (const n of info.notes) notes.push(`${name}: ${n}`);
   }
 }));

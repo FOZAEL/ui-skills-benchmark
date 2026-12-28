@@ -5,7 +5,7 @@ import { db, newId, secret } from "./db";
 
 const COOKIE = "arena_visitor";
 
-/** A random id per browser, used only to stop repeat votes. Call from a route handler or action. */
+/** A random id per browser. It stops repeat votes and points to the person who gave their details. Call from a route handler or action. */
 export async function visitor(): Promise<string> {
   const jar = await cookies(), old = jar.get(COOKIE)?.value;
   if (old && /^[\w-]{12,40}$/.test(old)) return old;

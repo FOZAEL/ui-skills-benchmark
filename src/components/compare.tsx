@@ -4,6 +4,7 @@ import { slot, type Board } from "@/lib/types";
 import { Enlarge } from "./icons";
 import { ModeSwitch } from "./mode";
 import { LivePage, PageShot } from "./shot";
+import { UseLine, UseTag } from "./usage";
 
 export type Side = { skill: string; model: string };
 type Key = "a" | "b";
@@ -43,6 +44,7 @@ export function Compare({ board, start }: { board: Board; start: { type: string;
             <section key={k} className="card" aria-label={`Output ${k.toUpperCase()}`}>
               <div className="bar"><span className={`badge ${k}`}>{k.toUpperCase()}</span><h2>{skillName(s)} <span>on {modelName(s)}</span></h2>{shot && <button type="button" className="ghost" onClick={() => setBig(k)}><Enlarge />Enlarge</button>}</div>
               {shot ? <LivePage key={shot.id} src={`/o/${shot.id}`} title={`${t.name}, ${title(s)}`} /> : <div className="none" style={{ borderRadius: 0, fontSize: 16 }}>This page is not made yet</div>}
+              {shot && <UseLine use={shot.use} />}
             </section>
           );
         })}
@@ -64,6 +66,7 @@ export function Compare({ board, start }: { board: Board; start: { type: string;
                       const now = { ...sides, [next]: me };
                       setSides(now); setNext(next === "a" ? "b" : "a"); keep(type, now);
                     }}><PageShot shot={shot} alt="" /></button>
+                    <UseTag use={shot.use} />
                   </div>
                 );
               })}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { signed, slot, type Board, type BoardSkill } from "@/lib/types";
 import { ModeSwitch } from "./mode";
 import { PageShot } from "./shot";
+import { UseTable, UseTag } from "./usage";
 import { Wipe } from "./wipe";
 
 const none = <div className="none">Not made yet</div>;
@@ -22,6 +23,7 @@ function Detail({ board, skill, model, type, link, close }: { board: Board; skil
           <h3 style={{ fontSize: 26, letterSpacing: "-0.026em", lineHeight: 1.2 }}>{title}</h3>
           <p><span className="mut" style={{ display: "block" }}>Prompt</span>{t.prompt}</p>
           <p className="mut">{s.baseline ? "This is what the model made on its own." : withSkill && without ? `Drag across the picture to see what the model made without ${s.name}.` : withSkill ? "The page without a skill is not made yet." : "This page is not made yet."}</p>
+          <UseTable cols={s.baseline ? [["No skill", without]] : [["With skill", withSkill], ["No skill", without]]} />
           <div className="acts">
             {link && !s.baseline && <Link className="btn primary" href={`/skills/${skill}`}>See it on every model</Link>}
             <Link className={`btn ${link && !s.baseline ? "" : "primary"}`} href={`/compare?type=${type}&a=${a}/${model}&b=${b}/${model}`}>Open the live pages</Link>
@@ -40,7 +42,7 @@ export function SkillsByType({ board, start }: { board: Board; start: string }) 
   return (
     <div className="card">
       <div className="card-head">
-        <h2>Skills by page type</h2>
+        <div><h2>Skills by page type</h2><p className="mut hint">Under each page: the time it took and the tokens it used.</p></div>
         <div className="tools">
           <div className="seg" role="group" aria-label="AI model">{board.models.map((m) => <button key={m.slug} type="button" aria-pressed={m.slug === model} onClick={() => setModel(m.slug)}>{m.name}</button>)}</div>
           <ModeSwitch />
@@ -59,7 +61,7 @@ export function SkillsByType({ board, start }: { board: Board; start: string }) 
                 </div>
                 {board.types.map((t) => {
                   const shot = board.shots[slot(s.slug, model, t.slug)], on = open?.s === s.slug && open.t === t.slug;
-                  return shot ? <button key={t.slug} type="button" className="cell" aria-expanded={on} aria-label={`Open ${s.name}, ${t.name}`} onClick={() => setOpen(on ? null : { s: s.slug, t: t.slug })}><PageShot shot={shot} alt="" /></button> : <div key={t.slug}>{none}</div>;
+                  return shot ? <div key={t.slug}><button type="button" className="cell" aria-expanded={on} aria-label={`Open ${s.name}, ${t.name}`} onClick={() => setOpen(on ? null : { s: s.slug, t: t.slug })}><PageShot shot={shot} alt="" /></button><UseTag use={shot.use} /></div> : <div key={t.slug}>{none}</div>;
                 })}
               </div>
               {open?.s === s.slug && <Detail key={open.t} board={board} skill={s.slug} type={open.t} model={model} link close={() => setOpen(null)} />}
@@ -78,7 +80,7 @@ export function TypesByModel({ board, skill, lifts }: { board: Board; skill: str
   return (
     <div className="card">
       <div className="card-head">
-        <h2>Page types by AI model</h2>
+        <div><h2>Page types by AI model</h2><p className="mut hint">Under each page: the time it took and the tokens it used.</p></div>
         <div className="tools">
           {base && <div className="seg" role="group" aria-label="Version"><button type="button" aria-pressed={shown === skill} onClick={() => setShown(skill)}>With the skill</button><button type="button" aria-pressed={shown === base.slug} onClick={() => setShown(base.slug)}>Without it</button></div>}
           <ModeSwitch />
@@ -93,7 +95,7 @@ export function TypesByModel({ board, skill, lifts }: { board: Board; skill: str
                 <div><h3>{t.name}</h3><p className="mut" style={{ marginTop: 6, fontSize: 15, lineHeight: 1.5 }}>{t.prompt}</p></div>
                 {board.models.map((m) => {
                   const shot = board.shots[slot(shown, m.slug, t.slug)], on = open?.t === t.slug && open.m === m.slug;
-                  return shot ? <button key={m.slug} type="button" className="cell" aria-expanded={on} aria-label={`Open ${name}, ${t.name} by ${m.name}`} onClick={() => setOpen(on ? null : { t: t.slug, m: m.slug })}><PageShot shot={shot} alt="" /></button> : <div key={m.slug}>{none}</div>;
+                  return shot ? <div key={m.slug}><button type="button" className="cell" aria-expanded={on} aria-label={`Open ${name}, ${t.name} by ${m.name}`} onClick={() => setOpen(on ? null : { t: t.slug, m: m.slug })}><PageShot shot={shot} alt="" /></button><UseTag use={shot.use} /></div> : <div key={m.slug}>{none}</div>;
                 })}
               </div>
               {open?.t === t.slug && <Detail key={open.m} board={board} skill={skill} type={t.slug} model={open.m} close={() => setOpen(null)} />}

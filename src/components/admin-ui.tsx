@@ -35,7 +35,7 @@ export function ImportForm() {
       setBusy(true); setSaid([]);
       try {
         const r = await fetch("/admin/import", { method: "POST", body: file, headers: { "Content-Type": "application/zip" } }), v = await r.json();
-        setSaid(v.error ? [v.error] : [`${v.added} pages added, ${v.replaced} replaced, ${v.same} already here. New: ${v.skills} skills, ${v.models} models, ${v.types} page types.`, ...v.problems]);
+        setSaid(v.error ? [v.error] : [`${v.added} pages added, ${v.replaced} replaced, ${v.noted} got new time and token figures, ${v.same} already here. New: ${v.skills} skills, ${v.models} models, ${v.types} page types.`, ...v.problems]);
         router.refresh();
       } catch {
         setSaid(["The upload did not finish. Check your connection and try again."]);

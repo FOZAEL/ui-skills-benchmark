@@ -1,3 +1,5 @@
+import type { Usage } from "./usage";
+
 export type Mode = "light" | "dark";
 export type Choice = "a" | "b" | "tie" | "bad";
 export type Skill = {
@@ -12,7 +14,7 @@ export type Output = {
   prompt: string; meta_json: string; source: string; created_at: number;
 };
 /** What a browser needs to show one tested page. */
-export type Shot = { id: string; thumbs: boolean };
+export type Shot = { id: string; thumbs: boolean; use?: Usage };
 export type SkillFile = { name: string; what: string; size: string };
 
 export type BoardSkill = { slug: string; name: string; author: string; baseline: boolean; lift: number | null; votes: number };

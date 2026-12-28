@@ -56,7 +56,8 @@
  "models": [
   {"slug": "opus-5-6", "name": "Opus 5.6", "maker": "Anthropic", "effort": "Extra high", "sort": 10},
   {"slug": "sonnet-5-6", "name": "Sonnet 5.6", "maker": "Anthropic", "effort": "Extra high", "sort": 20},
-  {"slug": "haiku-5-5", "name": "Haiku 5.5", "maker": "Anthropic", "effort": "Extra high", "sort": 30}
+  {"slug": "haiku-5-5", "name": "Haiku 5.5", "maker": "Anthropic", "effort": "Extra high", "sort": 30},
+  {"slug": "gemini-4-neon", "name": "Gemini 4 Neon", "maker": "Google", "effort": "Extra high", "sort": 40}
  ],
  "types": [
   {"slug": "landing", "name": "Landing page", "prompt": "Design a landing page for a team planning app.", "sort": 10},

@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy";
 import { TypesByModel } from "@/components/tables";
 import { setting } from "@/lib/db";
-import { activeModels, baseSkill, board, filesOf, skillBySlug } from "@/lib/queries";
+import { activeModels, baseSkill, board, costs, filesOf, skillBySlug } from "@/lib/queries";
 import { rateSkills } from "@/lib/rating";
 import { signed } from "@/lib/types";
+import { clock, many, times } from "@/lib/usage";
 
 const find = (slug: string) => {
   const s = skillBySlug(slug);
@@ -25,10 +26,14 @@ export default async function SkillPage({ params }: PageProps<"/skills/[slug]">)
     const r = base ? rateSkills([s.id], base.id, { modelId: m.id })[0].rating : null;
     return [m.slug, r === null ? null : r - 1000];
   }));
+  const cost = me && costs("skills").find((c) => c.id === s.id), vs = (r?: number | null) => (r ? `${times(r)} no skill` : "for one page");
   const stats = [
     ["Rank", place ? `${place} of ${rated.length}` : "Not yet", "among rated skills"],
     ["Average lift", me?.lift == null ? "Not yet" : signed(me.lift), me?.lift == null ? `after ${setting("min_votes")} votes` : "over no skill"],
     ["Votes", (me?.votes ?? 0).toLocaleString("en-US"), "all blind"],
+    ...(cost?.seconds != null ? [["Time per page", clock(cost.seconds), vs(cost.slower)]] : []),
+    ...(cost?.tokens != null ? [["Tokens per page", many(cost.tokens), vs(cost.heavier)]] : []),
+    ...(cost?.written != null ? [["Tokens written", many(cost.written), "for one page"]] : []),
   ];
   return (
     <>

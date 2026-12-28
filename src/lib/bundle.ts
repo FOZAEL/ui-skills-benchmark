@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { db, newId, now, OUTPUT_DIR } from "./db";
+import { cleanUsage } from "./usage";
 
 /** A bundle is a manifest.json plus the pages it names. The seed folder and the admin import use the same format. */
 export type BundleSkill = {
@@ -9,7 +10,7 @@ export type BundleSkill = {
   files?: { name: string; what: string; size: string }[]; files_note?: string; baseline?: boolean; status?: "tested" | "waiting" | "hidden";
   safety?: "passed" | "pending" | "failed"; safety_note?: string; sort?: number;
 };
-export type BundleOutput = { skill: string; model: string; type: string; html: string; light?: string; dark?: string; prompt?: string; meta?: Record<string, unknown> };
+export type BundleOutput = { skill: string; model: string; type: string; html: string; light?: string; dark?: string; prompt?: string; /** Time and tokens, see usage.ts */ meta?: unknown };
 export type Manifest = {
   skills?: BundleSkill[];
   models?: { slug: string; name: string; maker?: string; api_id?: string; effort?: string; sort?: number }[];
@@ -17,7 +18,7 @@ export type Manifest = {
   outputs?: BundleOutput[];
 };
 export type Read = (file: string) => Buffer | null;
-export type Report = { skills: number; models: number; types: number; added: number; replaced: number; same: number; problems: string[] };
+export type Report = { skills: number; models: number; types: number; added: number; replaced: number; noted: number; same: number; problems: string[] };
 
 export const MAX_HTML = 6_000_000;
 const SLUG = /^[a-z0-9][a-z0-9.-]{0,60}$/;
@@ -30,10 +31,11 @@ export function deleteOutputFiles(id: string) {
   for (const f of files(id)) rmSync(f, { force: true });
 }
 
-/** Saves one page into its slot. A different page already there is kept as "replaced", with its votes set aside. */
-export function saveOutput(o: { skillId: number; modelId: number; typeId: number; html: Buffer; light?: Buffer | null; dark?: Buffer | null; prompt: string; meta?: object; source: string }): "added" | "replaced" | "same" {
+/** Saves one page into its slot. A different page already there is kept as "replaced", with its votes set aside. "noted" means only its time or tokens were new. */
+export function saveOutput(o: { skillId: number; modelId: number; typeId: number; html: Buffer; light?: Buffer | null; dark?: Buffer | null; prompt: string; meta?: unknown; source: string }): "added" | "replaced" | "noted" | "same" {
   const hash = sha(o.html), thumbs = isWebp(o.light ?? null) && isWebp(o.dark ?? null);
-  const old = db().prepare("SELECT id, hash, thumbs FROM outputs WHERE skill_id = ? AND model_id = ? AND type_id = ? AND state <> 'replaced'").get(o.skillId, o.modelId, o.typeId) as { id: string; hash: string; thumbs: number } | undefined;
+  const use = cleanUsage(o.meta), meta = JSON.stringify(use ?? {});
+  const old = db().prepare("SELECT id, hash, thumbs, meta_json FROM outputs WHERE skill_id = ? AND model_id = ? AND type_id = ? AND state <> 'replaced'").get(o.skillId, o.modelId, o.typeId) as { id: string; hash: string; thumbs: number; meta_json: string } | undefined;
   const pictures = (id: string) => {
     const [, light, dark] = files(id);
     writeFileSync(light, o.light!);
@@ -44,7 +46,9 @@ export function saveOutput(o: { skillId: number; modelId: number; typeId: number
       pictures(old.id);
       db().prepare("UPDATE outputs SET thumbs = 1 WHERE id = ?").run(old.id);
     }
-    return "same";
+    if (!use || old.meta_json === meta) return "same";
+    db().prepare("UPDATE outputs SET meta_json = ? WHERE id = ?").run(meta, old.id);
+    return "noted";
   }
   const id = newId(12);
   writeFileSync(files(id)[0], o.html);
@@ -53,7 +57,7 @@ export function saveOutput(o: { skillId: number; modelId: number; typeId: number
     if (old) db().prepare("UPDATE outputs SET state = 'replaced' WHERE id = ?").run(old.id);
     db()
       .prepare("INSERT INTO outputs (id, skill_id, model_id, type_id, hash, thumbs, prompt, meta_json, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .run(id, o.skillId, o.modelId, o.typeId, hash, thumbs ? 1 : 0, o.prompt, JSON.stringify(o.meta ?? {}), o.source, now());
+      .run(id, o.skillId, o.modelId, o.typeId, hash, thumbs ? 1 : 0, o.prompt, meta, o.source, now());
   })();
   return old ? "replaced" : "added";
 }
@@ -63,7 +67,7 @@ export function saveOutput(o: { skillId: number; modelId: number; typeId: number
  * so edits made in the admin page are never overwritten. Only a waiting skill that now has pages is promoted.
  */
 export function importBundle(m: Manifest, read: Read, source: string): Report {
-  const r: Report = { skills: 0, models: 0, types: 0, added: 0, replaced: 0, same: 0, problems: [] };
+  const r: Report = { skills: 0, models: 0, types: 0, added: 0, replaced: 0, noted: 0, same: 0, problems: [] };
   const okSlug = (kind: string, slug: unknown) => (typeof slug === "string" && SLUG.test(slug) ? true : (r.problems.push(`${kind} "${String(slug)}" has an address that can't be used.`), false));
   db().transaction(() => {
     const skill = db().prepare(
