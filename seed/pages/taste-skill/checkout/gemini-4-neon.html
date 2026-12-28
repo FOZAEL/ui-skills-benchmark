@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Bramwell Furniture</title>
+  
+  
+  
+  <style>
+    /* =====================================================================
+       Bramwell Furniture — Checkout
+       Palette rooted in oiled white oak, unbleached linen, cast iron, and kiln terracotta.
+       Default: Light mode. Setting data-theme="dark" on <html> activates Dark mode.
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #f4efe6;
+      --surface: #fcfaf5;
+      --surface-subtle: #eee8dc;
+      --surface-hover: #e6dfd1;
+      --surface-input: #ffffff;
+      --ink: #191714;
+      --ink-2: #443e36;
+      --ink-muted: #625a4f;
+      --line: rgba(25, 23, 20, 0.13);
+      --line-strong: rgba(25, 23, 20, 0.28);
+
+      --accent: #ed4d22;
+      --accent-ink: #0e0c0a;
+      --accent-text: #b23513;
+      --accent-soft: rgba(237, 77, 34, 0.08);
+      --accent-ring: rgba(237, 77, 34, 0.32);
+
+      --ok: #215938;
+      --ok-bg: rgba(33, 89, 56, 0.09);
+      --warn: #864e00;
+      --warn-bg: rgba(134, 78, 0, 0.10);
+      --err: #ad261b;
+      --err-bg: rgba(173, 38, 27, 0.08);
+
+      --focus-ring: #191714;
+      --focus-halo: #fcfaf5;
+
+      /* Furniture architectural illustration tones (Light — upper-left sun) */
+      --oak-top: #e2c8a2;
+      --oak-mid: #c7a06f;
+      --oak-dark: #997345;
+      --cord-top: #efe6d3;
+      --cord-mid: #d7c7a8;
+      --cord-dark: #b39f79;
+      --linen-top: #ebe5d8;
+      --linen-mid: #d4cbb9;
+      --linen-dark: #b2a690;
+      --brass-top: #dcba70;
+      --brass-mid: #ba9447;
+      --brass-dark: #886829;
+      --svg-line: #2d251c;
+      --svg-guide: rgba(45, 37, 28, 0.45);
+      --cast-shadow: rgba(25, 23, 20, 0.14);
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --font: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #12110f;
+      --surface: #1a1815;
+      --surface-subtle: #23201c;
+      --surface-hover: #2d2923;
+      --surface-input: #141310;
+      --ink: #f3eee5;
+      --ink-2: #cfc7ba;
+      --ink-muted: #9e9587;
+      --line: rgba(243, 238, 229, 0.13);
+      --line-strong: rgba(243, 238, 229, 0.27);
+
+      --accent: #ed4d22;
+      --accent-ink: #0b0a08;
+      --accent-text: #f3815e;
+      --accent-soft: rgba(237, 77, 34, 0.14);
+      --accent-ring: rgba(243, 129, 94, 0.36);
+
+      --ok: #78c998;
+      --ok-bg: rgba(120, 201, 152, 0.13);
+      --warn: #eab55e;
+      --warn-bg: rgba(234, 181, 94, 0.13);
+      --err: #f38278;
+      --err-bg: rgba(243, 130, 120, 0.14);
+
+      --focus-ring: #f3eee5;
+      --focus-halo: #12110f;
+
+      /* Furniture architectural illustration tones (Dark — upper-left warm light) */
+      --oak-top: #caa97d;
+      --oak-mid: #a37f52;
+      --oak-dark: #715432;
+      --cord-top: #d7cbb3;
+      --cord-mid: #b3a487;
+      --cord-dark: #827359;
+      --linen-top: #d1c9ba;
+      --linen-mid: #aba290;
+      --linen-dark: #7c7465;
+      --brass-top: #cca85e;
+      --brass-mid: #a07d39;
+      --brass-dark: #6b511e;
+      --svg-line: #ede5d8;
+      --svg-guide: rgba(237, 229, 216, 0.45);
+      --cast-shadow: rgba(0, 0, 0, 0.44);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       Top Brand Bar (brand sits cleanly outside menu)
+       ===================================================================== */
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .site-header__inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0.78rem clamp(1rem, 2.75vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand__name {
+      font-size: 1.25rem;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      font-synthesis: none;
+    }
+    .brand__place {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0.2rem;
+      color: var(--ink-2);
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: var(--r-sm);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .nav-btn:hover {
+      color: var(--ink);
+    }
+    .nav-btn[aria-expanded="true"] {
+      color: var(--accent-text);
+    }
+    .nav-btn--theme {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 0.875rem;
+    }
+    .nav-btn--theme:hover {
+      background: var(--surface-hover);
+    }
+    .nav-btn svg {
+      flex: none;
+    }
+
+    /* Inline Showroom Help Panel (expands directly below header when requested) */
+    .help-drawer {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+    .help-drawer[hidden] {
+      display: none;
+    }
+    .help-drawer__inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1rem clamp(1rem, 2.75vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      font-size: 0.9375rem;
+    }
+    .help-drawer__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.75rem;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .help-drawer__facts strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       Drawn Taste Skill Inline Workspace Frame (.ts-inline)
+       ===================================================================== */
+    .ts-inline {
+      box-sizing: border-box;
+      display: grid;
+      isolation: isolate;
+      max-width: 1360px;
+      margin: 0 auto;
+      --space: clamp(1rem, 2.75vw, 2.5rem);
+      padding: clamp(1.1rem, 1.6vw, 1.5rem) var(--space) 3rem;
+      gap: 0.4rem var(--space);
+      align-items: start;
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+      grid-template-columns: minmax(0, 5fr) minmax(18rem, 3fr);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        "title tools"
+        "scope tools"
+        "work work";
+      font-family: var(--font);
+    }
+    .ts-inline > * {
+      margin: 0;
+      min-inline-size: 0;
+    }
+    .ts-inline :where(label, button, input, select, textarea) {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      box-sizing: border-box;
+      font: inherit;
+    }
+    :where(.ts-inline :is(img, video, svg, canvas)) {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+      object-fit: contain;
+    }
+    .ts-inline > .title {
+      grid-area: title;
+      font-family: var(--font);
+      font-weight: 630;
+      font-synthesis: none;
+      line-height: 1.18;
+      letter-spacing: normal;
+      text-wrap: balance;
+      font-size: clamp(1.5rem, 1.2rem + 0.7vw, 2rem);
+      align-self: center;
+    }
+    .ts-inline > .tools {
+      grid-area: tools;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 1.25rem;
+      justify-content: end;
+      align-self: center;
+      font-weight: 500;
+      letter-spacing: normal;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .ts-inline > .scope {
+      grid-area: scope;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.15rem;
+      color: var(--ink-2);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .ts-inline > .work {
+      grid-area: work;
+      display: grid;
+      grid-auto-rows: max-content;
+      gap: 1.25rem;
+      margin-top: 0.85rem;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .ts-inline > .work [aria-expanded="true"] {
+      font-weight: 650;
+    }
+    .ts-inline [hidden]:not([hidden="until-found"]) {
+      display: none;
+    }
+
+    .scope-meta {
+      color: var(--ink-muted);
+    }
+    .scope-undo {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--r-sm);
+      background: var(--warn-bg);
+      color: var(--ink);
+      font-size: 0.875rem;
+    }
+    .scope-undo[hidden] {
+      display: none;
+    }
+
+    /* =====================================================================
+       Two-Column Checkout Grid (1440px Primary Layout)
+       ===================================================================== */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.54fr) minmax(24rem, 1fr);
+      gap: clamp(1.5rem, 2.8vw, 2.75rem);
+      align-items: start;
+    }
+
+    /* =====================================================================
+       Left Column: Inline-Editable Checkout Ledger
+       ===================================================================== */
+    .ledger {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      overflow: clip;
+    }
+
+    .ledger-row {
+      padding: 1.55rem 1.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .ledger-row:last-child {
+      border-bottom: 0;
+    }
+    .ledger-row--open {
+      background: var(--surface);
+    }
+
+    .ledger-row__head {
+      display: grid;
+      grid-template-columns: minmax(10.5rem, 12.5rem) minmax(0, 1fr) auto;
+      gap: 0.4rem 1.25rem;
+      align-items: baseline;
+    }
+    .ledger-row__name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 620;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .ledger-row__summary {
+      min-width: 0;
+      color: var(--ink-2);
+      font-size: 0.9375rem;
+      line-height: 1.48;
+    }
+    .ledger-row__summary strong {
+      color: var(--ink);
+      font-weight: 550;
+    }
+    .ledger-row__subline {
+      display: block;
+      margin-top: 0.2rem;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+    }
+    .ledger-row__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .ledger-row__status--ok {
+      color: var(--ok);
+    }
+    .ledger-row__status--warn {
+      color: var(--warn);
+    }
+
+    /* Row action link-button (trigger stays pinned in place) */
+    .row-trigger {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0.25rem 0.45rem;
+      margin: -0.25rem -0.45rem -0.25rem 0;
+      color: var(--accent-text);
+      font-size: 0.9375rem;
+      font-weight: 550;
+      cursor: pointer;
+      border-radius: var(--r-sm);
+      white-space: nowrap;
+      justify-self: end;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .row-trigger:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Shallow inline editor inside the row */
+    .row-editor {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+    .row-editor[hidden] {
+      display: none;
+    }
+
+    /* =====================================================================
+       Form Controls
+       ===================================================================== */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem 1rem;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-8  { grid-column: span 8; }
+    .col-6  { grid-column: span 6; }
+    .col-5  { grid-column: span 5; }
+    .col-4  { grid-column: span 4; }
+    .col-3  { grid-column: span 3; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field label,
+    .fieldset-legend {
+      font-size: 0.875rem;
+      font-weight: 550;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+    .field-error {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--err);
+      line-height: 1.35;
+    }
+    .field-error[hidden] {
+      display: none;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface-input);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .input::placeholder,
+    .textarea::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.78;
+    }
+    .input:hover,
+    .select:hover,
+    .textarea:hover {
+      border-color: var(--ink-muted);
+    }
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input[aria-invalid="true"],
+    .select[aria-invalid="true"],
+    .textarea[aria-invalid="true"] {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+    .select option {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .textarea {
+      resize: vertical;
+      min-height: 4.5rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap .input {
+      padding-right: 5.5rem;
+    }
+    .input-tag {
+      position: absolute;
+      right: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 550;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+    .check-row input[type="checkbox"] {
+      width: 1.08rem;
+      height: 1.08rem;
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      flex: none;
+      cursor: pointer;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Secondary & quiet buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 550;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+    }
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+    .btn--ink {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .btn--ink:hover {
+      opacity: 0.9;
+    }
+    .btn--ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-2);
+    }
+    .btn--ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+    .btn--sm {
+      padding: 0.36rem 0.72rem;
+      font-size: 0.875rem;
+    }
+
+    /* =====================================================================
+       Choice Cards (Delivery Tiers, Access Levels, Payment Methods)
+       ===================================================================== */
+    .choice-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .choice-fieldset legend {
+      padding: 0;
+      margin-bottom: 0.65rem;
+      font-size: 0.875rem;
+      font-weight: 580;
+      color: var(--ink);
+    }
+    .choice-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .choice-option {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.2rem 0.85rem;
+      align-items: start;
+      padding: 0.95rem 1.05rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface-input);
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .choice-option:hover {
+      background: var(--surface-subtle);
+    }
+    .choice-option:has(input:checked) {
+      border-color: var(--accent-text);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent-text);
+    }
+    .choice-option input[type="radio"] {
+      width: 1.08rem;
+      height: 1.08rem;
+      margin-top: 0.18rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .choice-option__title {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    .choice-option__desc {
+      grid-column: 2 / 4;
+      color: var(--ink-2);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      margin-top: 0.15rem;
+    }
+    .choice-option__price {
+      font-weight: 620;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Delivery Date & Window Grid */
+    .schedule-block {
+      margin-top: 1.25rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 1rem;
+    }
+    .schedule-block[hidden] {
+      display: none;
+    }
+    .slot-group {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .slot-label {
+      font-size: 0.875rem;
+      font-weight: 560;
+      color: var(--ink);
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .slot-grid--windows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .slot-btn {
+      appearance: none;
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface-input);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .slot-btn:hover {
+      background: var(--surface-subtle);
+    }
+    .slot-btn[aria-pressed="true"] {
+      border-color: var(--accent-text);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent-text);
+    }
+    .slot-btn__main {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .slot-btn__sub {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pickup details box */
+    .pickup-note {
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--r-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      display: grid;
+      gap: 0.3rem;
+    }
+    .pickup-note[hidden] {
+      display: none;
+    }
+    .pickup-note strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Parcel split fulfillment notice */
+    .parcel-note {
+      margin-top: 1.15rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--r-sm);
+      background: var(--surface-subtle);
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .parcel-note[hidden] {
+      display: none;
+    }
+    .parcel-note svg {
+      flex: none;
+      margin-top: 0.15rem;
+      color: var(--ink-muted);
+    }
+
+    /* Doorway clearance readout inside address editor */
+    .clearance-box {
+      padding: 0.85rem 1rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: grid;
+      gap: 0.55rem;
+    }
+    .clearance-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+    .clearance-input-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .clearance-input-group .input {
+      width: 5.2rem;
+      text-align: right;
+      padding: 0.42rem 0.6rem;
+    }
+    .clearance-verdict {
+      font-size: 0.875rem;
+      font-weight: 540;
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--r-sm);
+    }
+    .clearance-verdict--ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .clearance-verdict--warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    /* =====================================================================
+       Payment Tabs & Panels
+       ===================================================================== */
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .pay-tab {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 0.9rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface-input);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 560;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .pay-tab:hover {
+      background: var(--surface-subtle);
+    }
+    .pay-tab[aria-selected="true"] {
+      border-color: var(--accent-text);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent-text);
+    }
+    .pay-tab svg {
+      flex: none;
+      color: var(--ink-2);
+    }
+    .pay-tab[aria-selected="true"] svg {
+      color: var(--accent-text);
+    }
+
+    .pay-panel[hidden] {
+      display: none;
+    }
+
+    .plan-box {
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--surface-subtle);
+      display: grid;
+      gap: 0.55rem;
+    }
+    .plan-box__figure {
+      font-size: 1.25rem;
+      font-weight: 630;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .plan-box__meta {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .billing-block {
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    /* =====================================================================
+       Right Column: Sticky Order Summary
+       ===================================================================== */
+    .summary {
+      position: sticky;
+      top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .summary__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .summary__title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 630;
+      color: var(--ink);
+    }
+    .summary__count {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Furniture Order Items */
+    .cart-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+      gap: 0.2rem 0.9rem;
+      align-items: start;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .item-thumb {
+      width: 5.25rem;
+      height: 4.2rem;
+      border-radius: var(--r-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 0.2rem;
+      overflow: hidden;
+    }
+    .item-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .item-info {
+      min-width: 0;
+      display: grid;
+      gap: 0.22rem;
+    }
+    .item-name {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+    .item-spec {
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .swatch {
+      display: inline-block;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      flex: none;
+    }
+    .swatch--oak   { background: var(--oak-mid); }
+    .swatch--cord  { background: var(--cord-mid); }
+    .swatch--linen { background: var(--linen-mid); }
+
+    .item-ship {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      margin-top: 0.35rem;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface-input);
+    }
+    .stepper__btn {
+      appearance: none;
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms ease;
+    }
+    .stepper__btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+    }
+    .stepper__btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .stepper__val {
+      min-width: 1.6rem;
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 580;
+      color: var(--ink);
+    }
+    .item-remove {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0.2rem 0.3rem;
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .item-remove:hover {
+      color: var(--err);
+      background: var(--err-bg);
+    }
+
+    .item-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .item-price__total {
+      font-size: 0.9375rem;
+      font-weight: 620;
+      color: var(--ink);
+      display: block;
+    }
+    .item-price__each {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 0.12rem;
+    }
+
+    .empty-cart {
+      padding: 1.25rem;
+      border-radius: var(--r-sm);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: 0.7rem;
+      justify-items: start;
+    }
+    .empty-cart[hidden] {
+      display: none;
+    }
+
+    /* Trade / Promo Code Row */
+    .promo-section {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.6rem;
+    }
+    .promo-toggle {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--accent-text);
+      font-size: 0.875rem;
+      font-weight: 560;
+      cursor: pointer;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .promo-toggle:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .promo-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
+    }
+    .promo-form[hidden] {
+      display: none;
+    }
+    .promo-applied {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--r-sm);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 0.875rem;
+      font-weight: 550;
+    }
+    .promo-applied[hidden] {
+      display: none;
+    }
+
+    /* Reconciled Totals */
+    .totals {
+      margin: 0;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.44rem;
+      font-size: 0.9375rem;
+    }
+    .totals__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .totals__row[hidden] {
+      display: none;
+    }
+    .totals__row dt {
+      color: var(--ink-2);
+    }
+    .totals__row dd {
+      margin: 0;
+      font-weight: 550;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .totals__row--discount dd {
+      color: var(--ok);
+    }
+    .totals__row--grand {
+      margin-top: 0.35rem;
+      padding-top: 0.72rem;
+      border-top: 1px solid var(--line-strong);
+      align-items: baseline;
+    }
+    .totals__row--grand dt {
+      font-size: 1rem;
+      font-weight: 630;
+      color: var(--ink);
+    }
+    .totals__row--grand dd {
+      font-size: 1.45rem;
+      font-weight: 660;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .totals__currency {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-right: 0.3rem;
+    }
+    @keyframes totalFlash {
+      0% { background: var(--accent-soft); }
+      100% { background: transparent; }
+    }
+    .totals__row--flash {
+      border-radius: 4px;
+      animation: totalFlash 550ms ease-out;
+    }
+
+    /* =====================================================================
+       Drawn Taste Skill Cuff Button (.ts-button from button.mjs)
+       ===================================================================== */
+    .ts-button {
+      --ts-fill: var(--accent);
+      --ts-label: var(--accent-ink);
+      display: inline-block;
+      align-content: center;
+      position: relative;
+      isolation: isolate;
+      box-sizing: border-box;
+      width: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 2.75rem;
+      min-block-size: 3.125em;
+      padding: 0.78em min(1.42em, 24px);
+      appearance: none;
+      border: 0;
+      border-radius: 1.5625em;
+      color: var(--ts-label);
+      background: transparent;
+      text-decoration: none;
+      font: inherit;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: normal;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: break-word;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 150ms ease;
+    }
+    @media screen and (forced-colors: none) {
+      .ts-button:is(:any-link, :hover, :focus, :active) {
+        color: var(--ts-label);
+        background: transparent;
+        text-decoration: none;
+      }
+    }
+    .ts-button::before {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0;
+      background: var(--ts-fill);
+      border-radius: inherit;
+    }
+    .ts-button::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0;
+      border: 1.5px solid var(--ts-fill);
+      border-radius: inherit;
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    .ts-button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 3px var(--focus-halo);
+    }
+    .ts-button:is(:disabled, [aria-disabled="true"]) {
+      cursor: not-allowed;
+      opacity: 0.58;
+      filter: grayscale(1);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ts-button::before,
+      .ts-button::after {
+        transition: transform 230ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms ease-out;
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+        transform: scale(0.985);
+      }
+      .ts-button:not(:disabled, [aria-disabled="true"]):hover::after {
+        transform: scale(1.02, 1.13);
+        opacity: 1;
+      }
+    }
+    .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+      transition-duration: 90ms;
+      transform: scale(0.975);
+    }
+    .ts-button:not(:disabled, [aria-disabled="true"]):active::after {
+      transition-duration: 90ms;
+      opacity: 0;
+    }
+
+    .submit-block {
+      display: grid;
+      gap: 0.7rem;
+    }
+    .submit-error {
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--r-sm);
+      background: var(--err-bg);
+      border: 1px solid var(--err);
+      color: var(--err);
+      font-size: 0.875rem;
+      font-weight: 520;
+      line-height: 1.4;
+    }
+    .submit-error[hidden] {
+      display: none;
+    }
+    .submit-recap {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .submit-terms {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    /* =====================================================================
+       Order Recorded Confirmation Sheet (shown cleanly on valid submit)
+       ===================================================================== */
+    .receipt-sheet {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: grid;
+      gap: 1.5rem;
+    }
+    .receipt-sheet[hidden] {
+      display: none;
+    }
+    .receipt-sheet__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .receipt-sheet__title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 630;
+      color: var(--ink);
+    }
+    .receipt-sheet__notice {
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--r-sm);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 0.9375rem;
+      font-weight: 540;
+    }
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .receipt-col h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.875rem;
+      font-weight: 620;
+      color: var(--ink-muted);
+    }
+    .receipt-col p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       Quiet Legal Footer
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .site-footer__inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.4rem clamp(1rem, 2.75vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .site-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.35rem;
+    }
+    .site-footer__links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    .site-footer__links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       Responsive Rules (1024px, 810px, 600px, 390px, 320px)
+       ===================================================================== */
+    @media (max-width: 1060px) {
+      .checkout-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 810px) {
+      .ts-inline {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(4, auto);
+        grid-template-areas:
+          "title"
+          "tools"
+          "scope"
+          "work";
+        min-block-size: auto;
+      }
+      .ts-inline > .tools {
+        justify-content: start;
+        flex-direction: row;
+        align-items: center;
+      }
+      .ledger-row {
+        padding: 1.25rem 1.15rem;
+      }
+      .ledger-row__head {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .ledger-row__name {
+        grid-column: 1;
+      }
+      .row-trigger {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .ledger-row__summary {
+        grid-column: 1 / -1;
+      }
+      .slot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pay-methods {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .receipt-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .col-8, .col-6, .col-5, .col-4, .col-3 {
+        grid-column: span 12;
+      }
+      .slot-grid--windows {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cart-item {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+      }
+      .item-thumb {
+        width: 4.5rem;
+        height: 3.7rem;
+      }
+      .item-price {
+        grid-column: 2;
+        text-align: left;
+        margin-top: 0.2rem;
+      }
+      .summary {
+        padding: 1.25rem 1.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      .site-header__inner .header-nav,
+      .row-trigger,
+      .promo-section,
+      .stepper,
+      .item-remove {
+        display: none;
+      }
+      .ts-button {
+        color: black;
+        background: none;
+        border: 1px solid;
+      }
+      .ts-button::before,
+      .ts-button::after {
+        display: none;
+      }
+    }
+  </style>
+<style>/* Fonts packed in by the arena */
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:block;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style></head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#checkout-main">
+        <span class="brand__name">Bramwell</span>
+        <span class="brand__place">Chicago Workshop</span>
+      </a>
+      <nav class="header-nav" aria-label="Checkout utilities">
+        <button type="button" class="nav-btn" id="jump-summary-btn">
+          <span>Order items (<span id="nav-item-count">5</span>)</span>
+        </button>
+        <button type="button" class="nav-btn" id="help-toggle-btn" aria-expanded="false" aria-controls="help-drawer">
+          <span>Showroom support</span>
+        </button>
+        <button type="button" class="nav-btn nav-btn--theme" id="theme-toggle-btn" aria-pressed="false">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span id="theme-label">Dark theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="help-drawer" id="help-drawer" hidden>
+    <div class="help-drawer__inner">
+      <div class="help-drawer__facts">
+        <span><strong>Fulton Market Showroom:</strong> 1044 W Fulton Market, Chicago, IL 60607</span>
+        <span><strong>Delivery Desk:</strong> (312) 555-0140 · Mon–Sat 10:00–18:00 CST</span>
+        <span><strong>Email:</strong> dispatch@bramwellfurniture.example</span>
+      </div>
+      <button type="button" class="btn btn--sm" id="help-close-btn">Close</button>
+    </div>
+  </div>
+
+  <main id="checkout-main" class="ts-inline">
+    <h1 class="title">Checkout</h1>
+
+    <div class="tools" aria-label="Order reference">
+      <span>Order #BR-48219</span>
+      <span aria-hidden="true">·</span>
+      <span>Prices in USD</span>
+    </div>
+
+    <div class="scope" id="scope-bar">
+      <span id="scope-summary">3 pieces (5 items) · White-Glove Freight &amp; Ground Parcel</span>
+      <div class="scope-undo" id="undo-banner" hidden role="status">
+        <span id="undo-text"></span>
+        <button type="button" class="btn btn--sm" id="undo-restore-btn">Restore item</button>
+      </div>
+    </div>
+
+    <div class="work">
+      <!-- Screen-reader live region for total and state announcements -->
+      <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Active Checkout Workspace -->
+      <div class="checkout-grid" id="checkout-workspace">
+        <form id="checkout-form" class="ledger" novalidate>
+
+          <!-- ===============================================================
+               ROW 1: Contact (Collapsed by default with realistic customer)
+               =============================================================== -->
+          <section class="ledger-row" id="row-contact" aria-labelledby="heading-contact">
+            <div class="ledger-row__head">
+              <h2 class="ledger-row__name" id="heading-contact">Contact</h2>
+              <div class="ledger-row__summary" id="summary-contact">
+                <strong id="disp-name">Hannah Kowalski</strong>
+                <span class="ledger-row__subline" id="disp-contact-meta">h.kowalski@oakridge-arch.com · (312) 555-0194 · SMS arrival alerts on</span>
+              </div>
+              <button type="button" class="row-trigger" id="btn-edit-contact" aria-expanded="false" aria-controls="editor-contact">Change</button>
+            </div>
+
+            <div class="row-editor" id="editor-contact" hidden>
+              <div class="field-grid">
+                <div class="field col-12">
+                  <label for="input-name">Full name</label>
+                  <input class="input" id="input-name" name="fullName" type="text" autocomplete="name" value="Hannah Kowalski" required>
+                  <span class="field-error" id="err-name" hidden></span>
+                </div>
+                <div class="field col-6">
+                  <label for="input-email">Email for order receipt</label>
+                  <input class="input" id="input-email" name="email" type="email" autocomplete="email" value="h.kowalski@oakridge-arch.com" required>
+                  <span class="field-error" id="err-email" hidden></span>
+                </div>
+                <div class="field col-6">
+                  <label for="input-phone">Mobile phone for driver call</label>
+                  <input class="input" id="input-phone" name="phone" type="tel" autocomplete="tel" value="(312) 555-0194" required>
+                  <span class="field-hint">Crew calls 30 minutes before arrival.</span>
+                  <span class="field-error" id="err-phone" hidden></span>
+                </div>
+                <div class="col-12">
+                  <label class="check-row">
+                    <input type="checkbox" id="input-sms" checked>
+                    <span>Send SMS updates for window confirmation and 30-minute arrival notice</span>
+                  </label>
+                </div>
+              </div>
+              <div class="editor-actions">
+                <button type="button" class="btn btn--ink" id="save-contact-btn">Save contact</button>
+                <button type="button" class="btn btn--ghost" id="cancel-contact-btn">Cancel</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               ROW 2: Delivery Address & Building Access (Collapsed by default)
+               =============================================================== -->
+          <section class="ledger-row" id="row-address" aria-labelledby="heading-address">
+            <div class="ledger-row__head">
+              <h2 class="ledger-row__name" id="heading-address">Address &amp; access</h2>
+              <div class="ledger-row__summary" id="summary-address">
+                <strong id="disp-address-line">1842 N Damen Ave, Apt 3B, Chicago, IL 60647</strong>
+                <span class="ledger-row__subline" id="disp-access-line">Freight elevator · Buzzer #304, north alley loading zone</span>
+                <span class="ledger-row__status ledger-row__status--ok" id="disp-clearance-line">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span id="disp-clearance-text">34" doorway clears 32" table crate minimum</span>
+                </span>
+              </div>
+              <button type="button" class="row-trigger" id="btn-edit-address" aria-expanded="false" aria-controls="editor-address">Change</button>
+            </div>
+
+            <div class="row-editor" id="editor-address" hidden>
+              <div class="field-grid">
+                <div class="field col-8">
+                  <label for="input-street">Street address</label>
+                  <input class="input" id="input-street" name="street" type="text" autocomplete="street-address" value="1842 N Damen Ave" required>
+                  <span class="field-error" id="err-street" hidden></span>
+                </div>
+                <div class="field col-4">
+                  <label for="input-apt">Apt or suite</label>
+                  <input class="input" id="input-apt" name="apt" type="text" autocomplete="address-line2" value="Apt 3B">
+                </div>
+                <div class="field col-5">
+                  <label for="input-city">City</label>
+                  <input class="input" id="input-city" name="city" type="text" autocomplete="address-level2" value="Chicago" required>
+                  <span class="field-error" id="err-city" hidden></span>
+                </div>
+                <div class="field col-4">
+                  <label for="input-state">State</label>
+                  <select class="select" id="input-state" name="state" autocomplete="address-level1">
+                    <option value="IL" selected>Illinois (10.25% tax)</option>
+                    <option value="WI">Wisconsin (5.50% tax)</option>
+                    <option value="IN">Indiana (7.00% tax)</option>
+                    <option value="MI">Michigan (6.00% tax)</option>
+                    <option value="MN">Minnesota (6.88% tax)</option>
+                    <option value="NY">New York (8.88% tax)</option>
+                  </select>
+                </div>
+                <div class="field col-3">
+                  <label for="input-zip">ZIP code</label>
+                  <input class="input" id="input-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" value="60647" maxlength="10" required>
+                  <span class="field-error" id="err-zip" hidden></span>
+                </div>
+
+                <!-- Building Access Radios -->
+                <div class="col-12">
+                  <fieldset class="choice-fieldset">
+                    <legend>Stairs and elevator access</legend>
+                    <div class="choice-list">
+                      <label class="choice-option">
+                        <input type="radio" name="accessType" value="elevator" checked>
+                        <span class="choice-option__title">Ground floor or freight elevator</span>
+                        <span class="choice-option__price">Included</span>
+                        <span class="choice-option__desc">Standard level entry or elevator cabin at least 84" tall.</span>
+                      </label>
+                      <label class="choice-option">
+                        <input type="radio" name="accessType" value="walkup-low">
+                        <span class="choice-option__title">Walk-up, 2nd or 3rd floor</span>
+                        <span class="choice-option__price">Included</span>
+                        <span class="choice-option__desc">Up to two flights of interior stairs with 36" landing turns.</span>
+                      </label>
+                      <label class="choice-option">
+                        <input type="radio" name="accessType" value="walkup-high">
+                        <span class="choice-option__title">Walk-up, 4th floor or higher</span>
+                        <span class="choice-option__price">+$65.00</span>
+                        <span class="choice-option__desc">Adds a third crew member for upper-floor stair carry.</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- Doorway Clearance Calculator -->
+                <div class="col-12">
+                  <div class="clearance-box">
+                    <div class="clearance-row">
+                      <label for="input-doorway" class="fieldset-legend">Narrowest doorway or hallway along path</label>
+                      <div class="clearance-input-group">
+                        <input class="input" id="input-doorway" type="number" min="20" max="72" step="1" value="34" aria-describedby="doorway-verdict">
+                        <span>inches</span>
+                      </div>
+                    </div>
+                    <div class="clearance-verdict clearance-verdict--ok" id="doorway-verdict">
+                      34" clears the 32" minimum needed for the Oakhaven Extension Table crate (87" × 41" × 8" with legs detached).
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field col-12">
+                  <label for="input-notes">Driver and loading notes</label>
+                  <textarea class="textarea" id="input-notes" rows="2">Buzzer #304, north alley loading zone fits a 26-ft truck.</textarea>
+                </div>
+              </div>
+
+              <div class="editor-actions">
+                <button type="button" class="btn btn--ink" id="save-address-btn">Save address</button>
+                <button type="button" class="btn btn--ghost" id="cancel-address-btn">Cancel</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               ROW 3: Delivery Method & Window (Expanded by default)
+               =============================================================== -->
+          <section class="ledger-row ledger-row--open" id="row-delivery" aria-labelledby="heading-delivery">
+            <div class="ledger-row__head">
+              <h2 class="ledger-row__name" id="heading-delivery">Delivery &amp; window</h2>
+              <div class="ledger-row__summary" id="summary-delivery">
+                <strong id="disp-delivery-method">White-Glove Room-of-Choice · $185.00</strong>
+                <span class="ledger-row__subline" id="disp-delivery-slot">Tue, Jan 12, 2027 · 8:00 AM – 12:00 PM · Parcel item ships separately</span>
+              </div>
+              <button type="button" class="row-trigger" id="btn-edit-delivery" aria-expanded="true" aria-controls="editor-delivery">Hide</button>
+            </div>
+
+            <div class="row-editor" id="editor-delivery">
+              <div id="freight-section-wrap">
+              <fieldset class="choice-fieldset">
+                <legend id="freight-legend">Freight delivery for 2 pieces (240 lb)</legend>
+                <div class="choice-list" id="delivery-tier-list">
+                  <label class="choice-option">
+                    <input type="radio" name="deliveryTier" value="white-glove" checked>
+                    <span class="choice-option__title">White-Glove Room-of-Choice</span>
+                    <span class="choice-option__price">$185.00</span>
+                    <span class="choice-option__desc">Two-person crew carries each piece into your dining room, mounts the oak table legs, levels feet, and hauls away all crating.</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="deliveryTier" value="threshold">
+                    <span class="choice-option__title">Threshold Covered Entry</span>
+                    <span class="choice-option__price">$95.00</span>
+                    <span class="choice-option__desc">Placed inside your first dry entry or garage in protective factory crating. Assembly and crate removal not included.</span>
+                  </label>
+                  <label class="choice-option">
+                    <input type="radio" name="deliveryTier" value="pickup">
+                    <span class="choice-option__title">Showroom Pickup — Fulton Market</span>
+                    <span class="choice-option__price">Free</span>
+                    <span class="choice-option__desc">Collect from our 1044 W Fulton Market loading dock, Chicago. Crew helps load; bring moving blankets and straps.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Freight Delivery Schedule -->
+              <div class="schedule-block" id="schedule-block">
+                <div class="slot-group">
+                  <span class="slot-label" id="label-delivery-date">Select freight delivery date (January 2027)</span>
+                  <div class="slot-grid" role="group" aria-labelledby="label-delivery-date" id="date-slot-grid">
+                    <button type="button" class="slot-btn" data-date="Tue, Jan 12, 2027" aria-pressed="true">
+                      <span class="slot-btn__main">Tue, Jan 12</span>
+                      <span class="slot-btn__sub">Earliest</span>
+                    </button>
+                    <button type="button" class="slot-btn" data-date="Thu, Jan 14, 2027" aria-pressed="false">
+                      <span class="slot-btn__main">Thu, Jan 14</span>
+                      <span class="slot-btn__sub">Open</span>
+                    </button>
+                    <button type="button" class="slot-btn" data-date="Sat, Jan 16, 2027" aria-pressed="false">
+                      <span class="slot-btn__main">Sat, Jan 16</span>
+                      <span class="slot-btn__sub">Weekend</span>
+                    </button>
+                    <button type="button" class="slot-btn" data-date="Tue, Jan 19, 2027" aria-pressed="false">
+                      <span class="slot-btn__main">Tue, Jan 19</span>
+                      <span class="slot-btn__sub">Open</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="slot-group">
+                  <span class="slot-label" id="label-delivery-window">Arrival window</span>
+                  <div class="slot-grid slot-grid--windows" role="group" aria-labelledby="label-delivery-window" id="window-slot-grid">
+                    <button type="button" class="slot-btn" data-window="8:00 AM – 12:00 PM" aria-pressed="true">
+                      <span class="slot-btn__main">8:00 AM – 12:00 PM</span>
+                      <span class="slot-btn__sub">Morning route · 30-min call ahead</span>
+                    </button>
+                    <button type="button" class="slot-btn" data-window="1:00 PM – 5:00 PM" aria-pressed="false">
+                      <span class="slot-btn__main">1:00 PM – 5:00 PM</span>
+                      <span class="slot-btn__sub">Afternoon route · 30-min call ahead</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pickup Details (shown when Showroom Pickup selected) -->
+              <div class="pickup-note" id="pickup-note" hidden>
+                <strong>Fulton Market Loading Dock · Ready Thu, Jan 7, 2027</strong>
+                <span>1044 W Fulton Market (rear bay on N Morgan St), Chicago, IL 60607.</span>
+                <span>Pickup hours: Tue–Sat, 10:00 AM – 5:30 PM. Orders are held for 14 days at no charge. Minimum vehicle cargo length for table crate: 88 inches.</span>
+              </div>
+              </div>
+
+              <!-- Ground Parcel Split Notice -->
+              <div class="parcel-note" id="parcel-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+                  <path d="M12 22V12"/>
+                  <polyline points="3.29 7 12 12 20.71 7"/>
+                </svg>
+                <span><strong>Parcel shipment (included):</strong> Linen Table Runner &amp; Beeswax Care Kit ships separately via UPS Ground and arrives Jan 4 – Jan 5, 2027.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               ROW 4: Payment (Expanded by default — final decision step)
+               =============================================================== -->
+          <section class="ledger-row ledger-row--open" id="row-payment" aria-labelledby="heading-payment">
+            <div class="ledger-row__head">
+              <h2 class="ledger-row__name" id="heading-payment">Payment</h2>
+              <div class="ledger-row__summary" id="summary-payment">
+                <strong id="disp-payment-method">Credit or debit card</strong>
+                <span class="ledger-row__subline" id="disp-payment-sub">Charged upon order confirmation · Billing matches delivery address</span>
+              </div>
+              <button type="button" class="row-trigger" id="btn-edit-payment" aria-expanded="true" aria-controls="editor-payment">Hide</button>
+            </div>
+
+            <div class="row-editor" id="editor-payment">
+              <div class="pay-methods" role="tablist" aria-label="Payment method">
+                <button type="button" class="pay-tab" role="tab" id="tab-card" aria-selected="true" aria-controls="panel-card" data-pay="card">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="5" rx="2"/>
+                    <line x1="2" x2="22" y1="10" y2="10"/>
+                  </svg>
+                  <span>Card</span>
+                </button>
+                <button type="button" class="pay-tab" role="tab" id="tab-ach" aria-selected="false" aria-controls="panel-ach" data-pay="ach">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" x2="21" y1="22" y2="22"/>
+                    <line x1="6" x2="6" y1="18" y2="11"/>
+                    <line x1="10" x2="10" y1="18" y2="11"/>
+                    <line x1="14" x2="14" y1="18" y2="11"/>
+                    <line x1="18" x2="18" y1="18" y2="11"/>
+                    <polygon points="12 2 20 7 4 7"/>
+                  </svg>
+                  <span>Bank ACH</span>
+                </button>
+                <button type="button" class="pay-tab" role="tab" id="tab-monthly" aria-selected="false" aria-controls="panel-monthly" data-pay="monthly">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="4" rx="2"/>
+                    <line x1="16" x2="16" y1="2" y2="6"/>
+                    <line x1="8" x2="8" y1="2" y2="6"/>
+                    <line x1="3" x2="21" y1="10" y2="10"/>
+                  </svg>
+                  <span>12-Month 0%</span>
+                </button>
+              </div>
+
+              <!-- Card Panel -->
+              <div class="pay-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
+                <div class="field-grid">
+                  <div class="field col-12">
+                    <label for="input-card-number">Card number</label>
+                    <div class="input-wrap">
+                      <input class="input" id="input-card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4532 0190 4820 1104" maxlength="19" aria-describedby="err-card-number">
+                      <span class="input-tag" id="card-brand-tag">Visa · MC · Amex</span>
+                    </div>
+                    <span class="field-error" id="err-card-number" hidden></span>
+                  </div>
+                  <div class="field col-6">
+                    <label for="input-card-name">Name on card</label>
+                    <input class="input" id="input-card-name" name="cardName" type="text" autocomplete="cc-name" value="Hannah Kowalski" aria-describedby="err-card-name">
+                    <span class="field-error" id="err-card-name" hidden></span>
+                  </div>
+                  <div class="field col-3">
+                    <label for="input-card-exp">Expiry</label>
+                    <input class="input" id="input-card-exp" name="cardExp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="08 / 29" maxlength="7" aria-describedby="err-card-exp">
+                    <span class="field-error" id="err-card-exp" hidden></span>
+                  </div>
+                  <div class="field col-3">
+                    <label for="input-card-cvc">Security code</label>
+                    <input class="input" id="input-card-cvc" name="cardCvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="412" maxlength="4" aria-describedby="err-card-cvc">
+                    <span class="field-error" id="err-card-cvc" hidden></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bank ACH Panel -->
+              <div class="pay-panel" id="panel-ach" role="tabpanel" aria-labelledby="tab-ach" hidden>
+                <div class="field-grid">
+                  <div class="field col-6">
+                    <label for="input-ach-holder">Account holder name</label>
+                    <input class="input" id="input-ach-holder" name="achHolder" type="text" value="Hannah Kowalski" aria-describedby="err-ach-holder">
+                    <span class="field-error" id="err-ach-holder" hidden></span>
+                  </div>
+                  <div class="field col-6">
+                    <label for="input-ach-type">Account type</label>
+                    <select class="select" id="input-ach-type" name="achType">
+                      <option value="checking" selected>Personal checking</option>
+                      <option value="business">Business checking (trade)</option>
+                      <option value="savings">Savings</option>
+                    </select>
+                  </div>
+                  <div class="field col-6">
+                    <label for="input-ach-routing">ABA routing number (9 digits)</label>
+                    <input class="input" id="input-ach-routing" name="achRouting" type="text" inputmode="numeric" placeholder="071000013" maxlength="9" aria-describedby="err-ach-routing">
+                    <span class="field-error" id="err-ach-routing" hidden></span>
+                  </div>
+                  <div class="field col-6">
+                    <label for="input-ach-account">Account number</label>
+                    <input class="input" id="input-ach-account" name="achAccount" type="text" inputmode="numeric" placeholder="1048293014" maxlength="17" aria-describedby="err-ach-account">
+                    <span class="field-error" id="err-ach-account" hidden></span>
+                  </div>
+                  <div class="col-12">
+                    <span class="field-hint">ACH settlement clears in 1–2 business days. Your January 12 freight reservation is held immediately.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 12-Month 0% Payment Plan Panel -->
+              <div class="pay-panel" id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" hidden>
+                <div class="plan-box">
+                  <div class="plan-box__figure" id="monthly-plan-figure">$369.60 / month for 12 months</div>
+                  <p class="plan-box__meta" id="monthly-plan-meta">0% APR · Total financed $4,435.14 · First installment billed on delivery day with zero prepayment penalty.</p>
+                  <label class="check-row">
+                    <input type="checkbox" id="input-plan-agree">
+                    <span>I agree to a soft credit eligibility check and 12 equal monthly installments.</span>
+                  </label>
+                  <span class="field-error" id="err-plan-agree" hidden></span>
+                </div>
+              </div>
+
+              <!-- Billing Address Toggle -->
+              <div class="billing-block">
+                <label class="check-row">
+                  <input type="checkbox" id="input-billing-same" checked>
+                  <span>Billing address is the same as delivery address (<span id="billing-same-preview">1842 N Damen Ave, Chicago, IL 60647</span>)</span>
+                </label>
+
+                <div class="field-grid" id="billing-fields" hidden>
+                  <div class="field col-12">
+                    <label for="input-bill-street">Billing street address</label>
+                    <input class="input" id="input-bill-street" type="text" autocomplete="billing street-address" placeholder="410 N Michigan Ave, Suite 820" aria-describedby="err-bill-street">
+                    <span class="field-error" id="err-bill-street" hidden></span>
+                  </div>
+                  <div class="field col-5">
+                    <label for="input-bill-city">City</label>
+                    <input class="input" id="input-bill-city" type="text" autocomplete="billing address-level2" placeholder="Chicago" aria-describedby="err-bill-city">
+                    <span class="field-error" id="err-bill-city" hidden></span>
+                  </div>
+                  <div class="field col-4">
+                    <label for="input-bill-state">State</label>
+                    <input class="input" id="input-bill-state" type="text" autocomplete="billing address-level1" placeholder="IL" maxlength="2" aria-describedby="err-bill-state">
+                    <span class="field-error" id="err-bill-state" hidden></span>
+                  </div>
+                  <div class="field col-3">
+                    <label for="input-bill-zip">ZIP code</label>
+                    <input class="input" id="input-bill-zip" type="text" inputmode="numeric" autocomplete="billing postal-code" placeholder="60611" maxlength="10" aria-describedby="err-bill-zip">
+                    <span class="field-error" id="err-bill-zip" hidden></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <!-- ===============================================================
+             RIGHT COLUMN: Sticky Order Summary & Live Totals
+             =============================================================== -->
+        <aside class="summary" id="order-summary" aria-labelledby="summary-heading">
+          <div class="summary__head">
+            <h2 class="summary__title" id="summary-heading">Order summary</h2>
+            <span class="summary__count" id="summary-count">5 items · 242 lb</span>
+          </div>
+
+          <ul class="cart-list" id="cart-list"></ul>
+
+          <div class="empty-cart" id="empty-cart" hidden>
+            <span>Your checkout bag has no pieces remaining.</span>
+            <button type="button" class="btn btn--ink btn--sm" id="restore-all-btn">Restore sample order</button>
+          </div>
+
+          <!-- Trade / Promo Code -->
+          <div class="promo-section">
+            <button type="button" class="promo-toggle" id="promo-toggle-btn" aria-expanded="false" aria-controls="promo-box">
+              <span>Add trade or promo code</span>
+            </button>
+
+            <div id="promo-box" hidden>
+              <div class="promo-form">
+                <label class="sr-only" for="input-promo">Trade or promo code</label>
+                <input class="input" id="input-promo" type="text" placeholder="Enter code (e.g. TRADE10)" autocomplete="off">
+                <button type="button" class="btn" id="apply-promo-btn">Apply</button>
+              </div>
+              <span class="field-hint" style="display:block; margin-top:0.35rem;">Sample codes: TRADE10 (10% trade discount) or WINTER50 ($50 off).</span>
+              <span class="field-error" id="err-promo" hidden></span>
+            </div>
+
+            <div class="promo-applied" id="promo-applied" hidden>
+              <span id="promo-applied-label"></span>
+              <button type="button" class="btn btn--sm btn--ghost" id="remove-promo-btn">Remove</button>
+            </div>
+          </div>
+
+          <!-- Itemized Totals -->
+          <dl class="totals" aria-label="Order cost breakdown">
+            <div class="totals__row">
+              <dt>Merchandise subtotal</dt>
+              <dd id="val-subtotal">$3,855.00</dd>
+            </div>
+            <div class="totals__row totals__row--discount" id="row-discount" hidden>
+              <dt id="label-discount">Trade discount</dt>
+              <dd id="val-discount">-$0.00</dd>
+            </div>
+            <div class="totals__row" id="row-freight">
+              <dt id="label-freight">Freight delivery (White-Glove)</dt>
+              <dd id="val-freight">$185.00</dd>
+            </div>
+            <div class="totals__row" id="row-stairs" hidden>
+              <dt>Stair carry (4th+ floor)</dt>
+              <dd id="val-stairs">$65.00</dd>
+            </div>
+            <div class="totals__row" id="row-parcel">
+              <dt>Parcel shipping (UPS Ground)</dt>
+              <dd id="val-parcel">Included</dd>
+            </div>
+            <div class="totals__row">
+              <dt id="label-tax">Estimated sales tax (IL 10.25%)</dt>
+              <dd id="val-tax">$395.14</dd>
+            </div>
+            <div class="totals__row totals__row--grand" id="row-grand-total">
+              <dt>Total</dt>
+              <dd><span class="totals__currency">USD</span><span id="val-total">$4,435.14</span></dd>
+            </div>
+          </dl>
+
+          <!-- Primary CTA (.ts-button cuff style) -->
+          <div class="submit-block">
+            <div class="submit-error" id="submit-error" hidden role="alert"></div>
+            <button type="submit" form="checkout-form" class="ts-button" id="place-order-btn">Place order</button>
+            <p class="submit-recap" id="submit-recap">White-Glove Freight · Tue, Jan 12, 2027 · 8:00 AM – 12:00 PM</p>
+            <p class="submit-terms">Made-to-order oak pieces can be modified or cancelled within 48 hours. 30-day returns on stock seating and textiles. 10-year joinery warranty.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Local Preview Confirmation Sheet (replaces workspace on valid submission) -->
+      <section class="receipt-sheet" id="receipt-sheet" hidden aria-labelledby="receipt-heading">
+        <div class="receipt-sheet__head">
+          <h2 class="receipt-sheet__title" id="receipt-heading">Confirmation #BR-48219</h2>
+          <button type="button" class="btn" id="receipt-back-btn">Return to checkout</button>
+        </div>
+        <div class="receipt-sheet__notice" id="receipt-notice">
+          Demo checkout preview complete — no real payment was processed. A receipt summary is shown below.
+        </div>
+        <div class="receipt-grid" id="receipt-details"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2026 Bramwell Furniture · 1044 W Fulton Market, Chicago, IL 60607</span>
+      <div class="site-footer__links">
+        <a href="#row-delivery">Delivery &amp; Crating</a>
+        <a href="#row-address">Doorway Clearance Guide</a>
+        <a href="#row-payment">10-Year Joinery Warranty</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         Inline Architectural Axonometric Furniture Drawings
+         One light (upper-left), three tones per material, three stroke weights (1.8, 1.1, 0.7).
+         Every SVG carries role="img" and a descriptive aria-label.
+         ===================================================================== */
+      const DRAWINGS = {
+        table: `
+          <svg viewBox="0 0 120 96" role="img" aria-label="Isometric drawing of the Oakhaven solid white oak extension dining table" fill="none">
+            <polygon points="23,73 69,58 108,72 62,87" fill="var(--cast-shadow)"/>
+            <!-- Back right leg -->
+            <polygon points="66,34 70,36 70,58 66,56" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <polygon points="70,36 73,35 73,57 70,58" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Back left leg -->
+            <polygon points="21,46 25,48 25,73 21,71" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <polygon points="25,48 28,47 28,72 25,73" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Under-apron -->
+            <polygon points="24,48 50,58 50,63 24,53" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <polygon points="50,58 95,43 95,48 50,63" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Front left leg -->
+            <polygon points="47,57 51,59 51,84 47,82" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="51,59 54,58 54,83 51,84" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Front right leg -->
+            <polygon points="93,42 97,44 97,69 93,67" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="97,44 100,43 100,68 97,69" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Tabletop slab -->
+            <polygon points="15,41 69,23 105,37 51,55" fill="var(--oak-top)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="15,41 51,55 51,60 15,46" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="51,55 105,37 105,42 51,60" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Center butterfly extension leaf seams -->
+            <line x1="35.5" y1="34.2" x2="71.5" y2="48.2" stroke="var(--svg-guide)" stroke-width="0.7"/>
+            <line x1="48.5" y1="29.8" x2="84.5" y2="43.8" stroke="var(--svg-guide)" stroke-width="0.7"/>
+          </svg>
+        `,
+        chair: `
+          <svg viewBox="0 0 120 96" role="img" aria-label="Isometric drawing of the white oak slat-back dining chair with woven cord seat" fill="none">
+            <polygon points="38,77 62,69 95,78 71,86" fill="var(--cast-shadow)"/>
+            <!-- Back right leg & upright -->
+            <polygon points="60,15 64,16 64,69 60,68" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Back left leg & upright -->
+            <polygon points="37,23 41,24 41,77 37,76" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="41,24 44,23 44,76 41,77" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Backrest horizontal slats -->
+            <polygon points="40,22 62,15 62,22 40,29" fill="var(--oak-top)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="40,32 62,25 62,30 40,37" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Side stretchers -->
+            <line x1="41" y1="67" x2="58" y2="74" stroke="var(--svg-line)" stroke-width="1.1"/>
+            <line x1="61" y1="74" x2="80" y2="67" stroke="var(--svg-line)" stroke-width="1.1"/>
+            <!-- Front right leg -->
+            <polygon points="79,49 83,50 83,77 79,76" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Front left leg -->
+            <polygon points="57,57 61,58 61,85 57,84" fill="var(--oak-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="61,58 64,57 64,84 61,85" fill="var(--oak-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Woven Danish cord seat -->
+            <polygon points="38,49 62,41 83,49 59,57" fill="var(--cord-top)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="38,49 59,57 59,61 38,53" fill="var(--cord-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <polygon points="59,57 83,49 83,53 59,61" fill="var(--cord-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Envelope cord weave diagonals -->
+            <line x1="40" y1="49" x2="81" y2="49" stroke="var(--svg-guide)" stroke-width="0.7"/>
+            <line x1="50" y1="45" x2="71" y2="53" stroke="var(--svg-guide)" stroke-width="0.7"/>
+            <line x1="72" y1="45" x2="49" y2="53" stroke="var(--svg-guide)" stroke-width="0.7"/>
+          </svg>
+        `,
+        linen: `
+          <svg viewBox="0 0 120 96" role="img" aria-label="Isometric drawing of a folded Belgian linen table runner beside a round oak beeswax care tin" fill="none">
+            <polygon points="18,62 60,48 106,65 64,79" fill="var(--cast-shadow)"/>
+            <!-- Folded linen runner (lower fold) -->
+            <polygon points="18,56 60,42 81,50 39,64" fill="var(--linen-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <polygon points="18,56 39,64 39,70 18,62" fill="var(--linen-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="39,64 81,50 81,56 39,70" fill="var(--linen-dark)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Folded linen runner (upper fold) -->
+            <polygon points="21,50 61,36.7 80,44 40,57.3" fill="var(--linen-top)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="21,50 40,57.3 40,62 21,54.7" fill="var(--linen-mid)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <polygon points="40,57.3 80,44 80,48.7 40,62" fill="var(--linen-dark)" stroke="var(--svg-line)" stroke-width="1.1" stroke-linejoin="round"/>
+            <!-- Subtle stitched hem -->
+            <line x1="27" y1="49" x2="61" y2="38" stroke="var(--svg-guide)" stroke-width="0.7"/>
+            <line x1="39" y1="54" x2="73" y2="43" stroke="var(--svg-guide)" stroke-width="0.7"/>
+            <!-- Round beeswax care tin -->
+            <path d="M75 58 V70 C75 74 81 77 88 77 C95 77 101 74 101 70 V58 Z" fill="var(--brass-mid)" stroke="var(--svg-line)" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M88 58 V77 C95 77 101 74 101 70 V58 Z" fill="var(--brass-dark)"/>
+            <ellipse cx="88" cy="58" rx="13" ry="6.5" fill="var(--brass-top)" stroke="var(--svg-line)" stroke-width="1.8"/>
+            <ellipse cx="88" cy="58" rx="8.5" ry="4" stroke="var(--svg-guide)" stroke-width="0.7"/>
+          </svg>
+        `
+      };
+
+      /* =====================================================================
+         Checkout State (pre-filled realistic working order)
+         ===================================================================== */
+      const INITIAL_ITEMS = [
+        {
+          id: 'table-oakhaven',
+          name: 'Oakhaven Extension Dining Table',
+          spec: 'White Oak, oiled · 84" × 38" × 30"',
+          swatch: 'oak',
+          shippingLabel: 'White-Glove Freight · 168 lb',
+          fulfillment: 'freight',
+          unitPrice: 2480,
+          unitWeight: 168,
+          qty: 1,
+          unitNote: '',
+          drawing: 'table'
+        },
+        {
+          id: 'chair-slatback',
+          name: 'Slat-Back Dining Chair (Pair)',
+          spec: 'White Oak, woven cord · 20" × 19" × 31"',
+          swatch: 'cord',
+          shippingLabel: 'White-Glove Freight · 36 lb / pair',
+          fulfillment: 'freight',
+          unitPrice: 640,
+          unitWeight: 36,
+          qty: 2,
+          unitNote: 'pair',
+          drawing: 'chair'
+        },
+        {
+          id: 'linen-kit',
+          name: 'Linen Table Runner & Beeswax Care Kit',
+          spec: 'Unbleached Belgian flax · 108" × 16"',
+          swatch: 'linen',
+          shippingLabel: 'Ground Parcel · ships separately',
+          fulfillment: 'parcel',
+          unitPrice: 95,
+          unitWeight: 2,
+          qty: 1,
+          unitNote: '',
+          drawing: 'linen'
+        }
+      ];
+
+      const TAX_RATES = {
+        IL: { label: 'IL 10.25%', rate: 0.1025 },
+        WI: { label: 'WI 5.50%', rate: 0.055 },
+        IN: { label: 'IN 7.00%', rate: 0.07 },
+        MI: { label: 'MI 6.00%', rate: 0.06 },
+        MN: { label: 'MN 6.88%', rate: 0.06875 },
+        NY: { label: 'NY 8.88%', rate: 0.08875 }
+      };
+
+      const DELIVERY_TIERS = {
+        'white-glove': { name: 'White-Glove Room-of-Choice', short: 'White-Glove', cost: 185 },
+        'threshold':   { name: 'Threshold Covered Entry', short: 'Threshold', cost: 95 },
+        'pickup':      { name: 'Showroom Pickup — Fulton Market', short: 'Showroom pickup', cost: 0 }
+      };
+
+      const ACCESS_TYPES = {
+        'elevator':    { label: 'Freight elevator', fee: 0 },
+        'walkup-low':  { label: 'Walk-up (2nd–3rd floor)', fee: 0 },
+        'walkup-high': { label: 'Walk-up (4th+ floor)', fee: 65 }
+      };
+
+      const PROMO_CODES = {
+        TRADE10:  { code: 'TRADE10', type: 'percent', value: 0.10, label: 'Trade discount (10% · TRADE10)' },
+        WINTER50: { code: 'WINTER50', type: 'flat', value: 50, label: 'Promo credit ($50 · WINTER50)' }
+      };
+
+      const state = {
+        items: INITIAL_ITEMS.map(item => ({ ...item })),
+        lastRemoved: null,
+        contact: {
+          name: 'Hannah Kowalski',
+          email: 'h.kowalski@oakridge-arch.com',
+          phone: '(312) 555-0194',
+          sms: true
+        },
+        address: {
+          street: '1842 N Damen Ave',
+          apt: 'Apt 3B',
+          city: 'Chicago',
+          state: 'IL',
+          zip: '60647',
+          accessType: 'elevator',
+          doorwayInches: 34,
+          notes: 'Buzzer #304, north alley loading zone fits a 26-ft truck.'
+        },
+        delivery: {
+          tier: 'white-glove',
+          date: 'Tue, Jan 12, 2027',
+          window: '8:00 AM – 12:00 PM'
+        },
+        payment: {
+          method: 'card',
+          billingSame: true
+        },
+        promo: null
+      };
+
+      /* =====================================================================
+         Utilities & Formatting
+         ===================================================================== */
+      const $ = id => document.getElementById(id);
+      const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function announce(msg) {
+        const el = $('live-status');
+        el.textContent = '';
+        requestAnimationFrame(() => { el.textContent = msg; });
+      }
+
+      function computeTotals() {
+        const hasFreight = state.items.some(i => i.fulfillment === 'freight');
+        const hasParcel = state.items.some(i => i.fulfillment === 'parcel');
+        const subtotal = state.items.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+        const totalUnits = state.items.reduce((sum, i) => sum + (i.id === 'chair-slatback' ? i.qty * 2 : i.qty), 0);
+        const totalWeight = state.items.reduce((sum, i) => sum + i.unitWeight * i.qty, 0);
+
+        let discount = 0;
+        if (state.promo && subtotal > 0) {
+          discount = state.promo.type === 'percent'
+            ? Math.round(subtotal * state.promo.value * 100) / 100
+            : Math.min(subtotal, state.promo.value);
+        }
+
+        const tierInfo = DELIVERY_TIERS[state.delivery.tier];
+        const freightFee = hasFreight ? tierInfo.cost : 0;
+        const stairFee = (hasFreight && state.delivery.tier !== 'pickup')
+          ? ACCESS_TYPES[state.address.accessType].fee
+          : 0;
+        const parcelFee = 0;
+        const taxableBase = Math.max(0, subtotal - discount);
+        const taxMeta = TAX_RATES[state.address.state] || TAX_RATES.IL;
+        const tax = Math.round(taxableBase * taxMeta.rate * 100) / 100;
+        const total = Math.round((taxableBase + freightFee + stairFee + parcelFee + tax) * 100) / 100;
+
+        return {
+          hasFreight, hasParcel, subtotal, discount, freightFee,
+          stairFee, parcelFee, tax, taxLabel: taxMeta.label, total,
+          pieceCount: state.items.length, totalUnits, totalWeight
+        };
+      }
+
+      /* =====================================================================
+         Theme Synchronization (Obeys <html data-theme="dark"> directly)
+         ===================================================================== */
+      function syncThemeButton() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const btn = $('theme-toggle-btn');
+        const label = $('theme-label');
+        const icon = $('theme-icon');
+        btn.setAttribute('aria-pressed', String(isDark));
+        label.textContent = isDark ? 'Light theme' : 'Dark theme';
+        icon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      }
+
+      $('theme-toggle-btn').addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        syncThemeButton();
+      });
+
+      new MutationObserver(syncThemeButton).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+      syncThemeButton();
+
+      /* =====================================================================
+         Showroom Help Drawer & Header Navigation
+         ===================================================================== */
+      const helpBtn = $('help-toggle-btn');
+      const helpDrawer = $('help-drawer');
+      helpBtn.addEventListener('click', () => {
+        const open = !helpDrawer.hidden;
+        helpDrawer.hidden = open;
+        helpBtn.setAttribute('aria-expanded', String(!open));
+      });
+      $('help-close-btn').addEventListener('click', () => {
+        helpDrawer.hidden = true;
+        helpBtn.setAttribute('aria-expanded', 'false');
+        helpBtn.focus();
+      });
+      $('jump-summary-btn').addEventListener('click', () => {
+        $('order-summary').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      });
+
+      /* =====================================================================
+         Inline Row Toggle Helper (keeps trigger still, Escape restores focus)
+         ===================================================================== */
+      function setRowOpen(rowId, editorId, triggerId, open, closedText = 'Change', openText = 'Close') {
+        const row = $(rowId);
+        const editor = $(editorId);
+        const trigger = $(triggerId);
+        editor.hidden = !open;
+        row.classList.toggle('ledger-row--open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        trigger.textContent = open ? openText : closedText;
+      }
+
+      /* =====================================================================
+         Row 1: Contact Editor
+         ===================================================================== */
+      function renderContactSummary() {
+        $('disp-name').textContent = state.contact.name;
+        const smsNote = state.contact.sms ? 'SMS arrival alerts on' : 'SMS alerts off';
+        $('disp-contact-meta').textContent = `${state.contact.email} · ${state.contact.phone} · ${smsNote}`;
+      }
+
+      function populateContactInputs() {
+        $('input-name').value = state.contact.name;
+        $('input-email').value = state.contact.email;
+        $('input-phone').value = state.contact.phone;
+        $('input-sms').checked = state.contact.sms;
+        clearFieldError('input-name', 'err-name');
+        clearFieldError('input-email', 'err-email');
+        clearFieldError('input-phone', 'err-phone');
+      }
+
+      $('btn-edit-contact').addEventListener('click', () => {
+        const willOpen = $('editor-contact').hidden;
+        if (willOpen) populateContactInputs();
+        setRowOpen('row-contact', 'editor-contact', 'btn-edit-contact', willOpen, 'Change', 'Close');
+        if (willOpen) $('input-name').focus();
+      });
+
+      $('cancel-contact-btn').addEventListener('click', () => {
+        populateContactInputs();
+        setRowOpen('row-contact', 'editor-contact', 'btn-edit-contact', false, 'Change', 'Close');
+        $('btn-edit-contact').focus();
+      });
+
+      $('save-contact-btn').addEventListener('click', () => {
+        const name = $('input-name').value.trim();
+        const email = $('input-email').value.trim();
+        const phone = $('input-phone').value.trim();
+        let firstBad = null;
+
+        if (name.length < 2) {
+          setFieldError('input-name', 'err-name', 'Enter the recipient full name.');
+          firstBad = firstBad || $('input-name');
+        } else {
+          clearFieldError('input-name', 'err-name');
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError('input-email', 'err-email', 'Enter a valid email address for the receipt.');
+          firstBad = firstBad || $('input-email');
+        } else {
+          clearFieldError('input-email', 'err-email');
+        }
+
+        const digits = phone.replace(/\D/g, '');
+        if (digits.length < 10) {
+          setFieldError('input-phone', 'err-phone', 'Enter a 10-digit phone number for the delivery crew.');
+          firstBad = firstBad || $('input-phone');
+        } else {
+          clearFieldError('input-phone', 'err-phone');
+        }
+
+        if (firstBad) {
+          firstBad.focus();
+          return;
+        }
+
+        state.contact = { name, email, phone, sms: $('input-sms').checked };
+        renderContactSummary();
+        setRowOpen('row-contact', 'editor-contact', 'btn-edit-contact', false, 'Change', 'Close');
+        $('btn-edit-contact').focus();
+        announce('Contact details updated.');
+      });
+
+      /* =====================================================================
+         Row 2: Delivery Address & Building Access Editor
+         ===================================================================== */
+      function requiredDoorwayInches() {
+        if (state.items.some(i => i.id === 'table-oakhaven')) {
+          return { min: 32, item: 'Oakhaven Extension Table crate (87" × 41" × 8" with legs detached)' };
+        }
+        if (state.items.some(i => i.fulfillment === 'freight')) {
+          return { min: 24, item: 'Slat-Back Dining Chair carton (24" wide)' };
+        }
+        return { min: 0, item: '' };
+      }
+
+      function updateDoorwayVerdict(inches) {
+        const box = $('doorway-verdict');
+        const req = requiredDoorwayInches();
+        if (req.min === 0) {
+          box.className = 'clearance-verdict clearance-verdict--ok';
+          box.textContent = 'No oversized freight crates remain in this order.';
+          return true;
+        }
+        const val = Number(inches);
+        if (!Number.isFinite(val) || val < 20) {
+          box.className = 'clearance-verdict clearance-verdict--warn';
+          box.textContent = `Enter a doorway width in inches (minimum ${req.min}" recommended for the ${req.item}).`;
+          return false;
+        }
+        if (val >= req.min) {
+          const margin = val - req.min;
+          box.className = 'clearance-verdict clearance-verdict--ok';
+          box.textContent = `${val}" clears the ${req.min}" minimum needed for the ${req.item}${margin > 0 ? ', ' + margin + '" spare' : ''}.`;
+          return true;
+        }
+        const short = req.min - val;
+        box.className = 'clearance-verdict clearance-verdict--warn';
+        box.textContent = `${val}" is ${short}" under the ${req.min}" minimum for the ${req.item}. Dispatch will call to plan unboxed blanket carry.`;
+        return false;
+      }
+
+      function renderAddressSummary() {
+        const a = state.address;
+        const aptPart = a.apt ? `, ${a.apt}` : '';
+        const fullAddr = `${a.street}${aptPart}, ${a.city}, ${a.state} ${a.zip}`;
+        $('disp-address-line').textContent = fullAddr;
+        $('billing-same-preview').textContent = `${a.street}, ${a.city}, ${a.state} ${a.zip}`;
+
+        const accessInfo = ACCESS_TYPES[a.accessType];
+        const stairApplies = accessInfo.fee > 0 && state.delivery.tier !== 'pickup' && state.items.some(i => i.fulfillment === 'freight');
+        const feeText = stairApplies ? ` (+${money(accessInfo.fee)})` : '';
+        const notesShort = a.notes ? ` · ${a.notes.slice(0, 56)}${a.notes.length > 56 ? '…' : ''}` : '';
+        $('disp-access-line').textContent = `${accessInfo.label}${feeText}${notesShort}`;
+
+        const req = requiredDoorwayInches();
+        const clearanceEl = $('disp-clearance-line');
+        const clearanceText = $('disp-clearance-text');
+        if (req.min === 0) {
+          clearanceEl.className = 'ledger-row__status ledger-row__status--ok';
+          clearanceEl.querySelector('svg').innerHTML = '<path d="M20 6 9 17l-5-5"/>';
+          clearanceText.textContent = 'Standard parcel drop — no freight crate clearance needed';
+        } else if (a.doorwayInches >= req.min) {
+          clearanceEl.className = 'ledger-row__status ledger-row__status--ok';
+          clearanceEl.querySelector('svg').innerHTML = '<path d="M20 6 9 17l-5-5"/>';
+          clearanceText.textContent = `${a.doorwayInches}" doorway clears ${req.min}" crate minimum`;
+        } else {
+          clearanceEl.className = 'ledger-row__status ledger-row__status--warn';
+          clearanceEl.querySelector('svg').innerHTML = '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>';
+          clearanceText.textContent = `${a.doorwayInches}" doorway needs dispatch unboxed-entry review`;
+        }
+      }
+
+      function populateAddressInputs() {
+        const a = state.address;
+        $('input-street').value = a.street;
+        $('input-apt').value = a.apt;
+        $('input-city').value = a.city;
+        $('input-state').value = a.state;
+        $('input-zip').value = a.zip;
+        $('input-doorway').value = String(a.doorwayInches);
+        $('input-notes').value = a.notes;
+        const radio = document.querySelector(`input[name="accessType"][value="${a.accessType}"]`);
+        if (radio) radio.checked = true;
+        updateDoorwayVerdict(a.doorwayInches);
+        clearFieldError('input-street', 'err-street');
+        clearFieldError('input-city', 'err-city');
+        clearFieldError('input-zip', 'err-zip');
+      }
+
+      $('btn-edit-address').addEventListener('click', () => {
+        const willOpen = $('editor-address').hidden;
+        if (willOpen) populateAddressInputs();
+        setRowOpen('row-address', 'editor-address', 'btn-edit-address', willOpen, 'Change', 'Close');
+        if (willOpen) $('input-street').focus();
+      });
+
+      $('cancel-address-btn').addEventListener('click', () => {
+        populateAddressInputs();
+        setRowOpen('row-address', 'editor-address', 'btn-edit-address', false, 'Change', 'Close');
+        $('btn-edit-address').focus();
+      });
+
+      $('input-doorway').addEventListener('input', e => {
+        updateDoorwayVerdict(e.target.value);
+      });
+
+      $('save-address-btn').addEventListener('click', () => {
+        const street = $('input-street').value.trim();
+        const apt = $('input-apt').value.trim();
+        const city = $('input-city').value.trim();
+        const st = $('input-state').value;
+        const zip = $('input-zip').value.trim();
+        const doorwayInches = Math.max(20, Math.min(72, Math.round(Number($('input-doorway').value) || 34)));
+        const accessType = document.querySelector('input[name="accessType"]:checked')?.value || 'elevator';
+        const notes = $('input-notes').value.trim();
+        let firstBad = null;
+
+        if (street.length < 4) {
+          setFieldError('input-street', 'err-street', 'Enter a street address for freight delivery.');
+          firstBad = firstBad || $('input-street');
+        } else {
+          clearFieldError('input-street', 'err-street');
+        }
+
+        if (city.length < 2) {
+          setFieldError('input-city', 'err-city', 'Enter a city.');
+          firstBad = firstBad || $('input-city');
+        } else {
+          clearFieldError('input-city', 'err-city');
+        }
+
+        if (!/^\d{5}(-\d{4})?$/.test(zip)) {
+          setFieldError('input-zip', 'err-zip', 'Enter a 5-digit ZIP code.');
+          firstBad = firstBad || $('input-zip');
+        } else {
+          clearFieldError('input-zip', 'err-zip');
+        }
+
+        if (firstBad) {
+          firstBad.focus();
+          return;
+        }
+
+        state.address = { street, apt, city, state: st, zip, accessType, doorwayInches, notes };
+        renderAddressSummary();
+        renderTotals(true);
+        setRowOpen('row-address', 'editor-address', 'btn-edit-address', false, 'Change', 'Close');
+        $('btn-edit-address').focus();
+        announce('Delivery address and access details updated.');
+      });
+
+      /* =====================================================================
+         Row 3: Delivery Method & Window
+         ===================================================================== */
+      function renderDeliverySummary() {
+        const tier = DELIVERY_TIERS[state.delivery.tier];
+        const totals = computeTotals();
+        const freightItems = state.items.filter(i => i.fulfillment === 'freight');
+        const freightWeight = freightItems.reduce((s, i) => s + i.unitWeight * i.qty, 0);
+
+        $('freight-section-wrap').hidden = !totals.hasFreight;
+        $('parcel-note').hidden = !totals.hasParcel;
+
+        if (!totals.hasFreight && totals.hasParcel) {
+          $('disp-delivery-method').textContent = 'UPS Ground Parcel · Included';
+          $('disp-delivery-slot').textContent = 'Estimated arrival Jan 4 – Jan 5, 2027 · No freight pieces in order';
+          $('submit-recap').textContent = 'Ground Parcel (UPS) · Estimated arrival Jan 4 – Jan 5, 2027';
+          return;
+        }
+        if (!totals.hasFreight && !totals.hasParcel) {
+          $('disp-delivery-method').textContent = 'No items selected';
+          $('disp-delivery-slot').textContent = 'Restore an item to choose a delivery window';
+          $('submit-recap').textContent = 'Add a piece to schedule delivery';
+          return;
+        }
+
+        $('freight-legend').textContent = `Freight delivery for ${freightItems.length} piece${freightItems.length === 1 ? '' : 's'} (${freightWeight} lb)`;
+        const costLabel = tier.cost === 0 ? 'Free' : money(tier.cost);
+        $('disp-delivery-method').textContent = `${tier.name} · ${costLabel}`;
+
+        if (state.delivery.tier === 'pickup') {
+          $('disp-delivery-slot').textContent = `Ready Thu, Jan 7, 2027 · 1044 W Fulton Market loading dock${totals.hasParcel ? ' · Parcel item ships separately' : ''}`;
+          $('schedule-block').hidden = true;
+          $('pickup-note').hidden = false;
+          $('submit-recap').textContent = 'Showroom Pickup · Fulton Market Loading Dock · Ready Thu, Jan 7, 2027';
+        } else {
+          $('disp-delivery-slot').textContent = `${state.delivery.date} · ${state.delivery.window}${totals.hasParcel ? ' · Parcel item ships separately' : ''}`;
+          $('schedule-block').hidden = false;
+          $('pickup-note').hidden = true;
+          $('submit-recap').textContent = `${tier.short} Freight · ${state.delivery.date} · ${state.delivery.window}`;
+        }
+      }
+
+      $('btn-edit-delivery').addEventListener('click', () => {
+        const willOpen = $('editor-delivery').hidden;
+        setRowOpen('row-delivery', 'editor-delivery', 'btn-edit-delivery', willOpen, 'Change', 'Hide');
+      });
+
+      document.querySelectorAll('input[name="deliveryTier"]').forEach(radio => {
+        radio.addEventListener('change', e => {
+          state.delivery.tier = e.target.value;
+          renderAddressSummary();
+          renderDeliverySummary();
+          renderTotals(true);
+          announce(`Delivery method changed to ${DELIVERY_TIERS[state.delivery.tier].name}.`);
+        });
+      });
+
+      $('date-slot-grid').addEventListener('click', e => {
+        const btn = e.target.closest('.slot-btn');
+        if (!btn) return;
+        state.delivery.date = btn.dataset.date;
+        $('date-slot-grid').querySelectorAll('.slot-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderDeliverySummary();
+        announce(`Delivery date set to ${state.delivery.date}.`);
+      });
+
+      $('window-slot-grid').addEventListener('click', e => {
+        const btn = e.target.closest('.slot-btn');
+        if (!btn) return;
+        state.delivery.window = btn.dataset.window;
+        $('window-slot-grid').querySelectorAll('.slot-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        renderDeliverySummary();
+        announce(`Arrival window set to ${state.delivery.window}.`);
+      });
+
+      /* =====================================================================
+         Row 4: Payment Tabs, Formatting & Billing Toggle
+         ===================================================================== */
+      function renderPaymentSummary() {
+        const billText = state.payment.billingSame ? 'Billing matches delivery address' : 'Separate billing address';
+        if (state.payment.method === 'card') {
+          const digits = $('input-card-number').value.replace(/\D/g, '');
+          const tail = digits.length >= 4 ? ` ending in ${digits.slice(-4)}` : '';
+          $('disp-payment-method').textContent = `Credit or debit card${tail}`;
+          $('disp-payment-sub').textContent = `Charged upon order confirmation · ${billText}`;
+        } else if (state.payment.method === 'ach') {
+          $('disp-payment-method').textContent = 'ACH bank transfer';
+          $('disp-payment-sub').textContent = `1–2 business days to clear · ${billText}`;
+        } else {
+          const totals = computeTotals();
+          const monthly = totals.total / 12;
+          $('disp-payment-method').textContent = `12-Month 0% Plan · ${money(monthly)} / mo`;
+          $('disp-payment-sub').textContent = `First installment charged on delivery day · ${billText}`;
+        }
+      }
+
+      $('btn-edit-payment').addEventListener('click', () => {
+        const willOpen = $('editor-payment').hidden;
+        setRowOpen('row-payment', 'editor-payment', 'btn-edit-payment', willOpen, 'Change', 'Hide');
+      });
+
+      const payTabs = Array.from(document.querySelectorAll('.pay-tab'));
+      function selectPayTab(tab) {
+        const method = tab.dataset.pay;
+        state.payment.method = method;
+        payTabs.forEach(t => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.tabIndex = active ? 0 : -1;
+        });
+        $('panel-card').hidden = method !== 'card';
+        $('panel-ach').hidden = method !== 'ach';
+        $('panel-monthly').hidden = method !== 'monthly';
+        $('submit-error').hidden = true;
+        renderPaymentSummary();
+      }
+      payTabs.forEach((tab, idx) => {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener('click', () => selectPayTab(tab));
+        tab.addEventListener('keydown', e => {
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (idx + 1) % payTabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + payTabs.length) % payTabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = payTabs.length - 1;
+          if (next !== -1) {
+            e.preventDefault();
+            selectPayTab(payTabs[next]);
+            payTabs[next].focus();
+          }
+        });
+      });
+
+      // Card number auto-spacing & network recognition
+      $('input-card-number').addEventListener('input', e => {
+        const raw = e.target.value.replace(/\D/g, '').slice(0, 16);
+        e.target.value = raw.replace(/(\d{4})(?=\d)/g, '$1 ');
+        const tag = $('card-brand-tag');
+        if (raw.startsWith('4')) tag.textContent = 'Visa';
+        else if (/^5[1-5]/.test(raw) || /^2[2-7]/.test(raw)) tag.textContent = 'Mastercard';
+        else if (/^3[47]/.test(raw)) tag.textContent = 'Amex';
+        else if (/^6(?:011|5)/.test(raw)) tag.textContent = 'Discover';
+        else tag.textContent = 'Visa · MC · Amex';
+        clearFieldError('input-card-number', 'err-card-number');
+        renderPaymentSummary();
+      });
+
+      $('input-card-exp').addEventListener('input', e => {
+        const raw = e.target.value.replace(/\D/g, '').slice(0, 4);
+        e.target.value = raw.length > 2 ? `${raw.slice(0, 2)} / ${raw.slice(2)}` : raw;
+        clearFieldError('input-card-exp', 'err-card-exp');
+      });
+
+      $('input-card-cvc').addEventListener('input', e => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+        clearFieldError('input-card-cvc', 'err-card-cvc');
+      });
+
+      $('input-card-name').addEventListener('input', () => clearFieldError('input-card-name', 'err-card-name'));
+      $('input-ach-routing').addEventListener('input', e => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9);
+        clearFieldError('input-ach-routing', 'err-ach-routing');
+      });
+      $('input-ach-account').addEventListener('input', e => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 17);
+        clearFieldError('input-ach-account', 'err-ach-account');
+      });
+      $('input-plan-agree').addEventListener('change', () => clearFieldError('input-plan-agree', 'err-plan-agree'));
+
+      $('input-billing-same').addEventListener('change', e => {
+        state.payment.billingSame = e.target.checked;
+        $('billing-fields').hidden = e.target.checked;
+        renderPaymentSummary();
+      });
+
+      [
+        ['input-bill-street', 'err-bill-street'],
+        ['input-bill-city', 'err-bill-city'],
+        ['input-bill-state', 'err-bill-state'],
+        ['input-bill-zip', 'err-bill-zip']
+      ].forEach(([inp, err]) => {
+        $(inp).addEventListener('input', () => clearFieldError(inp, err));
+      });
+
+      const clearanceLink = document.querySelector('a[href="#row-address"]');
+      if (clearanceLink) {
+        clearanceLink.addEventListener('click', () => {
+          if ($('editor-address').hidden) {
+            populateAddressInputs();
+            setRowOpen('row-address', 'editor-address', 'btn-edit-address', true, 'Change', 'Close');
+          }
+          requestAnimationFrame(() => $('input-doorway').focus());
+        });
+      }
+
+      /* =====================================================================
+         Order Summary Cart & Steppers
+         ===================================================================== */
+      function renderCart() {
+        const list = $('cart-list');
+        list.innerHTML = '';
+
+        const empty = state.items.length === 0;
+        $('empty-cart').hidden = !empty;
+        $('place-order-btn').disabled = empty;
+
+        state.items.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'cart-item';
+          const lineTotal = item.unitPrice * item.qty;
+          const eachLabel = item.qty > 1
+            ? `${money(item.unitPrice)} / ${item.unitNote || 'ea'}`
+            : (item.unitNote ? `1 ${item.unitNote} (2 chairs)` : '');
+          const qtyAria = item.unitNote ? `${item.qty} ${item.unitNote}${item.qty > 1 ? 's' : ''}` : `${item.qty}`;
+
+          li.innerHTML = `
+            <div class="item-thumb">${DRAWINGS[item.drawing]}</div>
+            <div class="item-info">
+              <h3 class="item-name">${item.name}</h3>
+              <span class="item-spec">
+                <span class="swatch swatch--${item.swatch}" aria-hidden="true"></span>
+                <span>${item.spec}</span>
+              </span>
+              <span class="item-ship">${item.shippingLabel}</span>
+              <div class="item-controls">
+                <div class="stepper" role="group" aria-label="Quantity for ${item.name}">
+                  <button type="button" class="stepper__btn" data-action="dec" data-id="${item.id}" aria-label="Decrease quantity of ${item.name}" ${item.qty <= 1 ? 'disabled' : ''}>−</button>
+                  <span class="stepper__val" aria-label="${qtyAria}">${item.qty}</span>
+                  <button type="button" class="stepper__btn" data-action="inc" data-id="${item.id}" aria-label="Increase quantity of ${item.name}" ${item.qty >= 8 ? 'disabled' : ''}>+</button>
+                </div>
+                <button type="button" class="item-remove" data-action="remove" data-id="${item.id}">Remove</button>
+              </div>
+            </div>
+            <div class="item-price">
+              <span class="item-price__total">${money(lineTotal)}</span>
+              ${eachLabel ? `<span class="item-price__each">${eachLabel}</span>` : ''}
+            </div>
+          `;
+          list.appendChild(li);
+        });
+
+        renderAddressSummary();
+        updateDoorwayVerdict(state.address.doorwayInches);
+        renderDeliverySummary();
+        renderTotals(false);
+      }
+
+      $('cart-list').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        const idx = state.items.findIndex(i => i.id === id);
+        if (idx === -1) return;
+
+        if (action === 'inc' && state.items[idx].qty < 8) {
+          state.items[idx].qty += 1;
+          renderCart();
+          renderTotals(true);
+          announce(`Increased ${state.items[idx].name} quantity to ${state.items[idx].qty}.`);
+        } else if (action === 'dec' && state.items[idx].qty > 1) {
+          state.items[idx].qty -= 1;
+          renderCart();
+          renderTotals(true);
+          announce(`Decreased ${state.items[idx].name} quantity to ${state.items[idx].qty}.`);
+        } else if (action === 'remove') {
+          const [removed] = state.items.splice(idx, 1);
+          state.lastRemoved = { item: removed, index: idx };
+          $('undo-text').textContent = `Removed ${removed.name}`;
+          $('undo-banner').hidden = false;
+          renderCart();
+          renderTotals(true);
+          $('undo-restore-btn').focus();
+          announce(`Removed ${removed.name} from order.`);
+        }
+      });
+
+      $('undo-restore-btn').addEventListener('click', () => {
+        if (!state.lastRemoved) return;
+        const { item, index } = state.lastRemoved;
+        state.items.splice(Math.min(index, state.items.length), 0, item);
+        state.lastRemoved = null;
+        $('undo-banner').hidden = true;
+        renderCart();
+        renderTotals(true);
+        announce(`Restored ${item.name} to order.`);
+      });
+
+      $('restore-all-btn').addEventListener('click', () => {
+        state.items = INITIAL_ITEMS.map(item => ({ ...item }));
+        state.lastRemoved = null;
+        $('undo-banner').hidden = true;
+        renderCart();
+        renderTotals(true);
+        announce('Sample furniture order restored.');
+      });
+
+      /* =====================================================================
+         Promo / Trade Code Controls
+         ===================================================================== */
+      $('promo-toggle-btn').addEventListener('click', () => {
+        const box = $('promo-box');
+        const willOpen = box.hidden;
+        box.hidden = !willOpen;
+        $('promo-toggle-btn').setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) $('input-promo').focus();
+      });
+
+      function applyPromoCode() {
+        const raw = $('input-promo').value.trim().toUpperCase();
+        if (!raw) {
+          setFieldError('input-promo', 'err-promo', 'Enter a trade or promo code first.');
+          $('input-promo').focus();
+          return;
+        }
+        const match = PROMO_CODES[raw];
+        if (!match) {
+          setFieldError('input-promo', 'err-promo', `Code "${raw}" was not recognized. Try TRADE10 or WINTER50.`);
+          $('input-promo').focus();
+          return;
+        }
+        clearFieldError('input-promo', 'err-promo');
+        state.promo = match;
+        $('promo-box').hidden = true;
+        $('promo-toggle-btn').hidden = true;
+        $('promo-applied-label').textContent = match.label;
+        $('promo-applied').hidden = false;
+        renderTotals(true);
+        announce(`${match.label} applied.`);
+      }
+
+      $('apply-promo-btn').addEventListener('click', applyPromoCode);
+      $('input-promo').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyPromoCode();
+        }
+      });
+
+      $('remove-promo-btn').addEventListener('click', () => {
+        state.promo = null;
+        $('input-promo').value = '';
+        $('promo-applied').hidden = true;
+        $('promo-toggle-btn').hidden = false;
+        $('promo-toggle-btn').setAttribute('aria-expanded', 'false');
+        renderTotals(true);
+        $('promo-toggle-btn').focus();
+        announce('Discount code removed.');
+      });
+
+      /* =====================================================================
+         Reconcile & Render Live Totals
+         ===================================================================== */
+      function renderTotals(flash) {
+        const t = computeTotals();
+        const tier = DELIVERY_TIERS[state.delivery.tier];
+
+        $('nav-item-count').textContent = String(t.totalUnits);
+        $('summary-count').textContent = `${t.totalUnits} item${t.totalUnits === 1 ? '' : 's'} · ${t.totalWeight} lb`;
+
+        const shipModes = [];
+        if (t.hasFreight) shipModes.push(state.delivery.tier === 'pickup' ? 'Fulton Market Pickup' : `${tier.short} Freight`);
+        if (t.hasParcel) shipModes.push('Ground Parcel');
+        $('scope-summary').textContent = t.pieceCount > 0
+          ? `${t.pieceCount} piece${t.pieceCount === 1 ? '' : 's'} (${t.totalUnits} item${t.totalUnits === 1 ? '' : 's'}) · ${shipModes.join(' & ')}`
+          : 'No pieces in checkout';
+
+        $('val-subtotal').textContent = money(t.subtotal);
+
+        $('row-discount').hidden = !(t.discount > 0);
+        if (t.discount > 0) {
+          $('label-discount').textContent = state.promo.label;
+          $('val-discount').textContent = `-${money(t.discount)}`;
+        }
+
+        $('row-freight').hidden = !t.hasFreight;
+        $('label-freight').textContent = `Freight delivery (${tier.short})`;
+        $('val-freight').textContent = t.freightFee === 0 ? 'Free' : money(t.freightFee);
+
+        $('row-stairs').hidden = !(t.stairFee > 0);
+        $('val-stairs').textContent = money(t.stairFee);
+
+        $('row-parcel').hidden = !t.hasParcel;
+        $('val-parcel').textContent = 'Included';
+
+        $('label-tax').textContent = `Estimated sales tax (${t.taxLabel})`;
+        $('val-tax').textContent = money(t.tax);
+        $('val-total').textContent = money(t.total);
+
+        // Keep 12-month installment calculator reconciled with live total
+        const monthlyAmt = t.total / 12;
+        $('monthly-plan-figure').textContent = `${money(monthlyAmt)} / month for 12 months`;
+        $('monthly-plan-meta').textContent = `0% APR · Total financed ${money(t.total)} · First installment billed on delivery day with zero prepayment penalty.`;
+        renderPaymentSummary();
+
+        if (flash) {
+          const row = $('row-grand-total');
+          row.classList.remove('totals__row--flash');
+          void row.offsetWidth;
+          row.classList.add('totals__row--flash');
+        }
+      }
+
+      /* =====================================================================
+         Validation & Form Submission
+         ===================================================================== */
+      function setFieldError(inputId, errId, message) {
+        const input = $(inputId);
+        const err = $(errId);
+        if (input) input.setAttribute('aria-invalid', 'true');
+        if (err) {
+          err.textContent = message;
+          err.hidden = false;
+        }
+      }
+
+      function clearFieldError(inputId, errId) {
+        const input = $(inputId);
+        const err = $(errId);
+        if (input) input.removeAttribute('aria-invalid');
+        if (err) {
+          err.textContent = '';
+          err.hidden = true;
+        }
+      }
+
+      $('checkout-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (state.items.length === 0) return;
+
+        // Ensure payment section is open if errors occur
+        let firstErrorEl = null;
+        const errors = [];
+
+        if (state.payment.method === 'card') {
+          const num = $('input-card-number').value.replace(/\D/g, '');
+          const name = $('input-card-name').value.trim();
+          const exp = $('input-card-exp').value.trim();
+          const cvc = $('input-card-cvc').value.replace(/\D/g, '');
+
+          if (num.length < 15) {
+            setFieldError('input-card-number', 'err-card-number', 'Enter a 15- or 16-digit card number.');
+            errors.push('card number');
+            firstErrorEl = firstErrorEl || $('input-card-number');
+          } else {
+            clearFieldError('input-card-number', 'err-card-number');
+          }
+
+          if (name.length < 2) {
+            setFieldError('input-card-name', 'err-card-name', 'Enter the name printed on the card.');
+            errors.push('name on card');
+            firstErrorEl = firstErrorEl || $('input-card-name');
+          } else {
+            clearFieldError('input-card-name', 'err-card-name');
+          }
+
+          const expMatch = exp.match(/^(\d{2})\s*\/\s*(\d{2})$/);
+          const mm = expMatch ? Number(expMatch[1]) : 0;
+          const yy = expMatch ? Number(expMatch[2]) : 0;
+          if (!expMatch || mm < 1 || mm > 12 || yy < 27) {
+            setFieldError('input-card-exp', 'err-card-exp', 'Use MM / YY (01/27 or later).');
+            errors.push('expiry date');
+            firstErrorEl = firstErrorEl || $('input-card-exp');
+          } else {
+            clearFieldError('input-card-exp', 'err-card-exp');
+          }
+
+          if (cvc.length < 3) {
+            setFieldError('input-card-cvc', 'err-card-cvc', 'Enter 3 or 4 digits.');
+            errors.push('security code');
+            firstErrorEl = firstErrorEl || $('input-card-cvc');
+          } else {
+            clearFieldError('input-card-cvc', 'err-card-cvc');
+          }
+        } else if (state.payment.method === 'ach') {
+          const holder = $('input-ach-holder').value.trim();
+          const routing = $('input-ach-routing').value.replace(/\D/g, '');
+          const acct = $('input-ach-account').value.replace(/\D/g, '');
+
+          if (holder.length < 2) {
+            setFieldError('input-ach-holder', 'err-ach-holder', 'Enter the bank account holder name.');
+            errors.push('account holder');
+            firstErrorEl = firstErrorEl || $('input-ach-holder');
+          } else {
+            clearFieldError('input-ach-holder', 'err-ach-holder');
+          }
+
+          if (routing.length !== 9) {
+            setFieldError('input-ach-routing', 'err-ach-routing', 'Enter a 9-digit ABA routing number.');
+            errors.push('routing number');
+            firstErrorEl = firstErrorEl || $('input-ach-routing');
+          } else {
+            clearFieldError('input-ach-routing', 'err-ach-routing');
+          }
+
+          if (acct.length < 6) {
+            setFieldError('input-ach-account', 'err-ach-account', 'Enter a valid bank account number.');
+            errors.push('account number');
+            firstErrorEl = firstErrorEl || $('input-ach-account');
+          } else {
+            clearFieldError('input-ach-account', 'err-ach-account');
+          }
+        } else {
+          if (!$('input-plan-agree').checked) {
+            setFieldError('input-plan-agree', 'err-plan-agree', 'Confirm the 12-month installment agreement to continue.');
+            errors.push('installment agreement');
+            firstErrorEl = firstErrorEl || $('input-plan-agree');
+          } else {
+            clearFieldError('input-plan-agree', 'err-plan-agree');
+          }
+        }
+
+        if (!state.payment.billingSame) {
+          if ($('input-bill-street').value.trim().length < 4) {
+            setFieldError('input-bill-street', 'err-bill-street', 'Enter a billing street address.');
+            errors.push('billing street');
+            firstErrorEl = firstErrorEl || $('input-bill-street');
+          } else clearFieldError('input-bill-street', 'err-bill-street');
+
+          if ($('input-bill-city').value.trim().length < 2) {
+            setFieldError('input-bill-city', 'err-bill-city', 'Enter a billing city.');
+            errors.push('billing city');
+            firstErrorEl = firstErrorEl || $('input-bill-city');
+          } else clearFieldError('input-bill-city', 'err-bill-city');
+
+          if (!/^[a-zA-Z]{2}$/.test($('input-bill-state').value.trim())) {
+            setFieldError('input-bill-state', 'err-bill-state', 'Use 2-letter state code.');
+            errors.push('billing state');
+            firstErrorEl = firstErrorEl || $('input-bill-state');
+          } else clearFieldError('input-bill-state', 'err-bill-state');
+
+          if (!/^\d{5}(-\d{4})?$/.test($('input-bill-zip').value.trim())) {
+            setFieldError('input-bill-zip', 'err-bill-zip', 'Enter a 5-digit ZIP.');
+            errors.push('billing ZIP');
+            firstErrorEl = firstErrorEl || $('input-bill-zip');
+          } else clearFieldError('input-bill-zip', 'err-bill-zip');
+        }
+
+        if (firstErrorEl) {
+          setRowOpen('row-payment', 'editor-payment', 'btn-edit-payment', true, 'Change', 'Hide');
+          $('submit-error').textContent = `Check ${errors.join(', ')} in Payment before placing the order.`;
+          $('submit-error').hidden = false;
+          firstErrorEl.focus();
+          return;
+        }
+
+        $('submit-error').hidden = true;
+        showReceiptPreview();
+      });
+
+      function showReceiptPreview() {
+        const t = computeTotals();
+        const a = state.address;
+        const tier = DELIVERY_TIERS[state.delivery.tier];
+        const aptPart = a.apt ? `, ${a.apt}` : '';
+
+        let payDesc = 'Credit or debit card';
+        if (state.payment.method === 'card') {
+          const tail = $('input-card-number').value.replace(/\D/g, '').slice(-4);
+          payDesc = `${$('card-brand-tag').textContent} ending in ${tail}`;
+        } else if (state.payment.method === 'ach') {
+          const tail = $('input-ach-account').value.replace(/\D/g, '').slice(-4);
+          payDesc = `ACH bank account ending in ${tail}`;
+        } else {
+          payDesc = `12-Month 0% Plan (${money(t.total / 12)} / mo)`;
+        }
+
+        const deliveryDetail = !t.hasFreight && t.hasParcel
+          ? `UPS Ground Parcel (Included)<br>Estimated arrival Jan 4 – Jan 5, 2027<br>${esc(a.street)}${esc(aptPart)}, ${esc(a.city)}, ${esc(a.state)} ${esc(a.zip)}`
+          : state.delivery.tier === 'pickup'
+            ? 'Showroom Pickup — Fulton Market Loading Dock<br>Ready Thu, Jan 7, 2027 · 10:00 AM – 5:30 PM'
+            : `${esc(tier.name)}<br>${esc(state.delivery.date)} · ${esc(state.delivery.window)}<br>${esc(a.street)}${esc(aptPart)}, ${esc(a.city)}, ${esc(a.state)} ${esc(a.zip)}`;
+
+        const itemsHtml = state.items.map(i => `${i.qty}× ${esc(i.name)} (${money(i.unitPrice * i.qty)})`).join('<br>');
+
+        $('receipt-details').innerHTML = `
+          <div class="receipt-col">
+            <h3>Recipient &amp; Fulfillment</h3>
+            <p><strong>${esc(state.contact.name)}</strong><br>${esc(state.contact.email)}<br>${esc(state.contact.phone)}<br><br>${deliveryDetail}</p>
+          </div>
+          <div class="receipt-col">
+            <h3>Pieces Ordered</h3>
+            <p>${itemsHtml}</p>
+          </div>
+          <div class="receipt-col">
+            <h3>Payment Summary</h3>
+            <p>${esc(payDesc)}<br>Subtotal: ${money(t.subtotal)}${t.discount > 0 ? `<br>Discount: -${money(t.discount)}` : ''}<br>Delivery &amp; access: ${money(t.freightFee + t.stairFee)}<br>Sales tax (${esc(t.taxLabel)}): ${money(t.tax)}<br><strong>Total: USD ${money(t.total)}</strong></p>
+          </div>
+        `;
+
+        $('checkout-workspace').hidden = true;
+        $('receipt-sheet').hidden = false;
+        $('receipt-back-btn').focus();
+        announce('Demo order recorded locally.');
+      }
+
+      $('receipt-back-btn').addEventListener('click', () => {
+        $('receipt-sheet').hidden = true;
+        $('checkout-workspace').hidden = false;
+        $('place-order-btn').focus();
+      });
+
+      /* =====================================================================
+         Keyboard Escape Handling for Open Shallow Editors & Help Drawer
+         ===================================================================== */
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        if (!helpDrawer.hidden && (helpDrawer.contains(document.activeElement) || document.activeElement === helpBtn)) {
+          helpDrawer.hidden = true;
+          helpBtn.setAttribute('aria-expanded', 'false');
+          helpBtn.focus();
+          return;
+        }
+        if (!$('editor-contact').hidden && $('editor-contact').contains(document.activeElement)) {
+          populateContactInputs();
+          setRowOpen('row-contact', 'editor-contact', 'btn-edit-contact', false, 'Change', 'Close');
+          $('btn-edit-contact').focus();
+          return;
+        }
+        if (!$('editor-address').hidden && $('editor-address').contains(document.activeElement)) {
+          populateAddressInputs();
+          setRowOpen('row-address', 'editor-address', 'btn-edit-address', false, 'Change', 'Close');
+          $('btn-edit-address').focus();
+        }
+      });
+
+      /* Initial Render */
+      renderContactSummary();
+      renderAddressSummary();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

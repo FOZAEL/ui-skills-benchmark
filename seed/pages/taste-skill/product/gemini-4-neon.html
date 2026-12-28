@@ -1,0 +1,3067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarn floor lamp, Hald</title>
+<meta name="description" content="Tarn 162 counterbalanced reading floor lamp by Hald. Spun aluminium, solid brass friction pivot, and 7.4 kg cast-iron base.">
+
+
+
+<style>
+/* ==========================================================================
+   Design tokens: Light (daylight north-lit plaster studio) & Dark (evening room)
+   One light direction across every drawing: upper-left daylight + warm lamp cone.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --taste-gap-instrumentsans: -0.025em;
+
+  --paper: #f4f1ea;
+  --surface: #ebe6db;
+  --surface-2: #e1dacd;
+  --stage-wall-top: #f2eee6;
+  --stage-wall-bot: #e6e0d3;
+  --stage-floor: #dcd5c7;
+  --stage-floor-line: rgba(24, 23, 21, 0.16);
+
+  --ink: #181715;
+  --ink-muted: #504d47;
+  --ink-faint: #706b63;
+  --line: rgba(24, 23, 21, 0.14);
+  --line-strong: rgba(24, 23, 21, 0.30);
+
+  --button-color: #181715;
+  --button-text: #f5f2eb;
+  --focus-ring: #181715;
+  --focus-halo: #f4f1ea;
+
+  /* Turned & cast material tones (daylight) */
+  --brass-hi: #dcc186;
+  --brass-mid: #a48349;
+  --brass-lo: #654c22;
+  --bronze: #8e6c3f;
+  --steel-hi: #dad7d0;
+  --steel-mid: #99948a;
+  --steel-lo: #57534b;
+  --cast-hi: #42403c;
+  --cast-mid: #242321;
+  --cast-lo: #141312;
+  --cork: #b08b60;
+
+  /* Reference furniture (white oak & raw linen, daylight) */
+  --oak-hi: #d1b186;
+  --oak-mid: #b39062;
+  --oak-lo: #7a5d3a;
+  --linen-hi: #e4ded2;
+  --linen-mid: #cfc7b8;
+  --linen-lo: #aba291;
+  --book-page: #faf7f0;
+  --book-cover: #5a5144;
+  --mug-body: #d4cab9;
+  --mug-shade: #aaa08f;
+  --art-mat: #f5f2eb;
+  --art-ink: #34322e;
+
+  /* Lamp optical emission (daylight subtle warmth) */
+  --beam-rgb: 255, 208, 132;
+  --beam-opacity: 0.22;
+  --halo-opacity: 0.14;
+  --diffuser-core: #fff6df;
+  --diffuser-edge: #f2cf8d;
+  --shadow-ground: rgba(26, 23, 18, 0.15);
+  --shadow-ao: rgba(20, 18, 14, 0.32);
+  --rim-light: rgba(255, 252, 245, 0.48);
+  --rim-stroke: rgba(24, 23, 21, 0.22);
+  --dim-line: rgba(24, 23, 21, 0.44);
+  --cut-hatch: rgba(24, 23, 21, 0.18);
+  --ghost-stroke: rgba(24, 23, 21, 0.32);
+
+  /* Default finish: Matte Bone */
+  --coat-hi: #efebe1;
+  --coat-mid: #dad3c5;
+  --coat-lo: #b4ac9d;
+  --coat-inside: #faf6ee;
+  --cord-a: #c9c0b0;
+  --cord-b: #a39a89;
+}
+
+body[data-finish="black"] {
+  --coat-hi: #474541;
+  --coat-mid: #262523;
+  --coat-lo: #131211;
+  --coat-inside: #f6f1e6;
+  --cord-a: #353330;
+  --cord-b: #1c1b19;
+  --rim-light: rgba(244, 238, 228, 0.30);
+  --rim-stroke: rgba(24, 23, 21, 0.34);
+}
+body[data-finish="olive"] {
+  --coat-hi: #6d7461;
+  --coat-mid: #4b5141;
+  --coat-lo: #2e3328;
+  --coat-inside: #f6f1e6;
+  --cord-a: #535849;
+  --cord-b: #35392e;
+  --rim-light: rgba(244, 240, 230, 0.34);
+}
+
+/* ==========================================================================
+   Dark theme: Quiet evening room illuminated by the Tarn 162
+   Activated when <html data-theme="dark"> is set.
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #12110f;
+  --surface: #191815;
+  --surface-2: #22201c;
+  --stage-wall-top: #171613;
+  --stage-wall-bot: #11100e;
+  --stage-floor: #1d1b17;
+  --stage-floor-line: rgba(240, 235, 225, 0.14);
+
+  --ink: #f0ebe1;
+  --ink-muted: #aca496;
+  --ink-faint: #847d72;
+  --line: rgba(240, 235, 225, 0.13);
+  --line-strong: rgba(240, 235, 225, 0.28);
+
+  --button-color: #eee8dd;
+  --button-text: #141310;
+  --focus-ring: #f0ebe1;
+  --focus-halo: #12110f;
+
+  /* Metals catching warm 2700 K evening light */
+  --brass-hi: #f2d79d;
+  --brass-mid: #c8a25f;
+  --brass-lo: #745828;
+  --bronze: #b58c52;
+  --steel-hi: #b8b2a7;
+  --steel-mid: #7a746a;
+  --steel-lo: #423e38;
+  --cast-hi: #4f4b44;
+  --cast-mid: #2c2a27;
+  --cast-lo: #161513;
+  --cork: #8c6e48;
+
+  /* Reference furniture in quiet evening shadow */
+  --oak-hi: #947650;
+  --oak-mid: #6b5336;
+  --oak-lo: #423220;
+  --linen-hi: #696155;
+  --linen-mid: #4b453d;
+  --linen-lo: #302c26;
+  --book-page: #eee4cf;
+  --book-cover: #3e372e;
+  --mug-body: #6d6559;
+  --mug-shade: #453f37;
+  --art-mat: #262420;
+  --art-ink: #b9b1a3;
+
+  /* Lamp optical emission (luminous 2700 K evening pool) */
+  --beam-rgb: 255, 198, 108;
+  --beam-opacity: 0.44;
+  --halo-opacity: 0.24;
+  --diffuser-core: #ffe9ba;
+  --diffuser-edge: #e5b15c;
+  --shadow-ground: rgba(0, 0, 0, 0.52);
+  --shadow-ao: rgba(0, 0, 0, 0.74);
+  --rim-light: rgba(250, 232, 198, 0.34);
+  --rim-stroke: rgba(244, 228, 196, 0.24);
+  --dim-line: rgba(240, 235, 225, 0.44);
+  --cut-hatch: rgba(240, 235, 225, 0.16);
+  --ghost-stroke: rgba(240, 235, 225, 0.34);
+
+  /* Matte Bone in evening light */
+  --coat-hi: #d8d0c2;
+  --coat-mid: #aba293;
+  --coat-lo: #726b5f;
+  --coat-inside: #ffe6b8;
+  --cord-a: #7e766a;
+  --cord-b: #544e45;
+}
+
+html[data-theme="dark"] body[data-finish="black"] {
+  --coat-hi: #59544c;
+  --coat-mid: #322f2b;
+  --coat-lo: #1b1a18;
+  --coat-inside: #ffe4b2;
+  --cord-a: #47443f;
+  --cord-b: #292724;
+  --rim-light: rgba(250, 226, 184, 0.38);
+  --rim-stroke: rgba(246, 224, 184, 0.32);
+}
+
+html[data-theme="dark"] body[data-finish="olive"] {
+  --coat-hi: #7a816c;
+  --coat-mid: #535948;
+  --coat-lo: #31362a;
+  --coat-inside: #ffe4b2;
+  --cord-a: #5e6352;
+  --cord-b: #3c4034;
+  --rim-light: rgba(248, 228, 190, 0.34);
+  --rim-stroke: rgba(246, 224, 184, 0.28);
+}
+
+/* ==========================================================================
+   Base & Typography (Instrument Sans, Taste Skill 2.6 rules)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.ts-title {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: var(--taste-gap-instrumentsans);
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -3rem;
+  inset-inline-start: 1rem;
+  z-index: 50;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 550;
+}
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Section 1 — Opening (.ts-pairing from opening.css + menu.css)
+   Give both objects the same floor. Stagger the words.
+   ========================================================================== */
+.ts-pairing {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 5.25rem);
+  --hero-unit: clamp(320px, min(58svh, 39vw), 540px);
+  min-block-size: min(94svh, 72vw);
+  padding: clamp(1.25rem, 2.6vw, 2.75rem) var(--space) clamp(2rem, 4vw, 4rem);
+  gap: clamp(.85rem, 1.65vw, 1.85rem);
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "title menu"
+    "context other"
+    "work other"
+    ". action";
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.ts-pairing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, var(--stage-wall-top) 0%, var(--paper) 74%, var(--stage-wall-bot) 100%);
+  pointer-events: none;
+}
+
+.ts-pairing > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+:where(.ts-pairing :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+
+.ts-pairing > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .86rem + .22vw, 1.125rem);
+  font-weight: 470;
+  letter-spacing: normal;
+  line-height: 1.25;
+  justify-self: end;
+  align-self: start;
+  text-align: end;
+}
+
+.ts-pairing > .menu > nav[data-ts-menu] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .55rem 1.3rem;
+}
+
+nav > .ts-routes:not([popover]) { display: contents; }
+nav[data-ts-menu] { box-sizing: border-box; max-inline-size: 100%; }
+nav[data-ts-menu] :where(a) {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .21em;
+}
+nav[data-ts-menu] :where(a:is(:hover, :focus-visible, [aria-current=page])) {
+  text-decoration: underline;
+}
+@media (pointer: coarse) {
+  nav[data-ts-menu] > :is(a, span),
+  nav > .ts-routes:not([popover]) > :is(a, span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+nav[data-ts-menu] > :is([rel~=home], [data-ts-home]) {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(1.375rem, 1rem + .75vw, 1.85rem);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin-inline-end: .45rem;
+}
+nav[data-ts-menu] > a[rel~=home] {
+  transition: opacity 150ms ease;
+}
+nav[data-ts-menu] > a[rel~=home]:hover {
+  text-decoration: none;
+  opacity: .76;
+}
+
+.wordmark-svg {
+  height: 1.08em;
+  width: auto;
+  overflow: visible;
+}
+
+.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 36px;
+  padding: .35rem .72rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .42rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 470;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.theme-toggle:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Fold trigger & popover (from menu.css) */
+nav > button.ts-fold {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  max-width: 100%;
+  min-width: min(100%, 44px);
+  min-height: 44px;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+nav > .ts-fold[hidden], nav > .ts-fold > [hidden] { display: none; }
+.ts-fold > span { margin-inline-end: .67em; }
+.ts-fold::before, .ts-fold::after {
+  content: "";
+  order: 1;
+  box-sizing: border-box;
+  flex: none;
+  width: 21px;
+  border-top: 2px solid;
+  transform: translateY(-3.5px);
+}
+.ts-fold::after {
+  margin-inline-start: -21px;
+  transform: translateY(3.5px);
+}
+.ts-fold:has(+ :popover-open)::before { transform: rotate(45deg); }
+.ts-fold:has(+ :popover-open)::after { transform: rotate(-45deg); }
+nav > .ts-routes[popover] {
+  --sheet: min(19rem, var(--room));
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  width: var(--sheet);
+  margin: 0;
+  padding: .5em;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: .5em;
+  color: var(--paper, Canvas);
+  background: var(--ink, CanvasText);
+  text-align: start;
+  font: inherit;
+  font-size: clamp(1.125rem, 5vw, 1.375rem);
+  line-height: 1.25;
+  box-shadow: 0 6px 25px #0003;
+}
+nav > .ts-routes[popover] > :is(a, span) {
+  display: block;
+  line-height: inherit;
+  color: inherit;
+  padding: .7em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+nav > .ts-routes[data-up] { translate: 0 -100%; }
+nav > .ts-routes[popover] > a:is(:hover, :focus-visible, [aria-current=page]) {
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+nav > button.ts-fold:focus-visible,
+nav[data-ts-menu] > a:focus-visible,
+nav > .ts-routes > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-fold::before, .ts-fold::after { transition: transform 170ms ease-out; }
+  nav > .ts-routes:popover-open {
+    --edge: inset(0 0 100% 0);
+    animation: ts-unfold 230ms cubic-bezier(.18, .7, .21, 1);
+  }
+  nav > .ts-routes[data-up] { --edge: inset(100% 0 0); }
+  @keyframes ts-unfold { from { clip-path: var(--edge); } to { clip-path: inset(0); } }
+}
+
+.ts-pairing > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: clamp(2.35rem, 5.2vw, 5.75rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  align-self: start;
+}
+
+.ts-pairing > .context {
+  grid-area: context;
+  font-size: clamp(1.0625rem, 1.32vw, 1.42rem);
+  max-inline-size: 38ch;
+  line-height: 1.44;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+  align-self: start;
+}
+.ts-pairing > .context strong {
+  color: var(--ink);
+  font-weight: 540;
+}
+
+.ts-pairing > .work {
+  grid-area: work;
+  align-self: end;
+  justify-self: end;
+}
+.ts-pairing > .other {
+  grid-area: other;
+  align-self: end;
+  justify-self: start;
+}
+
+/* Exact 1:1 shared scale: chair (304 units) and lamp (540 units) share identical px/cm and floor Y */
+.ts-pairing > .other svg {
+  block-size: var(--hero-unit);
+  inline-size: auto;
+  max-inline-size: 100%;
+  margin-inline: 0 auto;
+}
+.ts-pairing > .work svg {
+  block-size: calc(var(--hero-unit) * 304 / 540);
+  inline-size: auto;
+  max-inline-size: 100%;
+  margin-inline: auto 0;
+}
+
+.ts-pairing > .action {
+  grid-area: action;
+  justify-self: start;
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
+  margin-block-start: .25rem;
+}
+
+/* ==========================================================================
+   .ts-button (from opening.css)
+   ========================================================================== */
+.ts-button {
+  --ts-fill: var(--button-color, var(--ink, #181715));
+  --ts-label: var(--button-text, var(--paper, #f5f2eb));
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 3.125em;
+  padding: .78em min(1.5em, 28px);
+  appearance: none;
+  border: 0;
+  border-radius: .48em;
+  color: var(--ts-label);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: clamp(1rem, 1.12vw, 1.18rem);
+  font-weight: 550;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--ts-fill);
+  border-radius: inherit;
+}
+.ts-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus-halo);
+}
+.ts-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-button::before {
+    transition: transform 230ms cubic-bezier(.23, 1, .32, 1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    transform: scale(1.025);
+  }
+}
+.ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+  transition-duration: 90ms;
+  transform: scale(.967);
+}
+@media print {
+  .ts-button { color: black; background: none; border: 1px solid; }
+  .ts-button::before { display: none; }
+}
+@media (forced-colors: active) {
+  .ts-button { color: ButtonText; border: 1px solid; background: ButtonFace; padding-inline: 1em; }
+  .ts-button::before { display: none; }
+  .ts-button:focus-visible { outline-color: Highlight; }
+}
+
+.ts-pairing > .action:has(> .ts-button:only-child) {
+  container: ts-action / inline-size;
+  contain-intrinsic-inline-size: min(12rem, 260px);
+  justify-self: start;
+  box-sizing: border-box;
+}
+
+@media not all and (max-width: 760px) {
+  .ts-pairing > :is(.menu, .context) { min-inline-size: auto; overflow-wrap: break-word; }
+}
+
+@media (max-width: 760px) {
+  .ts-pairing {
+    --hero-unit: min(42svh, 52vw);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "menu menu"
+      "title title"
+      "context context"
+      "work other"
+      "action action";
+    min-block-size: auto;
+    padding-block: 1.1rem 2.25rem;
+    gap: .9rem .65rem;
+  }
+  .ts-pairing > .menu {
+    justify-self: stretch;
+    justify-content: space-between;
+    text-align: start;
+    gap: .5rem .85rem;
+  }
+  .ts-pairing > .menu > nav[data-ts-menu] {
+    justify-content: flex-start;
+    flex: 1 1 auto;
+  }
+  .ts-pairing > .title {
+    font-size: clamp(2.15rem, 10.5vw, 3.6rem);
+    justify-self: center;
+    text-align: center;
+    margin-block-start: .5rem;
+  }
+  .ts-pairing > .context {
+    justify-self: center;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .ts-pairing > .work { padding-inline-end: 0; }
+  .ts-pairing > .other { padding-inline-start: 0; }
+  .ts-pairing > .action {
+    box-sizing: border-box;
+    min-inline-size: auto;
+    max-inline-size: 100%;
+    justify-self: center;
+    text-align: center;
+    margin-block-start: .6rem;
+  }
+}
+
+/* ==========================================================================
+   Story Flow (.ts-flow from body.css — Sections 2 through 8)
+   ========================================================================== */
+.ts-flow {
+  --side: clamp(1.25rem, 4vw, 5.25rem);
+  --gap: clamp(1rem, 1.8vw, 2.25rem);
+  padding-block-end: clamp(4rem, 8vw, 8rem);
+}
+.ts-flow > * {
+  box-sizing: border-box;
+  display: grid;
+  padding-inline: var(--side);
+  gap: var(--gap);
+  align-items: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+.ts-flow > * > * {
+  min-inline-size: 0;
+  margin: 0;
+}
+:where(.ts-flow :is(img, svg, video, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-flow > * > :is(.context, .second) {
+  max-inline-size: 46ch;
+  line-height: 1.52;
+  color: var(--ink-muted);
+  font-size: clamp(1rem, 1.05vw, 1.125rem);
+}
+.ts-flow > * > .context strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+.ts-flow > * > .heading {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 3.1vw, 3.4rem);
+  line-height: 1.06;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.ts-flow > * > .heading { grid-area: heading; }
+.ts-flow > * > .context { grid-area: context; }
+.ts-flow > * > .second { grid-area: second; }
+.ts-flow > * > .work { grid-area: work; }
+.ts-flow > * > .other { grid-area: other; }
+.ts-flow > * > .records { grid-area: records; }
+.ts-flow > * > .action { grid-area: action; }
+
+/* Piece 2: Use — Show all four edges */
+.ts-flow > .piece-2 {
+  margin-block-start: clamp(3rem, 6.5vw, 6.5rem);
+  grid-template-areas: ". work work work work .";
+}
+
+/* Piece 3: Movement — Place a note at the edge of the result */
+.ts-flow > .piece-3 {
+  margin-block-start: clamp(4.5rem, 8.5vw, 9rem);
+  grid-template-areas:
+    "heading heading heading heading . ."
+    "work work work work context context";
+  align-items: start;
+}
+.ts-flow > .piece-3 > .context {
+  align-self: end;
+  padding-block-end: .5rem;
+}
+
+/* Piece 4: Construction — Enlarge one detail under its source */
+.ts-flow > .piece-4 {
+  margin-block-start: clamp(4rem, 7.5vw, 8rem);
+  grid-template-areas:
+    ". . . other other ."
+    "work work work work work work"
+    ". . context context context .";
+}
+
+/* Piece 5: Fit — Move the action from beside to below the preview */
+.ts-flow > .piece-5 {
+  margin-block-start: clamp(4.5rem, 8.5vw, 9rem);
+  grid-template-areas:
+    "heading heading . work work work"
+    "action action . work work work";
+  align-items: start;
+}
+
+/* Piece 6: Context — Set the smaller print low beside the larger */
+.ts-flow > .piece-6 {
+  margin-block-start: clamp(4.5rem, 8.5vw, 9rem);
+  grid-template-areas:
+    "work work work . . ."
+    "work work work . other other"
+    "work work work . context context";
+  align-items: end;
+}
+
+/* Piece 7: Contents — Line up the facts. Leave the heading outside the list */
+.ts-flow > .piece-7 {
+  margin-block-start: clamp(4.5rem, 8vw, 8.5rem);
+  grid-template-areas: "heading heading . records records records";
+  align-items: start;
+}
+
+/* Piece 8: Order — Bring back the chosen item next to the final step */
+.ts-flow > .piece-8 {
+  margin-block-start: clamp(5rem, 10vw, 10.5rem);
+  grid-template-areas:
+    "work work . context context context"
+    "work work . action action action";
+}
+
+@media (width > 760px) {
+  .ts-flow > .piece-5 > .heading { align-self: end; }
+  .ts-flow > .piece-5 > .action { align-self: start; }
+  .ts-flow > .piece-8 > .context { align-self: end; }
+  .ts-flow > .piece-8 > .action { align-self: start; }
+}
+
+@media (max-width: 760px) {
+  .ts-flow > .piece-2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "work"; }
+  .ts-flow > .piece-3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "work" "context"; }
+  .ts-flow > .piece-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: ". . other other" "work work work work" "context context context context"; }
+  .ts-flow > .piece-5 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "work" "action"; }
+  .ts-flow > .piece-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "work work work" ". other other" ". context context"; }
+  .ts-flow > .piece-7 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "records"; }
+  .ts-flow > .piece-8 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "work work ." "context context context" "action action action"; }
+}
+
+/* ==========================================================================
+   Dock Scroll Transition (from transition.css, Section 3 Movement)
+   ========================================================================== */
+[data-taste-shift="dock"] {
+  --shift-ratio: 1.5;
+  container-type: inline-size;
+  --shift-origin: 59% 31%;
+}
+[data-taste-shift="dock"] .ts-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  inline-size: min(100%, 76svh * var(--shift-ratio));
+  aspect-ratio: var(--shift-ratio);
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+[data-taste-shift="dock"] .ts-scene > * {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: var(--shift-origin);
+}
+[data-taste-shift="dock"] .ts-scene :is(img, video, svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+[data-taste-shift="dock"][data-running]::after {
+  content: "";
+  display: block;
+  block-size: clamp(16svh, 52cqi / var(--shift-ratio), 38svh);
+}
+[data-taste-shift="dock"][data-running] .ts-scene {
+  position: sticky;
+  inset-block-start: calc((100svh - min(100cqi / var(--shift-ratio), 76svh)) / 2);
+}
+[data-taste-shift="dock"] .ts-top {
+  overflow: clip;
+  transform: var(--shift-top, scale(0.41));
+}
+
+/* ==========================================================================
+   Architectural Plates & Tactile Controls
+   ========================================================================== */
+.plate-frame {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: clip;
+}
+.plate-frame > svg {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+}
+
+.control-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.25rem;
+  margin-block-start: 1rem;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.choice-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 40px;
+  padding: .48rem .85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .42rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 470;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.choice-btn:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+.choice-btn[aria-pressed="true"] {
+  background: var(--surface-2);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-weight: 560;
+}
+
+/* Visual preview swatch inside finish buttons (coat + C360 brass split) */
+.swatch-chip {
+  display: inline-grid;
+  grid-template-columns: 1fr 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  flex: none;
+}
+.swatch-chip > i:first-child { display: block; }
+.swatch-chip > i:last-child { display: block; background: linear-gradient(180deg, #dcc186, #856530); }
+.swatch-bone { background: linear-gradient(135deg, #efeae0, #c8c0b1); }
+.swatch-black { background: linear-gradient(135deg, #474541, #181715); }
+.swatch-olive { background: linear-gradient(135deg, #6d7461, #383d30); }
+
+/* Light warmth dot inside dimmer buttons */
+.dim-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  flex: none;
+}
+.dim-dot-0 { background: transparent; }
+.dim-dot-25 { background: #e8b56b; border-color: #b48441; }
+.dim-dot-60 { background: #f5cd85; border-color: #b98f46; }
+.dim-dot-100 { background: #fff0c4; border-color: #c29a4f; }
+
+.plate-note {
+  font-size: .95rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.plate-note strong {
+  color: var(--ink);
+  font-weight: 540;
+}
+
+/* Section 2 light stage dynamic dimmer tokens */
+#light-stage[data-dim="0"] {
+  --stage-beam-alpha: 0;
+  --stage-warm-rgb: 255, 198, 108;
+  --stage-diffuser: var(--coat-lo);
+  --stage-page-glow: 0;
+  --stage-wall-bounce: 0;
+}
+#light-stage[data-dim="25"] {
+  --stage-beam-alpha: 0.24;
+  --stage-warm-rgb: 255, 174, 82;
+  --stage-diffuser: #f8c67c;
+  --stage-page-glow: 0.30;
+  --stage-wall-bounce: 0.14;
+}
+#light-stage[data-dim="60"] {
+  --stage-beam-alpha: 0.40;
+  --stage-warm-rgb: 255, 196, 108;
+  --stage-diffuser: #ffe0a3;
+  --stage-page-glow: 0.56;
+  --stage-wall-bounce: 0.24;
+}
+#light-stage[data-dim="100"] {
+  --stage-beam-alpha: 0.58;
+  --stage-warm-rgb: 255, 214, 144;
+  --stage-diffuser: #fff3d2;
+  --stage-page-glow: 0.84;
+  --stage-wall-bounce: 0.36;
+}
+html:not([data-theme="dark"]) #light-stage[data-dim="25"] { --stage-beam-alpha: 0.13; --stage-wall-bounce: 0.06; }
+html:not([data-theme="dark"]) #light-stage[data-dim="60"] { --stage-beam-alpha: 0.23; --stage-wall-bounce: 0.12; }
+html:not([data-theme="dark"]) #light-stage[data-dim="100"] { --stage-beam-alpha: 0.34; --stage-wall-bounce: 0.20; }
+
+/* Section 4 source locator */
+.source-mini {
+  max-inline-size: 240px;
+  margin-inline-start: auto;
+}
+.source-mini svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+.source-caption {
+  margin-block-start: .5rem;
+  font-size: .88rem;
+  color: var(--ink-muted);
+  text-align: end;
+}
+
+.macro-layer {
+  transition: opacity 220ms ease;
+}
+
+/* Section 5 Fit controls */
+.fit-controls {
+  display: grid;
+  gap: 1.25rem;
+}
+.control-group {
+  display: grid;
+  gap: .5rem;
+}
+.control-label {
+  font-size: .92rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.fit-verdict {
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.fit-verdict strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.lamp-boom-pivot {
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Section 6 Swatch stack */
+.swatch-stage {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Section 7 Contents & Specifications */
+.records-stack {
+  display: grid;
+  gap: 2.5rem;
+}
+.spec-group h3 {
+  margin: 0 0 .85rem;
+  font-size: 1.125rem;
+  font-weight: 560;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.spec-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.spec-list li {
+  padding-block: .72rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  line-height: 1.45;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.spec-list li strong {
+  color: var(--ink);
+  font-weight: 520;
+  white-space: nowrap;
+}
+.spec-dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: .5rem 1.5rem;
+  padding-block: .72rem;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.spec-row dt {
+  color: var(--ink-muted);
+  font-weight: 450;
+}
+.spec-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+@media (max-width: 520px) {
+  .spec-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+  }
+}
+
+/* Section 8 Order panel */
+.order-preview {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1rem, 2vw, 2rem) 1.25rem;
+  display: grid;
+  justify-items: center;
+  gap: .85rem;
+}
+.order-preview svg {
+  max-block-size: 460px;
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+.order-caption {
+  font-size: .92rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.order-summary-head {
+  display: grid;
+  gap: .65rem;
+}
+.order-summary-head .heading {
+  font-size: clamp(1.9rem, 3.1vw, 3.2rem);
+  line-height: 1.06;
+  margin: 0;
+  color: var(--ink);
+}
+.order-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.order-price {
+  font-size: clamp(1.65rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.order-terms {
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+.order-stock {
+  color: var(--ink);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.order-config {
+  display: grid;
+  gap: 1.35rem;
+  margin-block-start: .5rem;
+}
+.order-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.4rem;
+  padding-block-start: .5rem;
+}
+.order-guarantee {
+  font-size: .92rem;
+  color: var(--ink-muted);
+  max-inline-size: 36ch;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Order Summary Dialog
+   ========================================================================== */
+dialog.order-dialog {
+  max-inline-size: min(560px, calc(100vw - 2rem));
+  inline-size: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line-strong);
+  border-radius: .6rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
+dialog.order-dialog::backdrop {
+  background: rgba(16, 15, 13, 0.58);
+  backdrop-filter: blur(3px);
+}
+.dialog-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+.dialog-head h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+.dialog-close {
+  appearance: none;
+  min-width: 40px;
+  min-height: 40px;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.dialog-close:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+.dialog-note {
+  margin: 1.25rem 0;
+  font-size: .95rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+.dialog-status {
+  font-size: .92rem;
+  color: var(--ink);
+  min-height: 1.3em;
+}
+
+/* ==========================================================================
+   Quiet Colophon Footer
+   ========================================================================== */
+.site-footer {
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 5.25rem);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  color: var(--ink-muted);
+  font-size: .94rem;
+  line-height: 1.5;
+}
+.site-footer strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 550;
+  margin-block-end: .25rem;
+}
+.site-footer a {
+  color: var(--ink);
+  text-underline-offset: .2em;
+}
+@media (max-width: 760px) {
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* Reduced motion respects user preference across every transition */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .ts-button::before,
+  .theme-toggle,
+  .choice-btn,
+  .dialog-close,
+  .macro-layer,
+  .lamp-boom-pivot,
+  nav[data-ts-menu] > a[rel~=home] {
+    transition: none !important;
+  }
+}
+</style>
+<style>/* Fonts packed in by the arena */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:100%;font-display:block;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style></head>
+<body data-finish="bone">
+<a class="skip-link" href="#light">Skip to lamp details</a>
+
+<main>
+  <!-- ======================================================================
+       SECTION 1: OBJECT (Opening — .ts-pairing)
+       Unified architectural hand across all drawings: three stroke weights
+       by role (0.7 hairlines/seams, 1.2 structure/dims, 2.6 braided cord/accent).
+       ====================================================================== -->
+  <section class="ts-pairing" id="top" aria-labelledby="page-title">
+    <header class="menu">
+      <nav data-ts-menu="Menu" aria-label="Primary">
+        <a href="#top" rel="home" aria-label="Hald">
+          <!-- Bespoke Hald wordmark: modified single letter 'l' echoes the tilted Tarn shade -->
+          <svg class="wordmark-svg" viewBox="0 0 86 30" role="img" aria-label="Hald wordmark">
+            <text x="0" y="24" fill="currentColor" font-family="Instrument Sans, system-ui, sans-serif" font-weight="680" font-size="27" letter-spacing="-0.7">Ha</text>
+            <path d="M40.5 24 V6.4 L47.2 8.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter"/>
+            <path d="M45.6 7.8 L49.6 10.8 L44.4 11.4 Z" fill="var(--brass-mid)"/>
+            <text x="49" y="24" fill="currentColor" font-family="Instrument Sans, system-ui, sans-serif" font-weight="680" font-size="27" letter-spacing="-0.7">d</text>
+          </svg>
+        </a>
+        <a href="#light">Light</a>
+        <a href="#movement">Reach</a>
+        <a href="#construction">Joint</a>
+        <a href="#fit">Fit</a>
+        <a href="#order" data-ts-keep>Order</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch room lighting between daylight and evening">
+        <svg viewBox="0 0 18 18" role="img" aria-label="Room lighting icon" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path id="theme-icon-moon" d="M14.2 10.8A5.8 5.8 0 0 1 7.2 3.8a5.8 5.8 0 1 0 7 7Z"/>
+          <g id="theme-icon-sun" hidden>
+            <circle cx="9" cy="9" r="3.1"/>
+            <path d="M9 2v1.6M9 14.4V16M2 9h1.6M14.4 9H16M4.1 4.1l1.1 1.1M12.8 12.8l1.1 1.1M13.9 4.1l-1.1 1.1M5.2 12.8l-1.1 1.1"/>
+          </g>
+        </svg>
+        <span id="theme-label">Evening</span>
+      </button>
+    </header>
+
+    <h1 class="title ts-title" id="page-title">Tarn floor lamp</h1>
+
+    <p class="context">
+      A 162 cm counterbalanced reading lamp on a 7.4 kg cast-iron base. The shade reaches 55 cm over a chair without moving the foot. <strong>€680</strong>, with dim-to-warm LED and five-year repair cover.
+    </p>
+
+    <!-- Lower object (.work): 78 cm oak-and-linen reading chair + low side table + open book.
+         Scale: 1 cm = 3 SVG units. Floor baseline fixed at y = 280. -->
+    <div class="work">
+      <svg viewBox="0 0 420 304" role="img" aria-label="Reading armchair, 78 cm tall, with a low oak side table and open hardcover book resting on the same floor beside the lamp">
+        <defs>
+          <linearGradient id="h-linen-back" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--linen-hi)"/>
+            <stop offset="62%" stop-color="var(--linen-mid)"/>
+            <stop offset="100%" stop-color="var(--linen-lo)"/>
+          </linearGradient>
+          <linearGradient id="h-linen-seat" x1="0.82" y1="0" x2="0.18" y2="1">
+            <stop offset="0%" stop-color="var(--linen-hi)"/>
+            <stop offset="56%" stop-color="var(--linen-mid)"/>
+            <stop offset="100%" stop-color="var(--linen-lo)"/>
+          </linearGradient>
+          <pattern id="h-weave" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 3 H6 M3 0 V6" stroke="var(--ink)" stroke-width="0.7" opacity="0.06"/>
+          </pattern>
+          <linearGradient id="h-oak" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--oak-hi)"/>
+            <stop offset="56%" stop-color="var(--oak-mid)"/>
+            <stop offset="100%" stop-color="var(--oak-lo)"/>
+          </linearGradient>
+          <radialGradient id="h-lamp-spill" cx="56%" cy="46%" r="50%">
+            <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="var(--beam-opacity)"/>
+            <stop offset="56%" stop-color="rgb(var(--beam-rgb))" stop-opacity="calc(var(--beam-opacity) * 0.34)"/>
+            <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="h-floor-line" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--stage-floor-line)" stop-opacity="0"/>
+            <stop offset="14%" stop-color="var(--stage-floor-line)" stop-opacity="1"/>
+            <stop offset="88%" stop-color="var(--stage-floor-line)" stop-opacity="1"/>
+            <stop offset="100%" stop-color="var(--stage-floor-line)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="h-floor-shadow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--shadow-ground)" stop-opacity="0"/>
+            <stop offset="22%" stop-color="var(--shadow-ground)" stop-opacity="1"/>
+            <stop offset="84%" stop-color="var(--shadow-ground)" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="var(--shadow-ground)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Softly feathered shared floor baseline -->
+        <line x1="8" y1="280" x2="412" y2="280" stroke="url(#h-floor-line)" stroke-width="0.7"/>
+        <!-- Grounded wide shadows offset away from upper-left daylight -->
+        <ellipse cx="174" cy="283.5" rx="132" ry="8.5" fill="url(#h-floor-shadow)"/>
+        <ellipse cx="354" cy="283" rx="56" ry="6" fill="url(#h-floor-shadow)"/>
+
+        <!-- Back legs of armchair -->
+        <path d="M98 188 L88 280 L98 280 L110 188 Z" fill="var(--oak-lo)"/>
+        <path d="M214 196 L220 280 L230 280 L225 196 Z" fill="var(--oak-lo)"/>
+
+        <!-- Low oak side table (height 48 cm = 144 units -> top y=136) -->
+        <g>
+          <rect x="314" y="144" width="7" height="136" rx="1.5" fill="var(--oak-lo)"/>
+          <rect x="378" y="144" width="7" height="136" rx="1.5" fill="var(--oak-mid)"/>
+          <rect x="320" y="236" width="60" height="5" fill="var(--oak-lo)"/>
+          <rect x="298" y="136" width="102" height="10" rx="2" fill="url(#h-oak)"/>
+          <!-- Lit top bevel -->
+          <line x1="300" y1="137" x2="398" y2="137" stroke="var(--rim-light)" stroke-width="0.7"/>
+          <ellipse cx="317.5" cy="280.5" rx="6.5" ry="2.2" fill="var(--shadow-ao)"/>
+          <ellipse cx="381.5" cy="280.5" rx="6.5" ry="2.2" fill="var(--shadow-ao)"/>
+
+          <!-- Open hardcover book resting on side table -->
+          <path d="M312 136 L346 131 L384 136 L382 138 L346 135 L312 138 Z" fill="var(--book-cover)"/>
+          <path d="M315 134 C328 129 339 129 346 133 C354 128 367 128 380 134 L346 135 Z" fill="var(--book-page)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+          <line x1="346" y1="133" x2="346" y2="136" stroke="var(--dim-line)" stroke-width="0.7"/>
+        </g>
+
+        <!-- Armchair upholstered backrest (78 cm = 234 units -> top at y=46) -->
+        <path d="M62 56 C61 48 70 46 82 46 L114 48 C124 49 130 56 133 70 L146 164 L96 172 L64 78 Z" fill="url(#h-linen-back)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+        <path d="M62 56 C61 48 70 46 82 46 L114 48 C124 49 130 56 133 70 L146 164 L96 172 L64 78 Z" fill="url(#h-weave)"/>
+        <path d="M74 52 L106 164" fill="none" stroke="var(--rim-stroke)" stroke-width="0.7" opacity="0.6"/>
+        <path d="M66 51 C76 47 98 47 116 49" fill="none" stroke="var(--rim-light)" stroke-width="0.7"/>
+
+        <!-- Armchair seat cushion (seat height 42 cm -> top y=154) -->
+        <path d="M100 156 C100 150 107 148 118 148 L242 152 C254 153 261 159 261 168 L261 182 C261 189 254 194 242 194 L106 192 C99 192 96 187 96 180 Z" fill="url(#h-linen-seat)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+        <path d="M100 156 C100 150 107 148 118 148 L242 152 C254 153 261 159 261 168 L261 182 C261 189 254 194 242 194 L106 192 C99 192 96 187 96 180 Z" fill="url(#h-weave)"/>
+        <path d="M108 150 L246 154" fill="none" stroke="var(--rim-light)" stroke-width="0.7"/>
+        <!-- Under-seat oak rail -->
+        <path d="M90 189 L250 191 L248 202 L92 200 Z" fill="url(#h-oak)"/>
+
+        <!-- Front sculpted oak armrest & legs -->
+        <path d="M84 114 C84 109 89 106 96 106 L236 108 C245 108 250 113 250 120 L250 124 L240 124 L240 119 L98 117 L96 196 L84 196 Z" fill="url(#h-oak)"/>
+        <path d="M92 107.5 L238 109.5" fill="none" stroke="var(--rim-light)" stroke-width="0.7"/>
+        <path d="M236 116 L248 116 L252 280 L241 280 Z" fill="url(#h-oak)"/>
+        <path d="M84 116 L96 116 L80 280 L69 280 Z" fill="url(#h-oak)"/>
+        <!-- Tight contact AO under each leg -->
+        <ellipse cx="75" cy="280.5" rx="7.5" ry="2.2" fill="var(--shadow-ao)"/>
+        <ellipse cx="246.5" cy="280.5" rx="7.5" ry="2.2" fill="var(--shadow-ao)"/>
+        <ellipse cx="93" cy="280.5" rx="6" ry="1.8" fill="var(--shadow-ao)"/>
+        <ellipse cx="225" cy="280.5" rx="6" ry="1.8" fill="var(--shadow-ao)"/>
+
+        <!-- Soft radial warm reading pool over book and seat cushion (fades cleanly before edges) -->
+        <ellipse cx="332" cy="158" rx="84" ry="78" fill="url(#h-lamp-spill)" pointer-events="none"/>
+      </svg>
+    </div>
+
+    <!-- Taller object (.other): Tarn 162 Floor Lamp (162 cm tall) at exact 1:1 scale (1 cm = 3 units).
+         Floor baseline fixed at y = 516. Boom sweeps upward-left (+16 deg) to (115.1, 47.6). -->
+    <div class="other">
+      <svg viewBox="0 0 384 540" role="img" aria-label="Tarn 162 floor lamp, 162 cm tall, with spun aluminium shade tilted toward the chair, solid brass friction knuckle and counterweight, slim vertical stem, inline foot switch, and 14 mm cast-iron disc base">
+        <defs>
+          <linearGradient id="l-shade" x1="0.14" y1="0.06" x2="0.88" y2="0.92">
+            <stop offset="0%" stop-color="var(--coat-hi)"/>
+            <stop offset="56%" stop-color="var(--coat-mid)"/>
+            <stop offset="100%" stop-color="var(--coat-lo)"/>
+          </linearGradient>
+          <pattern id="l-matte" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="0.55" fill="var(--ink)" opacity="0.045"/>
+            <circle cx="4" cy="3.6" r="0.45" fill="var(--paper)" opacity="0.06"/>
+          </pattern>
+          <linearGradient id="l-stem" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--coat-hi)"/>
+            <stop offset="44%" stop-color="var(--coat-mid)"/>
+            <stop offset="100%" stop-color="var(--coat-lo)"/>
+          </linearGradient>
+          <linearGradient id="l-brass" x1="0" y1="0" x2="1" y2="0.18">
+            <stop offset="0%" stop-color="var(--brass-lo)"/>
+            <stop offset="22%" stop-color="var(--brass-hi)"/>
+            <stop offset="48%" stop-color="var(--brass-mid)"/>
+            <stop offset="72%" stop-color="var(--brass-hi)"/>
+            <stop offset="100%" stop-color="var(--brass-lo)"/>
+          </linearGradient>
+          <linearGradient id="l-base" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--cast-hi)"/>
+            <stop offset="38%" stop-color="var(--cast-mid)"/>
+            <stop offset="100%" stop-color="var(--cast-lo)"/>
+          </linearGradient>
+          <linearGradient id="l-cone" x1="0.48" y1="0" x2="0.42" y2="1">
+            <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="calc(var(--beam-opacity) * 1.15)"/>
+            <stop offset="52%" stop-color="rgb(var(--beam-rgb))" stop-opacity="calc(var(--beam-opacity) * 0.36)"/>
+            <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="l-cone-fade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="white" stop-opacity="0"/>
+            <stop offset="14%" stop-color="white" stop-opacity="1"/>
+            <stop offset="100%" stop-color="white" stop-opacity="1"/>
+          </linearGradient>
+          <mask id="l-cone-mask">
+            <rect x="0" y="100" width="384" height="416" fill="url(#l-cone-fade)"/>
+          </mask>
+          <linearGradient id="l-floor-line" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--stage-floor-line)" stop-opacity="0"/>
+            <stop offset="12%" stop-color="var(--stage-floor-line)" stop-opacity="1"/>
+            <stop offset="86%" stop-color="var(--stage-floor-line)" stop-opacity="1"/>
+            <stop offset="100%" stop-color="var(--stage-floor-line)" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="l-inner-glow" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="var(--diffuser-core)"/>
+            <stop offset="70%" stop-color="var(--diffuser-edge)"/>
+            <stop offset="100%" stop-color="var(--coat-inside)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Exact lip-matched downward reading cone with feathered left edge (zero hard SVG clip) -->
+        <polygon points="50,114 148,134 212,516 2,516" fill="url(#l-cone)" mask="url(#l-cone-mask)"/>
+
+        <!-- Softly feathered shared floor baseline -->
+        <line x1="8" y1="516" x2="376" y2="516" stroke="url(#l-floor-line)" stroke-width="0.7"/>
+
+        <!-- Wide floor shadow + tight contact AO beneath cast-iron base -->
+        <ellipse cx="252" cy="519.5" rx="76" ry="8" fill="var(--shadow-ground)"/>
+        <ellipse cx="242" cy="516.8" rx="44" ry="3.2" fill="var(--shadow-ao)"/>
+
+        <!-- Braided linen cord + inline foot switch puck -->
+        <path d="M282 513 C304 513 318 516 342 515 C358 514 370 516 380 516" fill="none" stroke="var(--cord-a)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M282 513 C304 513 318 516 342 515 C358 514 370 516 380 516" fill="none" stroke="var(--cord-b)" stroke-width="0.7" stroke-dasharray="4 4"/>
+        <ellipse cx="328" cy="515.5" rx="11" ry="3.5" fill="var(--cast-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+        <rect x="324" y="510.5" width="8" height="3" rx="1" fill="url(#l-brass)"/>
+
+        <!-- 7.4 kg cast-iron disc base (Ø 28 cm = 84 units) with 3 mm cork floor pad -->
+        <rect x="202" y="514.5" width="80" height="1.8" fill="var(--cork)"/>
+        <rect x="200" y="508" width="84" height="6.8" rx="2" fill="url(#l-base)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+        <line x1="203" y1="509.2" x2="281" y2="509.2" stroke="var(--rim-light)" stroke-width="0.7"/>
+        <rect x="236" y="496" width="12" height="12" rx="1.2" fill="url(#l-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+
+        <!-- Slim vertical stem -->
+        <rect x="238.9" y="108" width="6.2" height="388" fill="url(#l-stem)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+        <line x1="240.2" y1="108" x2="240.2" y2="496" stroke="var(--rim-light)" stroke-width="0.7"/>
+
+        <!-- Knurled solid-brass rotary dimmer collar directly under pivot -->
+        <rect x="235.5" y="96" width="13" height="15" rx="1.6" fill="url(#l-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+        <path d="M238.2 98.5 v10 M240.8 98.5 v10 M243.4 98.5 v10 M246 98.5 v10" stroke="var(--brass-lo)" stroke-width="0.7" opacity="0.58"/>
+
+        <!-- Counterbalanced boom sweeping gently upward-left (+16 deg) around pivot (242, 84) -->
+        <g transform="translate(242 84) rotate(16)">
+          <rect x="-132" y="-3.2" width="194" height="6.4" rx="2" fill="url(#l-stem)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+          <line x1="-130" y1="-2" x2="54" y2="-2" stroke="var(--rim-light)" stroke-width="0.7"/>
+          <rect x="52" y="-9.5" width="44" height="19" rx="3" fill="url(#l-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+          <line x1="58" y1="-8.5" x2="58" y2="8.5" stroke="var(--brass-lo)" stroke-width="0.7" opacity="0.55"/>
+          <line x1="90" y1="-8.5" x2="90" y2="8.5" stroke="var(--brass-lo)" stroke-width="0.7" opacity="0.55"/>
+        </g>
+
+        <!-- Solid brass friction knuckle yoke centered on (242, 84) -->
+        <rect x="233" y="75" width="18" height="20" rx="4" fill="url(#l-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+        <circle cx="242" cy="84" r="5.5" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+        <circle cx="242" cy="84" r="2.1" fill="var(--brass-lo)"/>
+
+        <!-- Spun-aluminium asymmetrical shade mounted at exact boom tip (115.1, 47.6) -->
+        <g transform="translate(115.1 47.6) rotate(12)">
+          <circle cx="0" cy="0" r="5" fill="url(#l-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+          <rect x="-7.5" y="2" width="15" height="13" rx="2" fill="url(#l-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+          <ellipse cx="0" cy="77" rx="50" ry="12.5" fill="url(#l-inner-glow)" stroke="var(--coat-lo)" stroke-width="0.7"/>
+          <path d="M-16 14 C-22 14 -47 48 -50 76 C-50 82 50 82 50 76 C47 48 22 14 16 14 Z" fill="url(#l-shade)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+          <path d="M-16 14 C-22 14 -47 48 -50 76 C-50 82 50 82 50 76 C47 48 22 14 16 14 Z" fill="url(#l-matte)"/>
+          <path d="M-15 16 C-21 19 -43 49 -47 73" fill="none" stroke="var(--rim-light)" stroke-width="1.2"/>
+          <path d="M-49 75.5 C-33 83.5 33 83.5 49 75.5" fill="none" stroke="var(--rim-light)" stroke-width="1.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="action">
+      <a href="#order" class="ts-button">Choose finish</a>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STORY FLOW (.ts-flow — Sections 2 through 8)
+       ====================================================================== -->
+  <div class="ts-flow">
+
+    <!-- ====================================================================
+         SECTION 2: USE (piece-2)
+         Show what touches the object and where. Keep a familiar reference for scale.
+         Show all four edges. Adjust the light up close.
+         ==================================================================== -->
+    <section class="piece-2" id="light" aria-label="Light distribution and dimmer control">
+      <div class="work" id="light-stage" data-dim="100">
+        <div class="plate-frame">
+          <svg viewBox="0 0 960 540" role="img" aria-label="Full four-edge elevation of the Tarn 162 illuminating an open book beside a reading chair with a 38-degree glare cutoff above seated eye height">
+            <defs>
+              <linearGradient id="u-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--stage-wall-top)"/>
+                <stop offset="84%" stop-color="var(--stage-wall-bot)"/>
+                <stop offset="84.1%" stop-color="var(--stage-floor)"/>
+                <stop offset="100%" stop-color="var(--stage-floor)"/>
+              </linearGradient>
+              <linearGradient id="u-beam" x1="0.5" y1="0" x2="0.45" y2="1">
+                <stop offset="0%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="var(--stage-beam-alpha)"/>
+                <stop offset="56%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="calc(var(--stage-beam-alpha) * 0.46)"/>
+                <stop offset="100%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="u-wall-bounce" cx="50%" cy="38%" r="42%">
+                <stop offset="0%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="var(--stage-wall-bounce)"/>
+                <stop offset="100%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="u-page-pool" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="var(--stage-page-glow)"/>
+                <stop offset="100%" stop-color="rgb(var(--stage-warm-rgb))" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="u-shade" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="var(--coat-hi)"/>
+                <stop offset="55%" stop-color="var(--coat-mid)"/>
+                <stop offset="100%" stop-color="var(--coat-lo)"/>
+              </linearGradient>
+              <linearGradient id="u-brass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--brass-lo)"/>
+                <stop offset="28%" stop-color="var(--brass-hi)"/>
+                <stop offset="62%" stop-color="var(--brass-mid)"/>
+                <stop offset="100%" stop-color="var(--brass-lo)"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Room wall & floor showing all four edges cleanly -->
+            <rect x="0" y="0" width="960" height="540" fill="url(#u-wall)"/>
+            <rect x="0" y="432" width="960" height="22" fill="var(--surface-2)" opacity="0.65"/>
+            <line x1="0" y1="454" x2="960" y2="454" stroke="var(--stage-floor-line)" stroke-width="1.2"/>
+
+            <!-- Subtle ambient bounce on plaster wall -->
+            <rect x="0" y="0" width="960" height="454" fill="url(#u-wall-bounce)"/>
+
+            <!-- Ceiling reference line near top edge (260 cm) -->
+            <line x1="36" y1="38" x2="924" y2="38" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="4 5"/>
+            <text x="44" y="30" fill="var(--ink-faint)" font-family="Instrument Sans, sans-serif" font-size="12">Ceiling 260 cm</text>
+
+            <!-- Exact lip-matched reading cone falling directly over the open book and lap -->
+            <polygon points="434,241 501,253 582,454 252,454" fill="url(#u-beam)"/>
+
+            <!-- Grounded shadows -->
+            <ellipse cx="332" cy="457" rx="126" ry="7" fill="var(--shadow-ground)"/>
+            <ellipse cx="570" cy="457" rx="52" ry="6" fill="var(--shadow-ground)"/>
+
+            <!-- Reading chair & side table (1:10 scale -> 1 cm = 1.6 px; floor y=454) -->
+            <g>
+              <path d="M236 376 L224 454 L234 454 L246 376 Z" fill="var(--oak-lo)"/>
+              <path d="M372 396 L378 454 L388 454 L384 396 Z" fill="var(--oak-mid)"/>
+              <rect x="234" y="405" width="152" height="10" rx="2" fill="var(--oak-mid)"/>
+              <path d="M214 334 C214 328 222 326 232 326 L258 329 C266 330 272 336 274 348 L284 394 L238 398 Z" fill="var(--linen-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <path d="M250 388 C250 382 257 380 268 380 L380 382 C392 383 398 389 398 398 L398 408 L250 408 Z" fill="var(--linen-hi)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <!-- Side table with open book directly below lamp shade -->
+              <rect x="420" y="362" width="6" height="92" fill="var(--oak-lo)"/>
+              <rect x="494" y="362" width="6" height="92" fill="var(--oak-mid)"/>
+              <rect x="410" y="355" width="102" height="9" rx="1.8" fill="var(--oak-hi)"/>
+              <!-- Open book catching warm pool -->
+              <path d="M428 355 L461 349 L494 355 Z" fill="var(--book-cover)"/>
+              <path d="M431 353 C444 346 454 347 461 352 C468 346 479 346 491 353 L461 354 Z" fill="var(--book-page)"/>
+              <ellipse cx="461" cy="348" rx="46" ry="18" fill="url(#u-page-pool)"/>
+            </g>
+
+            <!-- Seated eye-level reference (105 cm -> y=286) & glare cutoff ray -->
+            <g>
+              <circle cx="294" cy="286" r="4.5" fill="none" stroke="var(--dim-line)" stroke-width="1.2"/>
+              <circle cx="294" cy="286" r="1.5" fill="var(--ink)"/>
+              <line x1="302" y1="286" x2="430" y2="286" stroke="var(--dim-line)" stroke-width="0.7" stroke-dasharray="3 4"/>
+              <line x1="434" y1="241" x2="299" y2="284" stroke="var(--brass-mid)" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="56" y="282" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13">Seated eye height, 105 cm</text>
+              <text x="56" y="299" fill="var(--ink-faint)" font-family="Instrument Sans, sans-serif" font-size="12">LED sits recessed above 38° cutoff</text>
+            </g>
+
+            <!-- Floor pool, base clearance, cord & wall outlet callouts -->
+            <g font-family="Instrument Sans, sans-serif" font-size="12.5" fill="var(--ink-muted)">
+              <line x1="252" y1="484" x2="530" y2="484" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <line x1="252" y1="478" x2="252" y2="490" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <line x1="530" y1="478" x2="530" y2="490" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <text x="391" y="502" text-anchor="middle">95 cm reading pool</text>
+
+              <line x1="541" y1="484" x2="587" y2="484" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <line x1="541" y1="478" x2="541" y2="490" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <line x1="587" y1="478" x2="587" y2="490" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <text x="564" y="502" text-anchor="middle">28 cm base</text>
+
+              <!-- 2.4 m braided linen cord + inline foot switch + wall outlet -->
+              <rect x="858" y="408" width="16" height="16" rx="2" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="0.7"/>
+              <circle cx="863" cy="416" r="1.4" fill="var(--ink-faint)"/>
+              <circle cx="869" cy="416" r="1.4" fill="var(--ink-faint)"/>
+              <path d="M587 451 C664 451 804 454 848 448 C862 446 866 435 866 424" fill="none" stroke="var(--cord-a)" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="644" cy="451.5" rx="7" ry="2.4" fill="var(--cast-mid)"/>
+              <text x="752" y="442" text-anchor="middle" fill="var(--ink-faint)" font-size="12">2.4 m linen cord &amp; foot switch</text>
+            </g>
+
+            <!-- Tarn 162 floor lamp at exact 1:10 scale (stem x=564, knuckle y=224, boom +14 deg -> tip 475.7, 202) -->
+            <g>
+              <rect x="541.5" y="448" width="45" height="6" rx="1.5" fill="var(--cast-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="560.5" y="440" width="7" height="8" fill="url(#u-brass)"/>
+              <rect x="562" y="236" width="4" height="204" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="559.5" y="229" width="9" height="9" rx="1" fill="url(#u-brass)"/>
+              <!-- Counterbalanced boom +14 deg -->
+              <g transform="translate(564 224) rotate(14)">
+                <rect x="-91" y="-2.2" width="144" height="4.4" rx="1.5" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                <rect x="34" y="-6.5" width="32" height="13" rx="2" fill="url(#u-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              </g>
+              <rect x="558" y="217" width="12" height="14" rx="3" fill="url(#u-brass)"/>
+              <circle cx="564" cy="224" r="3.2" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              <!-- Spun shade mounted cleanly at boom tip (475.7, 202) -->
+              <g transform="translate(475.7 202) rotate(10)">
+                <circle cx="0" cy="0" r="3.4" fill="url(#u-brass)"/>
+                <rect x="-5" y="1" width="10" height="8.5" rx="1.2" fill="url(#u-brass)"/>
+                <ellipse cx="0" cy="46" rx="34" ry="8.2" fill="var(--stage-diffuser)" stroke="var(--coat-lo)" stroke-width="0.7"/>
+                <path d="M-11 9 C-16 9 -32 30 -34 45.5 C-34 50 34 50 34 45.5 C32 30 16 9 11 9 Z" fill="url(#u-shade)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              </g>
+
+              <!-- Overall height reference 162 cm -->
+              <line x1="686" y1="195" x2="686" y2="454" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <line x1="680" y1="195" x2="692" y2="195" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <line x1="680" y1="454" x2="692" y2="454" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <text x="700" y="328" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13">162 cm</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="control-strip">
+          <div class="choice-row" role="group" aria-label="Lamp brightness and warmth">
+            <button type="button" class="choice-btn" data-dim-btn="0" aria-pressed="false">
+              <span class="dim-dot dim-dot-0" aria-hidden="true"></span>Off
+            </button>
+            <button type="button" class="choice-btn" data-dim-btn="25" aria-pressed="false">
+              <span class="dim-dot dim-dot-25" aria-hidden="true"></span>Evening · 2200 K
+            </button>
+            <button type="button" class="choice-btn" data-dim-btn="60" aria-pressed="false">
+              <span class="dim-dot dim-dot-60" aria-hidden="true"></span>Reading · 2500 K
+            </button>
+            <button type="button" class="choice-btn" data-dim-btn="100" aria-pressed="true">
+              <span class="dim-dot dim-dot-100" aria-hidden="true"></span>Task · 2700 K
+            </button>
+          </div>
+          <p class="plate-note" id="light-readout">
+            <strong>2700 K, 940 lm:</strong> crisp task pool across the page, with bare-emitter glare shielded above 38°.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: MOVEMENT (piece-3 + dock transition)
+         Follow the part that makes the change. Put the result beside its resting position.
+         Place a note at the edge of the result.
+         ==================================================================== -->
+    <section class="piece-3" id="movement" aria-labelledby="movement-heading">
+      <h2 class="heading ts-title" id="movement-heading">One pivot, 55 cm of reach</h2>
+
+      <div class="work">
+        <!-- Scroll-driven dock transition pinned directly on the brass pivot (59% 31%) -->
+        <div data-taste-shift="dock" aria-hidden="true" id="movement-dock">
+          <div class="ts-scene">
+            <div class="ts-base">
+              <svg viewBox="0 0 900 600" id="movement-svg" role="img" aria-label="Side elevation showing the parked 30 cm outline beside the extended 55 cm reading position pivoting around the brass knuckle">
+                <defs>
+                  <linearGradient id="m-brass" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--brass-lo)"/>
+                    <stop offset="28%" stop-color="var(--brass-hi)"/>
+                    <stop offset="62%" stop-color="var(--brass-mid)"/>
+                    <stop offset="100%" stop-color="var(--brass-lo)"/>
+                  </linearGradient>
+                  <linearGradient id="m-shade" x1="0.1" y1="0" x2="0.9" y2="1">
+                    <stop offset="0%" stop-color="var(--coat-hi)"/>
+                    <stop offset="55%" stop-color="var(--coat-mid)"/>
+                    <stop offset="100%" stop-color="var(--coat-lo)"/>
+                  </linearGradient>
+                  <linearGradient id="m-beam" x1="0.5" y1="0" x2="0.48" y2="1">
+                    <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="var(--beam-opacity)"/>
+                    <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="m-above-floor">
+                    <rect x="0" y="0" width="900" height="544"/>
+                  </clipPath>
+                </defs>
+
+                <rect width="900" height="600" fill="var(--surface)"/>
+                <line x1="48" y1="544" x2="852" y2="544" stroke="var(--stage-floor-line)" stroke-width="1.2"/>
+
+                <!-- Resting parked ghost outline (pivoted at exact same brass knuckle 530, 186 at +28 deg) -->
+                <g opacity="0.62">
+                  <g transform="translate(530 186) rotate(28)">
+                    <rect x="-210" y="-3.2" width="318" height="6.4" rx="2" fill="none" stroke="var(--ghost-stroke)" stroke-width="1.2" stroke-dasharray="6 5"/>
+                    <rect x="76" y="-9.5" width="54" height="19" rx="2.5" fill="none" stroke="var(--ghost-stroke)" stroke-width="1.2" stroke-dasharray="5 4"/>
+                    <g transform="translate(-210 0) rotate(-20)">
+                      <path d="M-14 12 C-20 12 -42 38 -45 62 C-45 67 45 67 45 62 C42 38 20 12 14 12 Z" fill="none" stroke="var(--ghost-stroke)" stroke-width="1.2" stroke-dasharray="6 5"/>
+                    </g>
+                  </g>
+                  <text x="292" y="58" fill="var(--ink-faint)" font-family="Instrument Sans, sans-serif" font-size="13.5">Parked, 162 cm</text>
+                </g>
+
+                <!-- Motion travel arc centered on brass pivot (530, 186) with radius 210 -->
+                <path d="M344 87 A 210 210 0 0 0 322 157" fill="none" stroke="var(--brass-mid)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle cx="344" cy="87" r="3.2" fill="var(--brass-mid)"/>
+                <circle cx="322" cy="157" r="3.2" fill="var(--brass-mid)"/>
+
+                <!-- Reach measurement horizontal guide -->
+                <line x1="322" y1="504" x2="530" y2="504" stroke="var(--dim-line)" stroke-width="0.7"/>
+                <line x1="322" y1="496" x2="322" y2="512" stroke="var(--dim-line)" stroke-width="0.7"/>
+                <line x1="530" y1="496" x2="530" y2="512" stroke="var(--dim-line)" stroke-width="0.7"/>
+                <text id="move-reach-label" x="426" y="494" text-anchor="middle" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="14" font-variant-numeric="tabular-nums">55 cm forward reach</text>
+
+                <!-- Stationary stem & cast-iron foot (held completely still while arm moves) -->
+                <ellipse cx="536" cy="546.5" rx="64" ry="5.5" fill="var(--shadow-ground)"/>
+                <rect x="480" y="537" width="100" height="7.5" rx="2" fill="var(--cast-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                <rect x="524" y="524" width="12" height="13" fill="url(#m-brass)"/>
+                <rect x="526.5" y="200" width="7" height="324" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                <rect x="523" y="194" width="14" height="14" rx="1.5" fill="url(#m-brass)"/>
+
+                <!-- Active counterbalanced boom + shade locked together around pivot (530, 186) -->
+                <g clip-path="url(#m-above-floor)">
+                <g id="move-arm" class="lamp-boom-pivot" style="transform-origin: 530px 186px; transform: rotate(8deg);">
+                  <rect x="320" y="182.5" width="318" height="7" rx="2" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                  <rect x="606" y="176" width="54" height="20" rx="3" fill="url(#m-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+                  <!-- Shade hangs directly from exact tip (320, 186) -->
+                  <g id="move-head" class="lamp-boom-pivot" style="transform-origin: 320px 186px; transform: rotate(2deg);">
+                    <polygon id="move-beam" points="275,248 365,248 426,568 206,568" fill="url(#m-beam)"/>
+                    <circle cx="320" cy="186" r="5" fill="url(#m-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+                    <rect x="313" y="188" width="14" height="13" rx="2" fill="url(#m-brass)"/>
+                    <ellipse cx="320" cy="248" rx="45" ry="11" fill="var(--diffuser-core)" stroke="var(--coat-lo)" stroke-width="0.7"/>
+                    <path d="M306 200 C300 200 278 224 275 247 C275 253 365 253 365 247 C362 224 340 200 334 200 Z" fill="url(#m-shade)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                  </g>
+                </g>
+                </g>
+
+                <!-- Stationary brass knuckle over exact pivot center (530, 186) -->
+                <rect x="520" y="175" width="20" height="22" rx="4" fill="url(#m-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+                <circle cx="530" cy="186" r="5.5" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+                <circle cx="530" cy="186" r="2.2" fill="var(--brass-lo)"/>
+                <text x="560" y="156" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13.5">Brass friction pivot</text>
+                <text x="676" y="238" fill="var(--ink-faint)" font-family="Instrument Sans, sans-serif" font-size="13">1.1 kg counterweight</text>
+              </svg>
+            </div>
+
+            <div class="ts-top">
+              <svg viewBox="0 0 900 600" role="img" aria-label="Docking locator frame highlighting the brass pivot joint">
+                <rect x="454" y="114" width="152" height="144" rx="6" fill="none" stroke="var(--brass-mid)" stroke-width="1.2" opacity="0.7"/>
+                <circle cx="530" cy="186" r="22" fill="none" stroke="var(--brass-mid)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <div class="choice-row" role="group" aria-label="Lamp arm position">
+            <button type="button" class="choice-btn" data-pose="parked" aria-pressed="false">Parked · 30 cm</button>
+            <button type="button" class="choice-btn" data-pose="reading" aria-pressed="true">Reading · 55 cm</button>
+            <button type="button" class="choice-btn" data-pose="wallwash" aria-pressed="false">Wall wash · +25°</button>
+          </div>
+          <p class="plate-note" id="pose-readout">
+            <strong>Reading pose:</strong> shade at 142 cm height, 55 cm ahead of the cast-iron foot.
+          </p>
+        </div>
+      </div>
+
+      <p class="context">
+        A 1.1 kg solid brass counterweight balances the aluminium boom around one bronze sleeve. Pull the shade 55 cm forward over a book, or tip it 25° upward to wash a plaster wall. Internal friction holds every angle without thumbscrews.
+      </p>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: CONSTRUCTION (piece-4)
+         Show the smallest joint that explains how it works.
+         Enlarge one detail under its source (scale change midway).
+         ==================================================================== -->
+    <section class="piece-4" id="construction" aria-label="Machined brass friction knuckle detail">
+      <div class="other">
+        <div class="source-mini">
+          <svg viewBox="0 0 220 190" role="img" aria-label="Small location diagram of the Tarn floor lamp highlighting the 9 cm brass joint at the top of the stem">
+            <line x1="20" y1="176" x2="200" y2="176" stroke="var(--stage-floor-line)" stroke-width="0.7"/>
+            <rect x="114" y="172" width="38" height="4" rx="1" fill="var(--cast-mid)"/>
+            <rect x="131.5" y="48" width="3" height="124" fill="var(--coat-lo)"/>
+            <g transform="translate(133 46) rotate(14)">
+              <rect x="-74" y="-1.5" width="112" height="3" fill="var(--coat-lo)"/>
+              <rect x="28" y="-4" width="18" height="8" rx="1.2" fill="var(--brass-mid)"/>
+              <g transform="translate(-74 0) rotate(-10)">
+                <path d="M-5 4 C-8 4 -15 16 -16 24 L16 24 C15 16 8 4 5 4 Z" fill="var(--coat-mid)"/>
+              </g>
+            </g>
+            <rect x="114" y="27" width="38" height="38" rx="2" fill="none" stroke="var(--brass-mid)" stroke-width="1.2"/>
+            <line x1="133" y1="65" x2="133" y2="188" stroke="var(--brass-mid)" stroke-width="0.7" stroke-dasharray="3 3"/>
+          </svg>
+          <p class="source-caption">5× detail · top of stem (9 cm zone)</p>
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="plate-frame">
+          <svg viewBox="0 0 1160 500" role="img" aria-label="Five-times enlarged technical cutaway of the solid C360 brass friction knuckle showing phosphor-bronze washers, internal PTFE cord channel, 4 mm hex re-tensioning screw, and knurled brass dimmer collar">
+            <defs>
+              <linearGradient id="c-brass-v" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--brass-lo)"/>
+                <stop offset="24%" stop-color="var(--brass-hi)"/>
+                <stop offset="56%" stop-color="var(--brass-mid)"/>
+                <stop offset="78%" stop-color="var(--brass-hi)"/>
+                <stop offset="100%" stop-color="var(--brass-lo)"/>
+              </linearGradient>
+              <linearGradient id="c-brass-h" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--brass-lo)"/>
+                <stop offset="22%" stop-color="var(--brass-hi)"/>
+                <stop offset="54%" stop-color="var(--brass-mid)"/>
+                <stop offset="100%" stop-color="var(--brass-lo)"/>
+              </linearGradient>
+              <linearGradient id="c-tube" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--coat-hi)"/>
+                <stop offset="48%" stop-color="var(--coat-mid)"/>
+                <stop offset="100%" stop-color="var(--coat-lo)"/>
+              </linearGradient>
+              <linearGradient id="c-stem" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--coat-lo)"/>
+                <stop offset="30%" stop-color="var(--coat-hi)"/>
+                <stop offset="70%" stop-color="var(--coat-mid)"/>
+                <stop offset="100%" stop-color="var(--coat-lo)"/>
+              </linearGradient>
+              <pattern id="c-knurl" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M0 0 L10 10 M10 0 L0 10" stroke="var(--brass-lo)" stroke-width="0.7" opacity="0.62"/>
+              </pattern>
+              <pattern id="c-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="var(--cut-hatch)" stroke-width="1.2"/>
+              </pattern>
+            </defs>
+
+            <rect width="1160" height="500" fill="var(--surface)"/>
+
+            <!-- Vertical stem entering from bottom -->
+            <rect x="546" y="352" width="68" height="148" fill="url(#c-stem)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+
+            <!-- Knurled solid-brass rotary dimmer collar directly beneath knuckle -->
+            <g id="macro-dimmer-group">
+              <rect x="528" y="284" width="104" height="68" rx="6" fill="url(#c-brass-v)" stroke="var(--brass-lo)" stroke-width="1.2"/>
+              <rect x="532" y="290" width="96" height="56" rx="3" fill="url(#c-knurl)"/>
+              <line x1="532" y1="287" x2="628" y2="287" stroke="var(--rim-light)" stroke-width="1.2"/>
+              <line x1="532" y1="349" x2="628" y2="349" stroke="var(--brass-lo)" stroke-width="1.2"/>
+              <!-- Tactile zero-stop index mark -->
+              <rect x="577" y="292" width="6" height="16" rx="1.5" fill="var(--ink)" opacity="0.75"/>
+            </g>
+
+            <!-- Spun-aluminium boom sweeping upward-left (+10 deg) through knuckle center (580, 194) -->
+            <g transform="translate(580 194) rotate(10)">
+              <rect x="-460" y="-26" width="920" height="52" rx="4" fill="url(#c-tube)" stroke="var(--rim-stroke)" stroke-width="1.2"/>
+              <!-- Solid C360 brass counterweight entering on right -->
+              <rect x="316" y="-34" width="148" height="68" rx="6" fill="url(#c-brass-h)" stroke="var(--brass-lo)" stroke-width="1.2"/>
+              <line x1="332" y1="-33" x2="332" y2="33" stroke="var(--brass-lo)" stroke-width="0.7" opacity="0.6"/>
+
+              <!-- Cutaway window inside boom revealing 2.2 mm wall & PTFE power conduit -->
+              <g class="macro-layer" id="macro-cut-boom" opacity="1">
+                <rect x="-240" y="-17" width="440" height="34" rx="2" fill="var(--paper)" stroke="var(--line-strong)" stroke-width="0.7"/>
+                <rect x="-240" y="-26" width="440" height="9" fill="url(#c-hatch)"/>
+                <rect x="-240" y="17" width="440" height="9" fill="url(#c-hatch)"/>
+                <!-- PTFE low-friction sleeve -->
+                <path d="M-240 0 L-22 0 C-6 0 2 8 2 24" fill="none" stroke="var(--steel-hi)" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Twin silicone insulated conductors -->
+                <path d="M-240 -3 L-22 -3 C-7 -3 0 6 0 24" fill="none" stroke="var(--brass-lo)" stroke-width="1.2"/>
+                <path d="M-240 3 L-22 3 C-10 3 -4 8 -4 24" fill="none" stroke="var(--ink-muted)" stroke-width="1.2"/>
+              </g>
+            </g>
+
+            <!-- Solid C360 machined brass knuckle yoke centered at (580, 194) -->
+            <rect x="518" y="132" width="124" height="152" rx="18" fill="url(#c-brass-v)" stroke="var(--brass-lo)" stroke-width="1.2"/>
+            <line x1="536" y1="136" x2="624" y2="136" stroke="var(--rim-light)" stroke-width="1.2"/>
+
+            <!-- Exterior closed cap (Assembled joint view) -->
+            <g class="macro-layer" id="macro-exterior" opacity="0">
+              <circle cx="580" cy="194" r="36" fill="url(#c-brass-h)" stroke="var(--brass-lo)" stroke-width="1.2"/>
+              <circle cx="580" cy="194" r="24" fill="var(--brass-mid)" stroke="var(--brass-hi)" stroke-width="0.7"/>
+              <circle cx="580" cy="194" r="10" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+            </g>
+
+            <!-- Internal Cutaway assembly (default working view) -->
+            <g class="macro-layer" id="macro-cutaway" opacity="1">
+              <circle cx="580" cy="194" r="46" fill="var(--paper)" stroke="var(--brass-lo)" stroke-width="1.2"/>
+              <!-- Twin phosphor-bronze friction washers -->
+              <circle cx="580" cy="194" r="38" fill="none" stroke="var(--bronze)" stroke-width="2.6"/>
+              <circle cx="580" cy="194" r="32" fill="none" stroke="var(--brass-mid)" stroke-width="1.2" stroke-dasharray="5 3"/>
+              <!-- Central stainless axle -->
+              <circle cx="580" cy="194" r="21" fill="var(--steel-mid)" stroke="var(--steel-lo)" stroke-width="1.2"/>
+              <circle cx="580" cy="194" r="13" fill="var(--steel-hi)"/>
+              <!-- Internal power lead passing straight down the hollow stem -->
+              <path d="M578 214 L578 486" fill="none" stroke="var(--brass-lo)" stroke-width="1.2"/>
+              <path d="M582 214 L582 486" fill="none" stroke="var(--ink-muted)" stroke-width="1.2"/>
+              <!-- Recessed 4 mm hex re-tensioning screw -->
+              <polygon points="580,184 588.6,189 588.6,199 580,204 571.4,199 571.4,189" fill="var(--ink)" stroke="var(--steel-lo)" stroke-width="0.7"/>
+            </g>
+
+            <!-- Dimmer focus indicator -->
+            <g class="macro-layer" id="macro-dimmer-focus" opacity="0">
+              <rect x="518" y="276" width="124" height="84" rx="10" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="6 4"/>
+              <text x="580" y="392" text-anchor="middle" fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="550">300° stepless rotary sweep · positive click at off</text>
+            </g>
+
+            <!-- Clean bent architectural callouts with 4 px target rings (zero crossings) -->
+            <g font-family="Instrument Sans, sans-serif" font-size="14.5" fill="var(--ink)">
+              <!-- 1. Top-left: 2.2 mm aluminium boom wall at exact rotated point (290, 144) -->
+              <polyline points="290,144 290,74 274,74" fill="none" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <circle cx="290" cy="144" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text x="266" y="70" text-anchor="end" font-weight="540">2.2 mm spun-aluminium boom</text>
+              <text x="266" y="90" text-anchor="end" fill="var(--ink-muted)" font-size="13.5">Internal PTFE sleeve guides the wire</text>
+
+              <!-- 2. Top-right: Phosphor-bronze friction washers at (612, 170) -->
+              <polyline points="612,170 676,74 710,74" fill="none" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <circle cx="612" cy="170" r="4" fill="var(--paper)" stroke="var(--brass-mid)" stroke-width="1.2"/>
+              <text x="720" y="70" font-weight="540">Phosphor-bronze friction washers</text>
+              <text x="720" y="90" fill="var(--ink-muted)" font-size="13.5">Re-tension anytime with the 4 mm hex key</text>
+
+              <!-- 3. Mid-right: Knurled dimmer collar at (632, 318) -->
+              <polyline points="632,318 710,318" fill="none" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <circle cx="632" cy="318" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text x="720" y="314" font-weight="540">Knurled C360 brass dimmer collar</text>
+              <text x="720" y="334" fill="var(--ink-muted)" font-size="13.5">Seated thumb height, 2700 K to 2200 K</text>
+
+              <!-- 4. Bottom-right: Solid brass counterweight at exact rotated underside (918, 286) -->
+              <polyline points="918,286 918,418 896,418" fill="none" stroke="var(--dim-line)" stroke-width="0.7"/>
+              <circle cx="918" cy="286" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+              <text x="886" y="414" text-anchor="end" font-weight="540">1.1 kg brass counterweight</text>
+              <text x="886" y="434" text-anchor="end" fill="var(--ink-muted)" font-size="13.5">Balances the boom at every tilt angle</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="control-strip">
+          <div class="choice-row" role="group" aria-label="Joint inspection view">
+            <button type="button" class="choice-btn" data-macro="cutaway" aria-pressed="true">Internal cutaway</button>
+            <button type="button" class="choice-btn" data-macro="exterior" aria-pressed="false">Assembled joint</button>
+            <button type="button" class="choice-btn" data-macro="dimmer" aria-pressed="false">Dimmer collar</button>
+          </div>
+          <p class="plate-note" id="macro-readout">
+            <strong>Cutaway view:</strong> twin phosphor-bronze washers and a hollow axle keep the power lead inside the stem.
+          </p>
+        </div>
+      </div>
+
+      <p class="context">
+        Machined from C360 solid brass with two phosphor-bronze tension washers. A recessed 4 mm hex screw inside the bore lets you re-tension the movement years from now, while the lead runs through an internal PTFE sleeve.
+      </p>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: FIT (piece-5)
+         Try a real size or use condition. Show what fits and where it stops.
+         Hold the reference floor and base still on change.
+         ==================================================================== -->
+    <section class="piece-5" id="fit" aria-labelledby="fit-heading">
+      <h2 class="heading ts-title" id="fit-heading">Check clearance beside your seating</h2>
+
+      <div class="work">
+        <div class="plate-frame">
+          <svg viewBox="0 0 680 510" role="img" aria-label="True-scale clearance diagram comparing the Tarn 162 floor lamp beside a lounge chair, standard sofa, or writing desk under flat or sloped ceilings">
+            <defs>
+              <linearGradient id="f-brass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--brass-lo)"/>
+                <stop offset="28%" stop-color="var(--brass-hi)"/>
+                <stop offset="64%" stop-color="var(--brass-mid)"/>
+                <stop offset="100%" stop-color="var(--brass-lo)"/>
+              </linearGradient>
+              <linearGradient id="f-shade" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="var(--coat-hi)"/>
+                <stop offset="55%" stop-color="var(--coat-mid)"/>
+                <stop offset="100%" stop-color="var(--coat-lo)"/>
+              </linearGradient>
+              <linearGradient id="f-cone" x1="0.5" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="var(--beam-opacity)"/>
+                <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="f-above-floor">
+                <rect x="0" y="0" width="680" height="456"/>
+              </clipPath>
+            </defs>
+
+            <!-- Scale: 1 cm = 1.6 px. Floor plane held completely still at y = 456 -->
+            <rect width="680" height="510" fill="var(--surface)"/>
+            <rect x="0" y="456" width="680" height="54" fill="var(--stage-floor)"/>
+            <line x1="0" y1="456" x2="680" y2="456" stroke="var(--stage-floor-line)" stroke-width="1.2"/>
+
+            <!-- Ceiling planes -->
+            <g id="fit-ceiling-flat">
+              <line x1="28" y1="72" x2="652" y2="72" stroke="var(--dim-line)" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <text x="36" y="62" fill="var(--ink-faint)" font-family="Instrument Sans, sans-serif" font-size="12.5">240 cm flat ceiling · 72 cm clear above highest tilt</text>
+            </g>
+            <g id="fit-ceiling-attic" hidden>
+              <line x1="28" y1="162" x2="652" y2="86" stroke="var(--dim-line)" stroke-width="1.2" stroke-dasharray="6 4"/>
+              <text x="36" y="132" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="12.5">215 cm sloped attic · 41 cm clear above lamp crown</text>
+            </g>
+
+            <!-- 1. Lounge chair (seat 38 cm -> y=395; back 78 cm -> y=331) -->
+            <g id="fit-seat-chair">
+              <ellipse cx="268" cy="458" rx="92" ry="5" fill="var(--shadow-ground)"/>
+              <path d="M188 408 L180 456 L190 456 L198 408 Z" fill="var(--oak-lo)"/>
+              <path d="M332 408 L338 456 L348 456 L342 408 Z" fill="var(--oak-mid)"/>
+              <path d="M174 336 C174 330 182 328 192 329 L216 332 C224 334 230 342 232 354 L240 400 L194 404 Z" fill="var(--linen-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <path d="M206 396 C206 390 212 388 224 388 L342 390 C354 391 360 397 360 406 L360 416 L206 416 Z" fill="var(--linen-hi)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <text x="270" y="486" text-anchor="middle" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13">Lounge chair · seat 38 cm</text>
+            </g>
+
+            <!-- 2. Standard sofa (seat 44 cm -> y=386; arm 64 cm -> y=354; back 84 cm -> y=322) -->
+            <g id="fit-seat-sofa" hidden>
+              <ellipse cx="236" cy="458" rx="134" ry="5" fill="var(--shadow-ground)"/>
+              <rect x="116" y="434" width="10" height="22" fill="var(--oak-lo)"/>
+              <rect x="348" y="434" width="10" height="22" fill="var(--oak-mid)"/>
+              <rect x="104" y="322" width="262" height="114" rx="8" fill="var(--linen-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="116" y="384" width="114" height="32" rx="5" fill="var(--linen-hi)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="234" y="384" width="114" height="32" rx="5" fill="var(--linen-hi)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="342" y="354" width="26" height="82" rx="5" fill="var(--linen-lo)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <text x="236" y="486" text-anchor="middle" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13">Standard sofa · arm 64 cm · seat 44 cm</text>
+            </g>
+
+            <!-- 3. Writing desk (top 74 cm -> y=338) -->
+            <g id="fit-seat-desk" hidden>
+              <ellipse cx="236" cy="458" rx="126" ry="5" fill="var(--shadow-ground)"/>
+              <rect x="120" y="348" width="9" height="108" fill="var(--oak-lo)"/>
+              <rect x="342" y="348" width="9" height="108" fill="var(--oak-mid)"/>
+              <rect x="108" y="338" width="256" height="12" rx="2" fill="var(--oak-hi)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="184" y="334" width="76" height="4" rx="1" fill="var(--steel-mid)"/>
+              <path d="M188 334 L176 286 L181 286 L193 334 Z" fill="var(--steel-lo)"/>
+              <rect x="282" y="333" width="54" height="5" rx="1" fill="var(--book-page)" stroke="var(--line-strong)" stroke-width="0.7"/>
+              <text x="236" y="486" text-anchor="middle" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13">Writing desk · top 74 cm</text>
+            </g>
+
+            <!-- Tarn 162 anchored steadily on floor at x = 492, y = 456 -->
+            <g>
+              <ellipse cx="496" cy="458" rx="44" ry="4.5" fill="var(--shadow-ground)"/>
+              <rect x="469.5" y="450" width="45" height="6" rx="1.5" fill="var(--cast-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="488.5" y="442" width="7" height="8" fill="url(#f-brass)"/>
+              <rect x="490" y="232" width="4" height="210" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="487.5" y="224" width="9" height="10" rx="1" fill="url(#f-brass)"/>
+
+              <!-- Articulating boom + shade locked together around knuckle (492, 216) -->
+              <g clip-path="url(#f-above-floor)">
+              <g id="fit-lamp-boom" class="lamp-boom-pivot" style="transform-origin: 492px 216px; transform: rotate(8deg);">
+                <rect x="400" y="213.5" width="144" height="4.8" rx="1.5" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                <rect x="530" y="209.5" width="32" height="13" rx="2" fill="url(#f-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+                <g id="fit-lamp-head" class="lamp-boom-pivot" style="transform-origin: 400px 216px; transform: rotate(0deg);">
+                  <polygon points="370,254 430,254 476,472 292,472" fill="url(#f-cone)"/>
+                  <circle cx="400" cy="216" r="3.4" fill="url(#f-brass)"/>
+                  <rect x="395.5" y="217" width="9" height="8" rx="1" fill="url(#f-brass)"/>
+                  <ellipse cx="400" cy="253" rx="29" ry="7" fill="var(--diffuser-core)" stroke="var(--coat-lo)" stroke-width="0.7"/>
+                  <path d="M391 224 C386 224 372 240 371 252.5 C371 256.5 429 256.5 429 252.5 C428 240 414 224 409 224 Z" fill="url(#f-shade)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                </g>
+              </g>
+              </g>
+
+              <rect x="486" y="209" width="12" height="14" rx="3" fill="url(#f-brass)"/>
+              <circle cx="492" cy="216" r="3.2" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+
+              <!-- Live vertical clearance gauge -->
+              <line id="fit-clear-line" x1="398" y1="246" x2="398" y2="390" stroke="var(--brass-mid)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line id="fit-clear-top" x1="392" y1="246" x2="404" y2="246" stroke="var(--brass-mid)" stroke-width="1.2"/>
+              <line id="fit-clear-bot" x1="392" y1="390" x2="404" y2="390" stroke="var(--brass-mid)" stroke-width="1.2"/>
+              <text id="fit-clear-text" x="412" y="320" fill="var(--ink)" font-family="Instrument Sans, sans-serif" font-size="13.5" font-weight="550" font-variant-numeric="tabular-nums">104 cm clearance</text>
+
+              <text x="492" y="486" text-anchor="middle" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="13">Base Ø 28 cm</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="fit-controls">
+          <div class="control-group">
+            <span class="control-label">Beside your furniture</span>
+            <div class="choice-row" role="group" aria-label="Furniture type">
+              <button type="button" class="choice-btn" data-fit-seat="chair" aria-pressed="true">Lounge chair</button>
+              <button type="button" class="choice-btn" data-fit-seat="sofa" aria-pressed="false">Standard sofa</button>
+              <button type="button" class="choice-btn" data-fit-seat="desk" aria-pressed="false">Writing desk</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Arm extension</span>
+            <div class="choice-row" role="group" aria-label="Arm extension">
+              <button type="button" class="choice-btn" data-fit-reach="30" aria-pressed="false">30 cm tucked</button>
+              <button type="button" class="choice-btn" data-fit-reach="55" aria-pressed="true">55 cm reading</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Ceiling height</span>
+            <div class="choice-row" role="group" aria-label="Ceiling height">
+              <button type="button" class="choice-btn" data-fit-ceiling="flat" aria-pressed="true">240 cm flat</button>
+              <button type="button" class="choice-btn" data-fit-ceiling="attic" aria-pressed="false">215 cm attic</button>
+            </div>
+          </div>
+
+          <p class="fit-verdict" id="fit-verdict" aria-live="polite">
+            <strong>104 cm clear above the lounge chair seat.</strong> The 14 mm cast-iron base slips 8 cm beneath frames with 20 mm leg clearance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: CONTEXT (piece-6)
+         Return to the complete object and show what surrounds it in use.
+         Set the smaller print low beside the larger.
+         ==================================================================== -->
+    <section class="piece-6" id="finishes" aria-label="Lamp in a living corner and finish swatches">
+      <div class="work">
+        <div class="plate-frame">
+          <svg viewBox="0 0 640 760" role="img" aria-label="Complete Tarn 162 floor lamp standing in a quiet room corner beside an oak-and-linen armchair, framed drawing, oak floorboards, and side table with stoneware mug">
+            <defs>
+              <linearGradient id="r-wall-left" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--stage-wall-top)"/>
+                <stop offset="100%" stop-color="var(--stage-wall-bot)"/>
+              </linearGradient>
+              <linearGradient id="r-wall-right" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--surface)"/>
+                <stop offset="100%" stop-color="var(--stage-wall-bot)"/>
+              </linearGradient>
+              <radialGradient id="r-corner-glow" cx="52%" cy="32%" r="48%">
+                <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="var(--halo-opacity)"/>
+                <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="r-cone" x1="0.52" y1="0" x2="0.44" y2="1">
+                <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="calc(var(--beam-opacity) * 1.15)"/>
+                <stop offset="56%" stop-color="rgb(var(--beam-rgb))" stop-opacity="calc(var(--beam-opacity) * 0.36)"/>
+                <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="r-shade" x1="0.12" y1="0" x2="0.88" y2="1">
+                <stop offset="0%" stop-color="var(--coat-hi)"/>
+                <stop offset="56%" stop-color="var(--coat-mid)"/>
+                <stop offset="100%" stop-color="var(--coat-lo)"/>
+              </linearGradient>
+              <linearGradient id="r-brass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--brass-lo)"/>
+                <stop offset="28%" stop-color="var(--brass-hi)"/>
+                <stop offset="62%" stop-color="var(--brass-mid)"/>
+                <stop offset="100%" stop-color="var(--brass-lo)"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Architectural plaster room corner -->
+            <rect x="0" y="0" width="474" height="618" fill="url(#r-wall-left)"/>
+            <rect x="474" y="0" width="166" height="618" fill="url(#r-wall-right)"/>
+            <line x1="474" y1="0" x2="474" y2="618" stroke="var(--line)" stroke-width="0.7"/>
+            <rect x="0" y="592" width="474" height="26" fill="var(--surface-2)" opacity="0.72"/>
+            <polygon points="474,592 640,618 640,644 474,618" fill="var(--surface-2)" opacity="0.55"/>
+            <polygon points="0,618 474,618 640,656 640,760 0,760" fill="var(--stage-floor)"/>
+            <line x1="0" y1="658" x2="640" y2="674" stroke="var(--line)" stroke-width="0.7"/>
+            <line x1="0" y1="704" x2="640" y2="728" stroke="var(--line)" stroke-width="0.7"/>
+
+            <!-- Framed etching on back wall -->
+            <g>
+              <rect x="74" y="138" width="164" height="214" fill="var(--oak-lo)"/>
+              <rect x="79" y="143" width="154" height="204" fill="var(--art-mat)"/>
+              <rect x="104" y="172" width="104" height="146" fill="var(--paper)" stroke="var(--line)" stroke-width="0.7"/>
+              <path d="M126 286 C136 226 168 202 186 214 C192 246 174 286 126 286 Z" fill="var(--art-ink)" opacity="0.82"/>
+            </g>
+
+            <rect width="640" height="760" fill="url(#r-corner-glow)"/>
+
+            <!-- Ground shadows -->
+            <ellipse cx="218" cy="664" rx="134" ry="12" fill="var(--shadow-ground)"/>
+            <ellipse cx="456" cy="642" rx="68" ry="9" fill="var(--shadow-ground)"/>
+
+            <!-- Side table & stoneware mug -->
+            <g>
+              <rect x="306" y="518" width="8" height="128" fill="var(--oak-lo)"/>
+              <rect x="374" y="518" width="8" height="128" fill="var(--oak-mid)"/>
+              <rect x="292" y="508" width="102" height="11" rx="2" fill="var(--oak-hi)"/>
+              <rect x="342" y="486" width="22" height="22" rx="3" fill="var(--mug-body)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <path d="M364 491 C372 491 372 503 364 503" fill="none" stroke="var(--mug-shade)" stroke-width="2.6"/>
+              <rect x="298" y="498" width="38" height="10" rx="1" fill="var(--book-cover)"/>
+              <rect x="301" y="492" width="33" height="6" rx="1" fill="var(--book-page)" stroke="var(--line)" stroke-width="0.7"/>
+            </g>
+
+            <!-- Reading armchair in corner -->
+            <g>
+              <path d="M96 550 L84 662 L96 662 L110 550 Z" fill="var(--oak-lo)"/>
+              <path d="M266 566 L274 662 L286 662 L278 566 Z" fill="var(--oak-mid)"/>
+              <path d="M68 416 C68 408 78 404 92 406 L128 410 C138 412 144 420 148 436 L160 544 L102 552 Z" fill="var(--linen-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <path d="M112 530 C112 522 120 519 134 519 L274 522 C288 524 294 532 294 544 L294 562 L110 560 Z" fill="var(--linen-hi)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <path d="M88 486 L280 488 L280 500 L100 498 L94 662 L82 662 Z" fill="var(--oak-mid)"/>
+              <rect x="274" y="490" width="12" height="172" fill="var(--oak-hi)"/>
+            </g>
+
+            <!-- Exact lip-matched reading beam from Tarn 162 -->
+            <polygon points="262,286 356,306 420,656 138,656" fill="url(#r-cone)"/>
+
+            <!-- Tarn 162 complete object matching the Hero silhouette exactly -->
+            <g>
+              <path d="M484 638 C518 638 552 644 596 642" fill="none" stroke="var(--cord-a)" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="534" cy="640.5" rx="9" ry="3" fill="var(--cast-mid)"/>
+              <rect x="404" y="633" width="84" height="7.5" rx="2.2" fill="var(--cast-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="440" y="620" width="12" height="13" fill="url(#r-brass)"/>
+              <rect x="443" y="274" width="6.2" height="346" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="439.5" y="264" width="13" height="14" rx="1.5" fill="url(#r-brass)"/>
+              <!-- Upward-left +15 deg boom pivoted at (446, 254) -> tip at (322.4, 220.9) -->
+              <g transform="translate(446 254) rotate(15)">
+                <rect x="-128" y="-3.2" width="192" height="6.4" rx="2" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                <rect x="52" y="-9.5" width="44" height="19" rx="3" fill="url(#r-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              </g>
+              <rect x="437" y="244" width="18" height="20" rx="4" fill="url(#r-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              <circle cx="446" cy="254" r="5" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              <!-- Shade mounted cleanly at exact boom tip (322.4, 220.9) -->
+              <g transform="translate(322.4 220.9) rotate(12)">
+                <circle cx="0" cy="0" r="4.8" fill="url(#r-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+                <rect x="-7.5" y="2" width="15" height="13" rx="2" fill="url(#r-brass)"/>
+                <ellipse cx="0" cy="75" rx="48" ry="12" fill="var(--diffuser-core)" stroke="var(--coat-lo)" stroke-width="0.7"/>
+                <path d="M-16 14 C-22 14 -45 47 -48 74 C-48 80 48 80 48 74 C45 47 22 14 16 14 Z" fill="url(#r-shade)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+                <path d="M-15 16 C-21 19 -42 48 -45 71" fill="none" stroke="var(--rim-light)" stroke-width="1.2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Smaller 1:1 material study set low beside the larger -->
+      <div class="other">
+        <div class="swatch-stage">
+          <div class="plate-frame">
+            <svg viewBox="0 0 420 280" role="img" aria-label="1:1 tactile surface study of the selected powder-coated aluminium shade, raw brushed C360 brass cylinder, and braided linen power cord">
+              <defs>
+                <linearGradient id="s-coat" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--coat-hi)"/>
+                  <stop offset="52%" stop-color="var(--coat-mid)"/>
+                  <stop offset="100%" stop-color="var(--coat-lo)"/>
+                </linearGradient>
+                <linearGradient id="s-brass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--brass-lo)"/>
+                  <stop offset="26%" stop-color="var(--brass-hi)"/>
+                  <stop offset="60%" stop-color="var(--brass-mid)"/>
+                  <stop offset="100%" stop-color="var(--brass-lo)"/>
+                </linearGradient>
+                <pattern id="s-grain" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r="0.6" fill="var(--ink)" opacity="0.06"/>
+                  <circle cx="4.5" cy="4.2" r="0.5" fill="var(--paper)" opacity="0.07"/>
+                </pattern>
+                <pattern id="s-weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <rect width="4" height="8" fill="var(--cord-a)"/>
+                  <rect x="4" width="4" height="8" fill="var(--cord-b)"/>
+                </pattern>
+              </defs>
+
+              <rect width="420" height="280" fill="var(--surface)"/>
+              <rect x="24" y="24" width="236" height="232" rx="6" fill="url(#s-coat)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="24" y="24" width="236" height="232" rx="6" fill="url(#s-grain)"/>
+              <rect x="280" y="24" width="116" height="148" rx="6" fill="url(#s-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              <path d="M284 48 H392 M284 74 H392 M284 102 H392 M284 134 H392" stroke="var(--rim-light)" stroke-width="0.7" opacity="0.5"/>
+              <rect x="280" y="192" width="116" height="64" rx="6" fill="var(--surface-2)" stroke="var(--line)" stroke-width="0.7"/>
+              <rect x="292" y="214" width="92" height="16" rx="8" fill="url(#s-weave)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+
+              <text x="38" y="240" fill="#181715" font-family="Instrument Sans, sans-serif" font-size="12.5" id="swatch-svg-label">Matte Bone aluminium</text>
+              <text x="292" y="158" fill="#181715" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="520">C360 brass</text>
+              <text x="292" y="247" fill="var(--ink-muted)" font-family="Instrument Sans, sans-serif" font-size="11.5">Linen cord</text>
+            </svg>
+          </div>
+
+          <div class="choice-row" role="group" aria-label="Lamp surface finish">
+            <button type="button" class="choice-btn" data-finish-btn="bone" aria-pressed="true">
+              <span class="swatch-chip" aria-hidden="true"><i class="swatch-bone"></i><i></i></span>Matte Bone
+            </button>
+            <button type="button" class="choice-btn" data-finish-btn="black" aria-pressed="false">
+              <span class="swatch-chip" aria-hidden="true"><i class="swatch-black"></i><i></i></span>Oxide Black
+            </button>
+            <button type="button" class="choice-btn" data-finish-btn="olive" aria-pressed="false">
+              <span class="swatch-chip" aria-hidden="true"><i class="swatch-olive"></i><i></i></span>Deep Olive
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="context" id="finish-description">
+        <strong>Matte Bone:</strong> fine-textured mineral white powder coat over 2.2 mm spun aluminium, paired with raw brushed C360 brass and an undyed flax linen cord. Softens daytime presence against pale plaster walls.
+      </p>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: CONTENTS (piece-7)
+         Separate what comes with it from what the buyer supplies.
+         Line up the facts. Leave the heading outside the list.
+         ==================================================================== -->
+    <section class="piece-7" id="specs" aria-labelledby="specs-heading">
+      <h2 class="heading ts-title" id="specs-heading">What comes in the crate</h2>
+
+      <div class="records">
+        <div class="records-stack">
+          <div class="spec-group">
+            <h3>Included with the lamp</h3>
+            <ul class="spec-list">
+              <li><span>Cast-iron base with 3 mm Portuguese cork floor pad</span><strong>7.4 kg</strong></li>
+              <li><span>Brass-coupled vertical stem and counterbalanced boom</span><strong>162 cm</strong></li>
+              <li><span>Spun-aluminium shade with replaceable 12 W LED module</span><strong>CRI 97</strong></li>
+              <li><span>Braided linen power cord with inline foot switch</span><strong>2.4 m</strong></li>
+              <li><span>4 mm steel hex key for future joint re-tensioning</span><strong>Included</strong></li>
+              <li><span>Printed assembly sheet and five-year repair card</span><strong>Aarhus workshop</strong></li>
+            </ul>
+          </div>
+
+          <div class="spec-group">
+            <h3>What you supply</h3>
+            <ul class="spec-list">
+              <li><span>Standard wall outlet within reach of the cord</span><strong>100–240 V</strong></li>
+              <li><span>Level floor space beside your seating</span><strong>28 cm diameter</strong></li>
+              <li><span>Five minutes to hand-tighten the single base bolt</span><strong>No tools needed</strong></li>
+            </ul>
+          </div>
+
+          <div class="spec-group">
+            <h3>Measured specifications</h3>
+            <dl class="spec-dl">
+              <div class="spec-row"><dt>Overall height</dt><dd>142 cm reading · 162 cm parked · 168 cm wall-wash</dd></div>
+              <div class="spec-row"><dt>Forward reach</dt><dd>30 cm to 55 cm from stem center</dd></div>
+              <div class="spec-row"><dt>Base footprint</dt><dd>Ø 28 cm × 1.4 cm thick cast iron (7.4 kg total lamp weight)</dd></div>
+              <div class="spec-row"><dt>Light output</dt><dd>940 lm · dim-to-warm 2700 K to 2200 K · 97 CRI · R9 &gt; 90</dd></div>
+              <div class="spec-row"><dt>Controls</dt><dd>Stepless C360 brass rotary collar on stem + floor foot switch</dd></div>
+              <div class="spec-row"><dt>Electrical</dt><dd>12 W COB LED · 100–240 V 50/60 Hz · Class II double insulated</dd></div>
+              <div class="spec-row"><dt>Serviceability</dt><dd>Modular LED puck, driver, and washers stocked in Aarhus for 10 years</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8: ORDER (piece-8)
+         Carry the chosen finish, terms and availability into the actual next step.
+         Bring back the chosen item next to the final step.
+         ==================================================================== -->
+    <section class="piece-8" id="order" aria-labelledby="order-heading">
+      <div class="work">
+        <div class="order-preview">
+          <svg viewBox="0 0 280 440" role="img" aria-label="Selected Tarn 162 floor lamp configuration preview">
+            <defs>
+              <linearGradient id="o-shade" x1="0.12" y1="0" x2="0.88" y2="1">
+                <stop offset="0%" stop-color="var(--coat-hi)"/>
+                <stop offset="55%" stop-color="var(--coat-mid)"/>
+                <stop offset="100%" stop-color="var(--coat-lo)"/>
+              </linearGradient>
+              <linearGradient id="o-brass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="var(--brass-lo)"/>
+                <stop offset="28%" stop-color="var(--brass-hi)"/>
+                <stop offset="62%" stop-color="var(--brass-mid)"/>
+                <stop offset="100%" stop-color="var(--brass-lo)"/>
+              </linearGradient>
+              <linearGradient id="o-cone" x1="0.5" y1="0" x2="0.45" y2="1">
+                <stop offset="0%" stop-color="rgb(var(--beam-rgb))" stop-opacity="var(--beam-opacity)"/>
+                <stop offset="100%" stop-color="rgb(var(--beam-rgb))" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <line x1="20" y1="418" x2="260" y2="418" stroke="var(--stage-floor-line)" stroke-width="0.7"/>
+            <polygon points="32,126 108,142 152,418 12,418" fill="url(#o-cone)"/>
+            <ellipse cx="182" cy="420.5" rx="54" ry="6" fill="var(--shadow-ground)"/>
+
+            <!-- Braided linen cord -->
+            <path id="order-cord-short" d="M208 415 C226 415 240 419 258 417" fill="none" stroke="var(--cord-a)" stroke-width="2.6" stroke-linecap="round"/>
+            <path id="order-cord-long" d="M208 415 C232 415 248 424 234 429 C216 434 222 418 258 418" fill="none" stroke="var(--cord-a)" stroke-width="2.6" stroke-linecap="round" hidden/>
+
+            <rect x="142" y="411" width="68" height="6.5" rx="2" fill="var(--cast-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+            <rect x="171" y="401" width="10" height="10" fill="url(#o-brass)"/>
+            <rect x="173.4" y="114" width="5.2" height="287" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+            <rect x="170.5" y="106" width="11" height="12" rx="1.4" fill="url(#o-brass)"/>
+            <!-- Upward-left +15 deg boom pivoted at (176, 98) -> tip at (79.4, 72.1) -->
+            <g transform="translate(176 98) rotate(15)">
+              <rect x="-100" y="-2.6" width="152" height="5.2" rx="1.8" fill="var(--coat-mid)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <rect x="42" y="-8" width="38" height="16" rx="2.5" fill="url(#o-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+            </g>
+            <rect x="168.5" y="90" width="15" height="16" rx="3.2" fill="url(#o-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+            <circle cx="176" cy="98" r="4.2" fill="var(--brass-hi)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+            <!-- Shade mounted cleanly at exact boom tip (79.4, 72.1) -->
+            <g transform="translate(79.4 72.1) rotate(12)">
+              <circle cx="0" cy="0" r="3.8" fill="url(#o-brass)" stroke="var(--brass-lo)" stroke-width="0.7"/>
+              <rect x="-6" y="1.5" width="12" height="10.5" rx="1.5" fill="url(#o-brass)"/>
+              <ellipse cx="0" cy="60" rx="39" ry="9.5" fill="var(--diffuser-core)" stroke="var(--coat-lo)" stroke-width="0.7"/>
+              <path d="M-13 11 C-18 11 -36 38 -39 59.5 C-39 64 39 64 39 59.5 C36 38 18 11 13 11 Z" fill="url(#o-shade)" stroke="var(--rim-stroke)" stroke-width="0.7"/>
+              <path d="M-12 13 C-17 16 -34 39 -36 57" fill="none" stroke="var(--rim-light)" stroke-width="1.2"/>
+            </g>
+          </svg>
+          <p class="order-caption" id="order-visual-caption">Matte Bone · EU Type C · 2.4 m linen cord</p>
+        </div>
+      </div>
+
+      <div class="context">
+        <div class="order-summary-head">
+          <h2 class="heading ts-title" id="order-heading">Choose finish and cord</h2>
+          <div class="order-price-line">
+            <span class="order-price" id="order-price">€680</span>
+            <span class="order-terms">Tarn 162 · VAT included · Free insured courier (EU, UK, US)</span>
+          </div>
+          <p class="order-stock" id="order-stock">In stock in Aarhus. Ships in 3 working days.</p>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="order-config">
+          <div class="control-group">
+            <span class="control-label">Finish</span>
+            <div class="choice-row" role="group" aria-label="Order surface finish">
+              <button type="button" class="choice-btn" data-finish-btn="bone" aria-pressed="true">
+                <span class="swatch-chip" aria-hidden="true"><i class="swatch-bone"></i><i></i></span>Matte Bone
+              </button>
+              <button type="button" class="choice-btn" data-finish-btn="black" aria-pressed="false">
+                <span class="swatch-chip" aria-hidden="true"><i class="swatch-black"></i><i></i></span>Oxide Black
+              </button>
+              <button type="button" class="choice-btn" data-finish-btn="olive" aria-pressed="false">
+                <span class="swatch-chip" aria-hidden="true"><i class="swatch-olive"></i><i></i></span>Deep Olive
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Regional plug</span>
+            <div class="choice-row" role="group" aria-label="Regional plug type">
+              <button type="button" class="choice-btn" data-plug="EU" aria-pressed="true">EU · Type C</button>
+              <button type="button" class="choice-btn" data-plug="UK" aria-pressed="false">UK · Type G</button>
+              <button type="button" class="choice-btn" data-plug="US" aria-pressed="false">US · Type A</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Braided linen cord</span>
+            <div class="choice-row" role="group" aria-label="Power cord length">
+              <button type="button" class="choice-btn" data-cord="2.4" aria-pressed="true">2.4 m included</button>
+              <button type="button" class="choice-btn" data-cord="4.0" aria-pressed="false">4.0 m studio (+€25)</button>
+            </div>
+          </div>
+
+          <div class="order-cta-row">
+            <button type="button" class="ts-button" id="open-summary">Review order summary</button>
+            <span class="order-guarantee">30-day home trial with free return crate. Five-year Aarhus workshop repair cover.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Order summary draft dialog -->
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <h2 id="dialog-title" class="ts-title">Lamp specification draft</h2>
+    <button type="button" class="dialog-close" id="close-dialog" aria-label="Close order summary">Close</button>
+  </div>
+
+  <dl class="spec-dl">
+    <div class="spec-row"><dt>Model</dt><dd>Tarn 162 floor lamp</dd></div>
+    <div class="spec-row"><dt>Finish</dt><dd id="dlg-finish">Matte Bone with brushed C360 brass</dd></div>
+    <div class="spec-row"><dt>Plug &amp; voltage</dt><dd id="dlg-plug">EU Type C (100–240 V)</dd></div>
+    <div class="spec-row"><dt>Cord length</dt><dd id="dlg-cord">2.4 m undyed flax linen (included)</dd></div>
+    <div class="spec-row"><dt>Dispatch</dt><dd id="dlg-dispatch">In stock in Aarhus. Ships in 3 working days.</dd></div>
+    <div class="spec-row"><dt>Total</dt><dd><strong id="dlg-total">€680</strong> (VAT and insured courier included)</dd></div>
+  </dl>
+
+  <p class="dialog-note">
+    This draft prepares your exact lamp specification and terms. No payment is taken here. Copy the summary and email <strong>orders@haldlighting.dk</strong> to confirm dispatch with our Aarhus workshop.
+  </p>
+
+  <div class="dialog-actions">
+    <button type="button" class="ts-button" id="copy-summary">Copy specification</button>
+    <span class="dialog-status" id="copy-status" role="status" aria-live="polite"></span>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div>
+    <strong>Hald Lighting ApS</strong>
+    Mejlgade 48B, 8000 Aarhus C, Denmark<br>
+    Workshop orders: orders@haldlighting.dk
+  </div>
+  <div>
+    <strong>Repair &amp; spare parts</strong>
+    Replacement LED modules, brass washers, and braided cords stay in stock in Aarhus for at least ten years.
+  </div>
+  <div>
+    <strong>Navigation</strong>
+    <a href="#top">Back to top</a> · <a href="#light">Light</a> · <a href="#fit">Clearance check</a> · <a href="#specs">Specifications</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     1. Responsive menu fold (adapted from menu.js)
+     ------------------------------------------------------------------------ */
+  for (const nav of document.querySelectorAll('nav[data-ts-menu]')) (function routes(nav) {
+    const items = [...nav.children], links = items.slice();
+    const home = items[0]?.matches('[data-ts-home],a[rel~=home],a[data-ts-keep]') ? links.shift() : null;
+    const keep = links.length > 2 && links.at(-1).matches('a[data-ts-keep]') ? links.at(-1) : null;
+    const doc = nav.ownerDocument, win = doc.defaultView;
+    if (items.length < 2) return;
+    const trigger = doc.createElement('button'), panel = doc.createElement('div');
+    if (links.length < 2 || !('popoverTargetElement' in trigger) ||
+      !items.every(a => a.matches('a[href]:not([hidden])') || (a === home && a.matches('span[data-ts-home]')))) return;
+    trigger.className = 'ts-fold';
+    trigger.type = 'button';
+    trigger.hidden = true;
+    const name = nav.dataset.tsMenu || 'Menu';
+    trigger.setAttribute('aria-label', name);
+    const label = doc.createElement('span');
+    label.textContent = name;
+    trigger.append(label);
+    panel.className = 'ts-routes';
+    const focused = doc.activeElement;
+    panel.append(...links);
+    nav.append(trigger, panel);
+    trigger.popoverTargetElement = panel;
+    const rect = el => el.getBoundingClientRect();
+    const open = () => panel.matches(':popover-open');
+    let width;
+    function layout() {
+      if (open()) return;
+      const active = doc.activeElement;
+      trigger.hidden = true;
+      panel.removeAttribute('popover');
+      if (keep?.parentNode === nav) panel.append(keep);
+      width = doc.documentElement.clientWidth;
+      if (width <= 760) {
+        const row = win.getComputedStyle(nav).flexDirection === 'row';
+        const range = doc.createRange();
+        const bounds = items.map(link => {
+          range.selectNodeContents(link);
+          return range.getBoundingClientRect();
+        });
+        const mid = items.map(rect).map(r => r.top + r.height / 2);
+        const scattered = row ? Math.max(...mid) - Math.min(...mid) > 5 : items.length > 2;
+        const broken = bounds.some((b, i) => b.height > parseFloat(win.getComputedStyle(items[i]).fontSize) * 1.75);
+        if (scattered || broken || bounds.some(b => b.left < 0 || b.right > width)) {
+          panel.popover = 'auto';
+          trigger.hidden = false;
+          label.hidden = false;
+          if (trigger.scrollWidth > trigger.clientWidth + 1 || (row && home && rect(home).bottom < rect(trigger).top)) label.hidden = true;
+          if (keep && row && !label.hidden) {
+            nav.append(keep);
+            const box = rect(keep), t = rect(trigger);
+            range.selectNodeContents(keep);
+            const cut = range.getBoundingClientRect().height > parseFloat(win.getComputedStyle(keep).fontSize) * 1.75;
+            if (box.top >= t.bottom || cut || (home && rect(home).bottom < t.top)) panel.append(keep);
+          }
+        }
+      }
+      if (active === trigger) (trigger.hidden ? links[0] : trigger).focus({ preventScroll: true });
+      if (links.includes(active)) {
+        const target = !trigger.hidden && panel.contains(active) ? trigger : active;
+        if (target !== doc.activeElement) target.focus({ preventScroll: true });
+      }
+    }
+    function place() {
+      const r = rect(trigger), h = doc.documentElement.clientHeight, w = doc.documentElement.clientWidth;
+      const down = h - r.bottom >= r.top, left = r.left + r.width / 2 < w / 2;
+      const edge = Math.max(0, down ? r.bottom : h - r.top) + 4;
+      panel.toggleAttribute('data-up', !down);
+      panel.style.setProperty('--room', Math.max(1, w - 20) + 'px');
+      Object.assign(panel.style, {
+        top: (down ? edge : h - edge) + 'px',
+        left: 'clamp(10px, ' + (left ? r.left + 'px' : 'calc(' + r.right + 'px - var(--sheet))') + ', ' + (w - 10) + 'px - var(--sheet))',
+        maxHeight: Math.max(1, h - edge - 10) + 'px'
+      });
+    }
+    const close = () => { if (open()) panel.hidePopover(); };
+    panel.addEventListener('beforetoggle', e => {
+      if (e.newState === 'open') {
+        place();
+        win.addEventListener('scroll', close, { passive: true });
+      } else {
+        win.removeEventListener('scroll', close);
+        panel.scrollTop = 0;
+      }
+    });
+    trigger.addEventListener('focusout', e => { if (e.relatedTarget && e.relatedTarget !== trigger && !panel.contains(e.relatedTarget)) close(); });
+    panel.addEventListener('focusout', e => { if (e.relatedTarget && e.relatedTarget !== trigger && !panel.contains(e.relatedTarget)) close(); });
+    panel.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+    let queued;
+    win.addEventListener('resize', () => {
+      if (queued) return;
+      queued = win.requestAnimationFrame(() => {
+        queued = 0;
+        if (width !== doc.documentElement.clientWidth) { close(); layout(); }
+        else if (open()) place();
+      });
+    });
+    layout();
+    if (links.includes(focused)) (trigger.hidden || !panel.contains(focused) ? focused : trigger).focus({ preventScroll: true });
+    doc.fonts.ready.then(layout);
+  })(nav);
+
+  /* ------------------------------------------------------------------------
+     2. Dock Scroll Transition (from transition.js for Section 3 Movement)
+     ------------------------------------------------------------------------ */
+  function dockPose(t) {
+    const k = 1 - 0.59 * t;
+    return { top: 'scale(' + k + ')' };
+  }
+  function mountDock(root) {
+    const scene = root.querySelector('.ts-scene');
+    if (!scene || root.hasAttribute('data-mounted')) return;
+    root.setAttribute('data-mounted', '');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = matchMedia('(max-height: 390px)');
+    let stop = () => {};
+    function reset() {
+      stop();
+      stop = () => {};
+      root.removeAttribute('data-running');
+      scene.style.removeProperty('--shift-top');
+    }
+    function start() {
+      reset();
+      if (reduced.matches || narrow.matches) return;
+      root.setAttribute('data-running', '');
+      let frame = 0;
+      const sync = () => {
+        frame = 0;
+        const r = root.getBoundingClientRect();
+        const top = parseFloat(getComputedStyle(scene).top) || 0;
+        const len = r.height - scene.offsetHeight;
+        const t = Math.max(0, Math.min(1, len > 1 ? (top - r.top) / len : 1));
+        const eased = t * t * (3 - 2 * t);
+        scene.style.setProperty('--shift-top', dockPose(eased).top);
+      };
+      const req = () => { if (!frame) frame = requestAnimationFrame(sync); };
+      const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(req) : null;
+      ro?.observe(root);
+      window.addEventListener('scroll', req, { passive: true });
+      window.addEventListener('resize', req);
+      sync();
+      stop = () => {
+        ro?.disconnect();
+        cancelAnimationFrame(frame);
+        window.removeEventListener('scroll', req);
+        window.removeEventListener('resize', req);
+      };
+    }
+    start();
+    reduced.addEventListener('change', start);
+    narrow.addEventListener('change', start);
+  }
+  for (const el of document.querySelectorAll('[data-taste-shift="dock"]')) mountDock(el);
+
+  /* ------------------------------------------------------------------------
+     3. Light / Dark Theme Sync (observes programmatic html[data-theme])
+     ------------------------------------------------------------------------ */
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+  const iconMoon = document.getElementById('theme-icon-moon');
+  const iconSun = document.getElementById('theme-icon-sun');
+
+  function syncThemeUI() {
+    const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+    themeLabel.textContent = isDark ? 'Daylight' : 'Evening';
+    iconMoon.hidden = isDark;
+    iconSun.hidden = !isDark;
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const nextDark = htmlEl.getAttribute('data-theme') !== 'dark';
+    if (nextDark) htmlEl.setAttribute('data-theme', 'dark');
+    else htmlEl.removeAttribute('data-theme');
+    syncThemeUI();
+  });
+
+  new MutationObserver(syncThemeUI).observe(htmlEl, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+  syncThemeUI();
+
+  /* ------------------------------------------------------------------------
+     4. Product Configuration State & Sync
+     ------------------------------------------------------------------------ */
+  const FINISHES = {
+    bone: {
+      name: 'Matte Bone',
+      cordName: 'undyed flax linen',
+      stock: 'In stock in Aarhus. Ships in 3 working days.',
+      swatchLabel: 'Matte Bone aluminium',
+      description: 'Fine-textured mineral white powder coat over 2.2 mm spun aluminium, paired with raw brushed C360 brass and an undyed flax linen cord. Softens daytime presence against pale plaster walls.'
+    },
+    black: {
+      name: 'Oxide Black',
+      cordName: 'charcoal braided linen',
+      stock: 'In stock in Aarhus. Ships in 3 working days.',
+      swatchLabel: 'Oxide Black aluminium',
+      description: 'Deep satin cast-iron black powder coat over 2.2 mm spun aluminium, paired with raw brushed C360 brass and a charcoal braided linen cord. Draws a crisp graphic silhouette against pale walls.'
+    },
+    olive: {
+      name: 'Deep Olive',
+      cordName: 'moss-dyed braided linen',
+      stock: 'Small workshop batch. Ships in 10 working days.',
+      swatchLabel: 'Deep Olive aluminium',
+      description: 'Muted Nordic bronze-olive powder coat over 2.2 mm spun aluminium, paired with raw brushed C360 brass and a moss-dyed braided linen cord. Settles quietly beside oak furniture and stone.'
+    }
+  };
+
+  const PLUGS = {
+    EU: { short: 'EU Type C', full: 'EU Type C (100–240 V)' },
+    UK: { short: 'UK Type G', full: 'UK Type G (100–240 V)' },
+    US: { short: 'US Type A', full: 'US Type A (100–240 V)' }
+  };
+
+  const DIM_LEVELS = {
+    '0': '<strong>Off, 0 lm:</strong> lamp unlit. The rotary brass collar clicks firmly into the zero stop.',
+    '25': '<strong>2200 K, 235 lm:</strong> candle-warm evening glow for quiet rooms without blue glare.',
+    '60': '<strong>2500 K, 560 lm:</strong> balanced reading pool across a paperback or magazine.',
+    '100': '<strong>2700 K, 940 lm:</strong> crisp task pool across the page, with bare-emitter glare shielded above 38°.'
+  };
+
+  const POSES = {
+    parked: {
+      armDeg: 28,
+      headDeg: -20,
+      beamOpacity: 0.72,
+      reachText: '30 cm parked reach',
+      note: '<strong>Parked pose:</strong> shade tucked to 162 cm height, 30 cm from stem so walkways stay clear.'
+    },
+    reading: {
+      armDeg: 8,
+      headDeg: 2,
+      beamOpacity: 1,
+      reachText: '55 cm forward reach',
+      note: '<strong>Reading pose:</strong> shade at 142 cm height, 55 cm ahead of the cast-iron foot.'
+    },
+    wallwash: {
+      armDeg: 22,
+      headDeg: -56,
+      beamOpacity: 0.42,
+      reachText: '42 cm reach, +25° tilt',
+      note: '<strong>Wall wash pose:</strong> head tipped 25° upward to bounce indirect ambient light off a plaster wall.'
+    }
+  };
+
+  const MACRO_NOTES = {
+    cutaway: '<strong>Cutaway view:</strong> twin phosphor-bronze washers and a hollow axle keep the power lead inside the stem.',
+    exterior: '<strong>Assembled joint:</strong> clean machined C360 brass yoke with zero exposed set-screws or cable loops.',
+    dimmer: '<strong>Dimmer collar:</strong> 300° stepless rotary brass ring positioned at seated thumb height below the pivot.'
+  };
+
+  const state = {
+    finish: 'bone',
+    plug: 'EU',
+    cord: '2.4',
+    dim: '100',
+    pose: 'reading',
+    macro: 'cutaway',
+    fitSeat: 'chair',
+    fitReach: '55',
+    fitCeiling: 'flat'
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('hald-tarn-162') || '{}');
+    if (saved.finish && FINISHES[saved.finish]) state.finish = saved.finish;
+    if (saved.plug && PLUGS[saved.plug]) state.plug = saved.plug;
+    if (saved.cord === '2.4' || saved.cord === '4.0') state.cord = saved.cord;
+    if (saved.dim && DIM_LEVELS[saved.dim]) state.dim = saved.dim;
+    if (saved.fitSeat && ['chair', 'sofa', 'desk'].includes(saved.fitSeat)) state.fitSeat = saved.fitSeat;
+    if (saved.fitReach === '30' || saved.fitReach === '55') state.fitReach = saved.fitReach;
+    if (saved.fitCeiling === 'flat' || saved.fitCeiling === 'attic') state.fitCeiling = saved.fitCeiling;
+  } catch (_) {}
+
+  function persist() {
+    try { localStorage.setItem('hald-tarn-162', JSON.stringify(state)); } catch (_) {}
+  }
+
+  function renderFinish() {
+    const info = FINISHES[state.finish];
+    document.body.setAttribute('data-finish', state.finish);
+    document.querySelectorAll('[data-finish-btn]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.finishBtn === state.finish));
+    });
+    document.getElementById('finish-description').innerHTML = '<strong>' + info.name + ':</strong> ' + info.description;
+
+    const swatchSvgLabel = document.getElementById('swatch-svg-label');
+    if (swatchSvgLabel) {
+      swatchSvgLabel.textContent = info.swatchLabel;
+      swatchSvgLabel.setAttribute('fill', state.finish === 'bone' ? '#181715' : '#f2ede3');
+    }
+    renderOrder();
+  }
+
+  function renderDimmer() {
+    document.getElementById('light-stage').setAttribute('data-dim', state.dim);
+    document.querySelectorAll('[data-dim-btn]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.dimBtn === state.dim));
+    });
+    document.getElementById('light-readout').innerHTML = DIM_LEVELS[state.dim];
+  }
+
+  function renderPose() {
+    const p = POSES[state.pose];
+    document.querySelectorAll('[data-pose]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.pose === state.pose));
+    });
+    document.getElementById('move-arm').style.transform = 'rotate(' + p.armDeg + 'deg)';
+    document.getElementById('move-head').style.transform = 'rotate(' + p.headDeg + 'deg)';
+    document.getElementById('move-beam').style.opacity = String(p.beamOpacity);
+    document.getElementById('move-reach-label').textContent = p.reachText;
+    document.getElementById('pose-readout').innerHTML = p.note;
+  }
+
+  function renderMacro() {
+    document.querySelectorAll('[data-macro]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.macro === state.macro));
+    });
+    const isCut = state.macro === 'cutaway';
+    const isExt = state.macro === 'exterior';
+    const isDim = state.macro === 'dimmer';
+    document.getElementById('macro-cutaway').setAttribute('opacity', isCut ? '1' : '0');
+    document.getElementById('macro-cut-boom').setAttribute('opacity', isCut ? '1' : '0');
+    document.getElementById('macro-exterior').setAttribute('opacity', isExt || isDim ? '1' : '0');
+    document.getElementById('macro-dimmer-focus').setAttribute('opacity', isDim ? '1' : '0');
+    document.getElementById('macro-readout').innerHTML = MACRO_NOTES[state.macro];
+  }
+
+  function renderFit() {
+    document.querySelectorAll('[data-fit-seat]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fitSeat === state.fitSeat));
+    });
+    document.querySelectorAll('[data-fit-reach]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fitReach === state.fitReach));
+    });
+    document.querySelectorAll('[data-fit-ceiling]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fitCeiling === state.fitCeiling));
+    });
+
+    document.getElementById('fit-seat-chair').hidden = state.fitSeat !== 'chair';
+    document.getElementById('fit-seat-sofa').hidden = state.fitSeat !== 'sofa';
+    document.getElementById('fit-seat-desk').hidden = state.fitSeat !== 'desk';
+    document.getElementById('fit-ceiling-flat').hidden = state.fitCeiling !== 'flat';
+    document.getElementById('fit-ceiling-attic').hidden = state.fitCeiling !== 'attic';
+
+    const boom = document.getElementById('fit-lamp-boom');
+    const head = document.getElementById('fit-lamp-head');
+    const isTucked = state.fitReach === '30';
+    boom.style.transform = isTucked ? 'rotate(26deg)' : 'rotate(8deg)';
+    head.style.transform = isTucked ? 'rotate(-18deg)' : 'rotate(0deg)';
+
+    const shadeCm = isTucked ? 158 : 142;
+    const seatMeta = {
+      chair: { label: 'lounge chair seat', surfaceCm: 38, yBot: 390, extra: 'The 14 mm cast-iron base slips 8 cm beneath frames with 20 mm leg clearance.' },
+      sofa: { label: 'sofa seat', surfaceCm: 44, yBot: 384, extra: 'Clears the 64 cm armrest cleanly with the 28 cm base beside the corner leg.' },
+      desk: { label: 'writing desk surface', surfaceCm: 74, yBot: 338, extra: 'Recessed 38° shade cutoff keeps bare light off monitors and gloss paper.' }
+    }[state.fitSeat];
+
+    const clearCm = shadeCm - seatMeta.surfaceCm;
+    const yTop = isTucked ? 222 : 246;
+    const clearLine = document.getElementById('fit-clear-line');
+    const clearTop = document.getElementById('fit-clear-top');
+    const clearBot = document.getElementById('fit-clear-bot');
+    const clearText = document.getElementById('fit-clear-text');
+    clearLine.setAttribute('y1', String(yTop));
+    clearLine.setAttribute('y2', String(seatMeta.yBot));
+    clearTop.setAttribute('y1', String(yTop));
+    clearTop.setAttribute('y2', String(yTop));
+    clearBot.setAttribute('y1', String(seatMeta.yBot));
+    clearBot.setAttribute('y2', String(seatMeta.yBot));
+    clearText.setAttribute('y', String(Math.round((yTop + seatMeta.yBot) / 2)));
+    clearText.textContent = clearCm + ' cm clearance';
+
+    const ceilNote = state.fitCeiling === 'attic'
+      ? ' Under a 215 cm sloped attic ceiling, the 168 cm max tilt still leaves 41 cm of headroom.'
+      : ' Under a 240 cm ceiling, 72 cm remains clear above the highest wall-wash angle.';
+
+    document.getElementById('fit-verdict').innerHTML =
+      '<strong>' + clearCm + ' cm clear above the ' + seatMeta.label + '.</strong> ' + seatMeta.extra + ceilNote;
+  }
+
+  function renderOrder() {
+    const info = FINISHES[state.finish];
+    const plug = PLUGS[state.plug];
+    const total = 680 + (state.cord === '4.0' ? 25 : 0);
+
+    document.querySelectorAll('[data-plug]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.plug === state.plug));
+    });
+    document.querySelectorAll('[data-cord]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.cord === state.cord));
+    });
+
+    document.getElementById('order-price').textContent = '€' + total;
+    document.getElementById('order-stock').textContent = info.stock;
+    document.getElementById('order-visual-caption').textContent =
+      info.name + ' · ' + plug.short + ' · ' + state.cord + ' m linen cord';
+
+    document.getElementById('order-cord-short').hidden = state.cord === '4.0';
+    document.getElementById('order-cord-long').hidden = state.cord !== '4.0';
+
+    document.getElementById('dlg-finish').textContent = info.name + ' with brushed C360 brass';
+    document.getElementById('dlg-plug').textContent = plug.full;
+    document.getElementById('dlg-cord').textContent =
+      state.cord === '4.0' ? '4.0 m ' + info.cordName + ' studio cord (+€25)' : '2.4 m ' + info.cordName + ' (included)';
+    document.getElementById('dlg-dispatch').textContent = info.stock;
+    document.getElementById('dlg-total').textContent = '€' + total;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Event wiring, keyboard arrow stepping & Dialog focus return
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('[data-finish-btn]').forEach(btn => {
+    btn.addEventListener('click', () => { state.finish = btn.dataset.finishBtn; persist(); renderFinish(); });
+  });
+  document.querySelectorAll('[data-dim-btn]').forEach(btn => {
+    btn.addEventListener('click', () => { state.dim = btn.dataset.dimBtn; persist(); renderDimmer(); });
+  });
+  document.querySelectorAll('[data-pose]').forEach(btn => {
+    btn.addEventListener('click', () => { state.pose = btn.dataset.pose; renderPose(); });
+  });
+  document.querySelectorAll('[data-macro]').forEach(btn => {
+    btn.addEventListener('click', () => { state.macro = btn.dataset.macro; renderMacro(); });
+  });
+  document.querySelectorAll('[data-fit-seat]').forEach(btn => {
+    btn.addEventListener('click', () => { state.fitSeat = btn.dataset.fitSeat; persist(); renderFit(); });
+  });
+  document.querySelectorAll('[data-fit-reach]').forEach(btn => {
+    btn.addEventListener('click', () => { state.fitReach = btn.dataset.fitReach; persist(); renderFit(); });
+  });
+  document.querySelectorAll('[data-fit-ceiling]').forEach(btn => {
+    btn.addEventListener('click', () => { state.fitCeiling = btn.dataset.fitCeiling; persist(); renderFit(); });
+  });
+  document.querySelectorAll('[data-plug]').forEach(btn => {
+    btn.addEventListener('click', () => { state.plug = btn.dataset.plug; persist(); renderOrder(); });
+  });
+  document.querySelectorAll('[data-cord]').forEach(btn => {
+    btn.addEventListener('click', () => { state.cord = btn.dataset.cord; persist(); renderOrder(); });
+  });
+
+  // Left/Right keyboard stepping within every button group
+  document.querySelectorAll('.choice-row[role="group"]').forEach(group => {
+    group.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const buttons = [...group.querySelectorAll('button')];
+      const idx = buttons.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      const next = buttons[(idx + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+      next.focus();
+      next.click();
+    });
+  });
+
+  const dialog = document.getElementById('order-dialog');
+  const openSummaryBtn = document.getElementById('open-summary');
+  const closeDialogBtn = document.getElementById('close-dialog');
+  const copyBtn = document.getElementById('copy-summary');
+  const copyStatus = document.getElementById('copy-status');
+
+  openSummaryBtn.addEventListener('click', () => {
+    renderOrder();
+    copyStatus.textContent = '';
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  });
+  closeDialogBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => openSummaryBtn.focus());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+  copyBtn.addEventListener('click', async () => {
+    const info = FINISHES[state.finish];
+    const plug = PLUGS[state.plug];
+    const total = 680 + (state.cord === '4.0' ? 25 : 0);
+    const summaryText = [
+      'Hald Lighting, Order Draft',
+      'Model: Tarn 162 floor lamp',
+      'Finish: ' + info.name + ' with brushed C360 brass',
+      'Plug: ' + plug.full,
+      'Cord: ' + state.cord + ' m ' + info.cordName,
+      'Total: €' + total + ' (VAT and insured courier included)',
+      'Dispatch: ' + info.stock,
+      'Send to: orders@haldlighting.dk'
+    ].join('\n');
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(summaryText);
+        copyStatus.textContent = 'Specification copied to clipboard.';
+      } else {
+        copyStatus.textContent = 'Clipboard unavailable here. Read or select the table above.';
+      }
+    } catch (_) {
+      copyStatus.textContent = 'Could not access clipboard. Read or select the table above.';
+    }
+  });
+
+  renderFinish();
+  renderDimmer();
+  renderPose();
+  renderMacro();
+  renderFit();
+  renderOrder();
+})();
+</script>
+</body>
+</html>

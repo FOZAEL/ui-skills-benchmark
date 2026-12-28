@@ -1,0 +1,4043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camber Cookware — Sales Operations Dashboard</title>
+  
+  
+  
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-2: #EFEDE7;
+      --surface-3: #E4E1D8;
+      --seg-track: #EAE7DF;
+      --seg-active: #FFFFFF;
+      --seg-active-line: rgba(22, 24, 26, 0.08);
+      --ink: #16181A;
+      --ink-2: #484E54;
+      --ink-3: #61676E;
+      --line: rgba(22, 24, 26, 0.10);
+      --line-strong: rgba(22, 24, 26, 0.22);
+      --accent: #175966;
+      --accent-hover: #124852;
+      --accent-soft: rgba(23, 89, 102, 0.09);
+      --accent-border: rgba(23, 89, 102, 0.28);
+      --accent-ink: #FFFFFF;
+      --positive: #1A6340;
+      --positive-soft: rgba(26, 99, 64, 0.10);
+      --warn: #8F4B10;
+      --warn-soft: rgba(143, 75, 16, 0.11);
+      --negative: #A33327;
+      --negative-soft: rgba(163, 51, 39, 0.10);
+      --button-color: #16181A;
+      --button-text: #FFFFFF;
+      --button-hi: rgba(255, 255, 255, 0.24);
+      --button-lo: rgba(0, 0, 0, 0.24);
+      --focus-ring: #175966;
+      --focus-halo: #FFFFFF;
+      --shadow-sheet: 0 1px 2px rgba(22, 24, 26, 0.04), 0 8px 24px rgba(22, 24, 26, 0.03);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max-w: 86rem;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101214;
+      --surface: #16191C;
+      --surface-2: #1D2125;
+      --surface-3: #272C32;
+      --seg-track: #14171A;
+      --seg-active: #272C32;
+      --seg-active-line: rgba(242, 241, 236, 0.14);
+      --ink: #F2F1EC;
+      --ink-2: #B8BCC2;
+      --ink-3: #90969E;
+      --line: rgba(242, 241, 236, 0.11);
+      --line-strong: rgba(242, 241, 236, 0.24);
+      --accent: #5AB4C5;
+      --accent-hover: #73C4D3;
+      --accent-soft: rgba(90, 180, 197, 0.14);
+      --accent-border: rgba(90, 180, 197, 0.36);
+      --accent-ink: #101214;
+      --positive: #5EC28E;
+      --positive-soft: rgba(94, 194, 142, 0.14);
+      --warn: #E3A456;
+      --warn-soft: rgba(227, 164, 86, 0.14);
+      --negative: #EB7F71;
+      --negative-soft: rgba(235, 127, 113, 0.15);
+      --button-color: #F2F1EC;
+      --button-text: #121416;
+      --button-hi: rgba(255, 255, 255, 0.65);
+      --button-lo: rgba(0, 0, 0, 0.16);
+      --focus-ring: #5AB4C5;
+      --focus-halo: #101214;
+      --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 560;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top shell navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 0 clamp(1rem, 2.2vw, 2rem);
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .brand-divider {
+      color: var(--line-strong);
+      user-select: none;
+    }
+
+    .brand-context {
+      font-size: 0.9375rem;
+      font-weight: 470;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .top-nav a {
+      font-size: 1rem;
+      font-weight: 470;
+      letter-spacing: normal;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .top-nav a[aria-current="location"] {
+      color: var(--ink);
+      font-weight: 560;
+      background: var(--surface-2);
+    }
+
+    .top-utilities {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--positive);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 36px;
+      padding: 0.35rem 0.78rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 520;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-2);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* Focus visibility */
+    :where(a, button, input, select, [tabindex]):focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--focus-halo);
+    }
+
+    /* Main layout container */
+    .dashboard-main {
+      padding-bottom: 3.5rem;
+    }
+
+    .section-band {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 2.35rem clamp(1rem, 2.2vw, 2rem) 0;
+      scroll-margin-top: 72px;
+    }
+
+    /* Drawn direction: .ts-distribution opening workspace */
+    .ts-distribution {
+      box-sizing: border-box;
+      display: grid;
+      isolation: isolate;
+      --space: clamp(1rem, 2.2vw, 2rem);
+      padding: 1.75rem var(--space) 0.5rem;
+      gap: 1.25rem 1.75rem;
+      align-items: start;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      grid-template-columns: minmax(19.5rem, 2.15fr) minmax(0, 5fr);
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-areas:
+        "title title"
+        "scope work"
+        "detail work"
+        ". actions";
+      margin-inline: auto;
+      max-inline-size: var(--max-w);
+      font-family: var(--font-sans);
+      scroll-margin-top: 72px;
+    }
+
+    .ts-distribution > * {
+      margin: 0;
+      min-inline-size: 0;
+    }
+
+    .ts-distribution :where(label, button, input, select, textarea) {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      box-sizing: border-box;
+      font: inherit;
+    }
+
+    .ts-distribution [hidden]:not([hidden="until-found"]) {
+      display: none;
+    }
+
+    .ts-distribution > .title-bar {
+      grid-area: title;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      padding-bottom: 0.2rem;
+    }
+
+    .ts-title,
+    .ts-distribution .title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 520;
+      line-height: 1.16;
+      letter-spacing: normal;
+      text-wrap: balance;
+      font-size: clamp(1.5rem, 1.25rem + 0.7vw, 2rem);
+      color: var(--ink);
+    }
+
+    .scope-caption {
+      margin: 0.35rem 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+
+    /* Controls by results */
+    .scope-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-md);
+      background: var(--seg-track);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .segmented button {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.875rem;
+      font-weight: 520;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .segmented button:hover {
+      color: var(--ink);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--seg-active);
+      border-color: var(--seg-active-line);
+      color: var(--ink);
+      font-weight: 580;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .select-wrap svg {
+      position: absolute;
+      right: 0.75rem;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-2);
+      pointer-events: none;
+    }
+
+    .control-select,
+    .control-input {
+      min-height: 42px;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .control-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 2.3rem;
+      cursor: pointer;
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 520;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .ghost-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+    }
+
+    .ghost-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .ghost-btn--small {
+      min-height: 32px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8125rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Left solid margin: .scope and .detail */
+    .ts-distribution > .scope {
+      grid-area: scope;
+      background: var(--surface-2);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .scope-primary-label {
+      font-size: 0.875rem;
+      font-weight: 520;
+      color: var(--ink-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .scope-unit {
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .scope-hero-value {
+      margin: 0.35rem 0 0.25rem;
+      font-size: clamp(1.9rem, 1.5rem + 1.1vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .delta-line {
+      font-size: 0.875rem;
+      font-weight: 520;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.5rem;
+    }
+
+    .delta-up { color: var(--positive); }
+    .delta-down { color: var(--negative); }
+    .delta-neutral { color: var(--ink-2); }
+
+    .retention-meter {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .retention-track {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .retention-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transform-origin: left center;
+      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .retention-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    .scope-ledger {
+      margin: 0;
+      padding: 1.1rem 0 0;
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .scope-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .scope-row-label {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .scope-row-note {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .scope-row-val {
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 580;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .scope-row-sub {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* .detail panel under .scope */
+    .ts-distribution > .detail {
+      grid-area: detail;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      display: grid;
+      align-content: start;
+      gap: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .detail-heading {
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .effect-status {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 520;
+      line-height: 1.42;
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .effect-status[data-state="conflict"] {
+      background: var(--negative-soft);
+      color: var(--negative);
+    }
+
+    .effect-status[data-state="ready"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .effect-status[data-state="committed"] {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .effect-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .effect-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.35rem 0;
+    }
+
+    .effect-item + .effect-item {
+      border-top: 1px solid var(--line);
+      padding-top: 0.65rem;
+    }
+
+    .effect-name {
+      font-size: 0.875rem;
+      font-weight: 540;
+      color: var(--ink);
+    }
+
+    .effect-id {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      font-weight: 450;
+    }
+
+    .effect-values {
+      text-align: right;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .effect-before {
+      color: var(--ink-3);
+      margin-right: 0.35rem;
+    }
+
+    .effect-after {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .effect-after.is-changed {
+      color: var(--accent);
+    }
+
+    .effect-after.is-error {
+      color: var(--negative);
+    }
+
+    .detail-footnote {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    .detail-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--ink);
+      font-weight: 560;
+    }
+
+    /* Right .work area */
+    .ts-distribution > .work {
+      grid-area: work;
+      display: grid;
+      grid-auto-rows: max-content;
+      gap: 1.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.55rem;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 580;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .sheet-finding {
+      margin: 0.25rem 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      max-width: 64ch;
+    }
+
+    .chart-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 1.25rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      margin-bottom: 0.85rem;
+    }
+
+    .chart-readout strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-grid-line {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .chart-axis-text {
+      fill: var(--ink-3);
+      font-size: 12px;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-prior-line {
+      fill: none;
+      stroke: var(--ink-3);
+      stroke-width: 1.65;
+      stroke-dasharray: 4 4;
+      opacity: 0.78;
+    }
+
+    .chart-current-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-annotation-line {
+      stroke: var(--ink-3);
+      stroke-width: 1;
+    }
+
+    .chart-annotation-text {
+      fill: var(--ink);
+      font-size: 12px;
+      font-weight: 560;
+      font-family: var(--font-sans);
+    }
+
+    .chart-series-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-series-sub {
+      font-size: 12px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-hit-target {
+      fill: transparent;
+      cursor: pointer;
+    }
+
+    .chart-hit-target:focus {
+      outline: none;
+    }
+
+    .chart-active-rule {
+      stroke: var(--line-strong);
+      stroke-width: 1;
+    }
+
+    .chart-grad-top {
+      stop-color: var(--accent);
+      stop-opacity: 0.18;
+    }
+
+    .chart-grad-bottom {
+      stop-color: var(--accent);
+      stop-opacity: 0;
+    }
+
+    /* Claims & Payout Transfer table inside .work */
+    .split-ledger {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+
+    .claims-list {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .claim-row {
+      display: grid;
+      grid-template-columns: 5.2rem minmax(10rem, 1.5fr) minmax(6rem, 1.4fr) 6.5rem 4.2rem;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.52rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .claim-row--head {
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      font-size: 0.8125rem;
+      font-weight: 560;
+      color: var(--ink-3);
+    }
+
+    .claim-row--total {
+      background: var(--surface-2);
+      font-weight: 600;
+      margin-top: 0.25rem;
+      padding: 0.7rem 0.65rem;
+      border-radius: var(--radius-md);
+    }
+
+    .claim-code {
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .claim-bar-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .claim-bar-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ink-3);
+      transform-origin: left center;
+    }
+
+    .claim-bar-fill--accent {
+      background: var(--accent);
+    }
+
+    .claim-bar-fill--neg {
+      background: var(--negative);
+      opacity: 0.84;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Payout transfer allocator */
+    .transfer-block {
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .transfer-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+    }
+
+    .transfer-pool-tag {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      font-weight: 520;
+    }
+
+    .transfer-pool-tag strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .alloc-rows {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .alloc-row {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(11rem, 1.5fr) auto 6.8rem;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .alloc-row[data-invalid="true"] {
+      border-color: var(--negative);
+      background: var(--negative-soft);
+    }
+
+    .alloc-dest-name {
+      font-size: 0.9375rem;
+      font-weight: 560;
+      color: var(--ink);
+    }
+
+    .alloc-dest-meta {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    .alloc-input-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 36px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 560;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-3);
+    }
+
+    .usd-field {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding-left: 0.6rem;
+      min-height: 36px;
+    }
+
+    .usd-prefix {
+      font-size: 0.875rem;
+      color: var(--ink-3);
+      user-select: none;
+    }
+
+    .usd-input {
+      width: 6.4rem;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 0.35rem 0.55rem 0.35rem 0.25rem;
+      font-size: 0.9375rem;
+      font-weight: 580;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .usd-input::-webkit-inner-spin-button,
+    .usd-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .usd-input:focus {
+      outline: none;
+    }
+
+    .usd-field:focus-within {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    /* .actions row & .ts-button */
+    .ts-distribution > .actions {
+      grid-area: actions;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem 1rem;
+      padding-top: 0.1rem;
+    }
+
+    .ts-distribution > .actions > .ts-button {
+      --ts-fill: var(--button-color, var(--ink, #16181A));
+      --ts-label: var(--button-text, var(--surface, #FFFFFF));
+      display: inline-block;
+      align-content: center;
+      position: relative;
+      isolation: isolate;
+      box-sizing: border-box;
+      max-inline-size: 100%;
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      padding: 0.55em 1.2em;
+      appearance: none;
+      border: 0;
+      border-radius: 0.6em;
+      color: var(--ts-label);
+      background: transparent;
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 590;
+      line-height: 1.28;
+      letter-spacing: normal;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: break-word;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .ts-distribution > .actions > .ts-button::before {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0;
+      background: var(--ts-fill);
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0.11em 0.08em -0.04em var(--button-hi),
+        inset 0 -0.14em 0.1em -0.04em var(--button-lo),
+        0 0.12em 0.22em rgba(0, 0, 0, 0.14);
+    }
+
+    .ts-distribution > .actions > .ts-button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 4px var(--focus-halo);
+    }
+
+    .ts-distribution > .actions > .ts-button:is(:disabled, [aria-disabled="true"]) {
+      cursor: not-allowed;
+      opacity: 0.52;
+      filter: grayscale(0.4);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ts-distribution > .actions > .ts-button::before {
+        transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms ease-out;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ts-distribution > .actions > .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+        transform: translateY(-1px);
+        box-shadow:
+          inset 0 0.12em 0.12em -0.03em var(--button-hi),
+          inset 0 -0.16em 0.1em -0.04em var(--button-lo),
+          0 0.2em 0.26em rgba(0, 0, 0, 0.18);
+      }
+    }
+
+    .ts-distribution > .actions > .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+      transition-duration: 90ms;
+      transform: translateY(1px);
+    }
+
+    @media (forced-colors: active) {
+      .ts-distribution > .actions > .ts-button {
+        color: ButtonText;
+        border: 1px solid;
+        background: ButtonFace;
+      }
+      .ts-distribution > .actions > .ts-button::before {
+        display: none;
+      }
+    }
+
+    .action-feedback {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      margin-left: auto;
+    }
+
+    /* Section headers below opening */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.55rem);
+      font-weight: 540;
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .section-summary {
+      margin: 0.35rem 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      max-width: 72ch;
+    }
+
+    /* Band 2: Channel comparison grid */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7.6fr) minmax(18rem, 4.1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Clean operational tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8875rem;
+    }
+
+    .data-table thead th {
+      text-align: left;
+      padding: 0.6rem 0.58rem 0.68rem;
+      font-size: 0.8125rem;
+      font-weight: 560;
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .data-table thead th.num {
+      text-align: right;
+    }
+
+    .data-table tbody tr {
+      transition: background-color 120ms ease;
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--surface-2);
+    }
+
+    .data-table tbody tr.is-selected {
+      background: var(--accent-soft);
+    }
+
+    .data-table tbody tr.is-excluded {
+      opacity: 0.54;
+    }
+
+    .data-table tbody tr.is-excluded td:first-child {
+      text-decoration: line-through;
+    }
+
+    .data-table tbody td {
+      padding: 0.74rem 0.58rem;
+      vertical-align: middle;
+      color: var(--ink);
+    }
+
+    .data-table tfoot td {
+      padding: 0.82rem 0.58rem;
+      border-top: 1px solid var(--line-strong);
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .cell-main {
+      font-weight: 550;
+      color: var(--ink);
+    }
+
+    .cell-sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      font-weight: 450;
+      margin-top: 1px;
+    }
+
+    .row-select-btn {
+      all: unset;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+
+    .row-select-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .exclusion-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 0.875rem;
+      font-weight: 520;
+    }
+
+    /* Channel revenue shares panel */
+    .share-bars {
+      display: grid;
+      gap: 1.05rem;
+    }
+
+    .share-item {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .share-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .share-item-name {
+      font-weight: 560;
+      color: var(--ink);
+      transition: color 140ms ease;
+    }
+
+    .share-item-name:hover {
+      color: var(--accent);
+    }
+
+    .share-item-val {
+      font-weight: 580;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .share-track {
+      height: 10px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .share-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ink-2);
+      transform-origin: left center;
+      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
+    }
+
+    .share-item[data-active="true"] .share-fill {
+      background: var(--accent);
+    }
+
+    .share-item-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+    }
+
+    .rate-insight-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .rate-insight-box strong {
+      color: var(--ink);
+      font-weight: 580;
+    }
+
+    /* Band 3 & Band 4: Master-Detail Ledger Layouts */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 520;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 580;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-field {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-field svg {
+      position: absolute;
+      left: 0.75rem;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .search-field input {
+      padding-left: 2.2rem;
+      width: 15.5rem;
+    }
+
+    .master-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(19rem, 3.65fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      font-weight: 540;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-ok { color: var(--ink-2); }
+    .status-ok .status-dot { background: var(--positive); }
+
+    .status-warn { color: var(--warn); }
+    .status-warn .status-dot { background: var(--warn); }
+
+    .status-alert { color: var(--negative); }
+    .status-alert .status-dot { background: var(--negative); }
+
+    .status-muted { color: var(--ink-3); }
+    .status-muted .status-dot { background: var(--ink-3); }
+
+    /* Detail inspector pane */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.45rem;
+      display: grid;
+      gap: 1.1rem;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .inspector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .inspector-code {
+      font-size: 0.8125rem;
+      font-weight: 560;
+      color: var(--accent);
+    }
+
+    .inspector-title {
+      margin: 0.2rem 0 0;
+      font-size: 1.1rem;
+      font-weight: 580;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .inspector-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .inspector-facts {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    .inspector-facts dt {
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      margin-bottom: 2px;
+    }
+
+    .inspector-facts dd {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 580;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-spark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      margin-bottom: 0.4rem;
+    }
+
+    .mini-spark-head strong {
+      color: var(--ink);
+      font-weight: 560;
+    }
+
+    .audit-lines {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.48rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .audit-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--ink-2);
+    }
+
+    .audit-line strong {
+      color: var(--ink);
+      font-weight: 580;
+      white-space: nowrap;
+    }
+
+    .audit-line--net {
+      padding-top: 0.55rem;
+      margin-top: 0.15rem;
+      border-top: 1px solid var(--line);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding-top: 0.2rem;
+    }
+
+    .primary-inline-btn {
+      min-height: 38px;
+      padding: 0.45rem 0.95rem;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 560;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .primary-inline-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .primary-inline-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .inline-note {
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: 2rem 1rem !important;
+      color: var(--ink-2);
+    }
+
+    /* Footer keeping contact in view */
+    .dashboard-footer {
+      max-width: var(--max-w);
+      margin: 2.75rem auto 0;
+      padding: 1.4rem clamp(1rem, 2.2vw, 2rem) 2.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem 2rem;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .dashboard-footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-strong);
+      transition: text-decoration-color 140ms ease;
+    }
+
+    .dashboard-footer a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1180px) {
+      .ts-distribution {
+        grid-template-columns: minmax(17.5rem, 2.2fr) minmax(0, 4fr);
+      }
+      .channel-grid,
+      .master-detail {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .ts-distribution {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(5, auto);
+        grid-template-areas:
+          "title"
+          "scope"
+          "work"
+          "detail"
+          "actions";
+      }
+      .claim-row {
+        grid-template-columns: 4.5rem minmax(7rem, 1.4fr) minmax(4rem, 1fr) 5.5rem 3.5rem;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+      }
+      .alloc-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.55rem;
+      }
+      .alloc-row .num {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding-block: 0.65rem;
+        gap: 0.65rem 1rem;
+      }
+      .brand-divider,
+      .brand-context,
+      .sync-status {
+        display: none;
+      }
+      .top-nav a {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.9375rem;
+      }
+      .sheet,
+      .ts-distribution > .scope,
+      .ts-distribution > .detail,
+      .inspector {
+        padding: 1.1rem;
+      }
+      .claim-row {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+      }
+      .claim-code,
+      .claim-bar-track {
+        display: none;
+      }
+      .search-field,
+      .search-field input {
+        width: 100%;
+      }
+      .inspector-facts {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .action-feedback {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+<style>/* Fonts packed in by the arena */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:100%;font-display:block;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style></head>
+<body>
+  <a class="skip-link" href="#reconciliation">Skip to sales reconciliation</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-name" href="#reconciliation">Camber Cookware</a>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-context">Sales operations</span>
+      </div>
+
+      <nav class="top-nav" aria-label="Dashboard sections">
+        <a href="#reconciliation" aria-current="location">Reconciliation</a>
+        <a href="#channels">Channels</a>
+        <a href="#products">Products</a>
+        <a href="#orders">Orders</a>
+      </nav>
+
+      <div class="top-utilities">
+        <span class="sync-status" id="sync-status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          Synced Dec 27 · 05:10 UTC
+        </span>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/>
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <!-- Band 1: Drawn .ts-distribution workspace -->
+    <section class="ts-distribution" id="reconciliation" aria-labelledby="page-title">
+      <div class="title-bar">
+        <div>
+          <h1 class="title" id="page-title">December sales reconciliation</h1>
+          <p class="scope-caption" id="scope-caption">Dec 1–27, 2026 compared with Nov 4–30, 2026 · USD · All 4 channels</p>
+        </div>
+
+        <div class="scope-controls" role="region" aria-label="Reporting scope">
+          <div class="segmented" role="group" aria-label="Reporting period">
+            <button type="button" data-period="7d" aria-pressed="false">Last 7 days</button>
+            <button type="button" data-period="mtd" aria-pressed="true">Dec 1–27</button>
+            <button type="button" data-period="q4" aria-pressed="false">Q4</button>
+          </div>
+          <label class="sr-only" for="channel-select">Sales channel filter</label>
+          <span class="select-wrap">
+            <select id="channel-select" class="control-select">
+              <option value="all">All channels (4)</option>
+              <option value="storefront">Direct storefront</option>
+              <option value="shop_app">Shop App</option>
+              <option value="marketplace">Marketplace (Faire)</option>
+              <option value="email">Email campaigns</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </span>
+          <button type="button" class="ghost-btn" id="reset-scope" hidden>Reset scope</button>
+        </div>
+      </div>
+
+      <!-- Solid margin: Remaining retained revenue & reconciled totals -->
+      <aside class="scope" aria-label="Reconciled revenue summary">
+        <div>
+          <div class="scope-primary-label">
+            <span>Net revenue retained</span>
+            <span class="scope-unit">USD</span>
+          </div>
+          <p class="scope-hero-value tabular" id="kpi-net">$149,487.52</p>
+          <div class="delta-line" id="kpi-net-delta"></div>
+        </div>
+
+        <div class="retention-meter" aria-label="Net revenue retention share">
+          <div class="retention-track">
+            <div class="retention-fill" id="retention-fill" style="transform: scaleX(0.81)"></div>
+          </div>
+          <div class="retention-meta tabular">
+            <span id="retention-pct">81.0% retained</span>
+            <span id="claims-pct">19.0% claims</span>
+          </div>
+        </div>
+
+        <ul class="scope-ledger" data-list>
+          <li class="scope-row">
+            <div>
+              <span class="scope-row-label">Gross sales</span>
+              <span class="scope-row-note">Before promos and returns</span>
+            </div>
+            <div class="scope-row-val">
+              <span id="kpi-gross">$184,620.00</span>
+              <span class="scope-row-sub delta-up" id="kpi-gross-delta">+22.7% vs prior</span>
+            </div>
+          </li>
+          <li class="scope-row">
+            <div>
+              <span class="scope-row-label">Completed orders</span>
+              <span class="scope-row-note" id="kpi-aov-note">$130.90 net per order</span>
+            </div>
+            <div class="scope-row-val">
+              <span id="kpi-orders">1,142 orders</span>
+              <span class="scope-row-sub delta-up" id="kpi-orders-delta">+26.2% vs prior</span>
+            </div>
+          </li>
+          <li class="scope-row">
+            <div>
+              <span class="scope-row-label">Refunds and returns</span>
+              <span class="scope-row-note" id="kpi-refund-count">49 orders refunded</span>
+            </div>
+            <div class="scope-row-val">
+              <span id="kpi-refund-rate">4.2% of gross</span>
+              <span class="scope-row-sub delta-neutral" id="kpi-refund-usd">$7,702.30</span>
+            </div>
+          </li>
+          <li class="scope-row">
+            <div>
+              <span class="scope-row-label">Pending settlement</span>
+              <span class="scope-row-note">Awaiting carrier delivery scan</span>
+            </div>
+            <div class="scope-row-val">
+              <span id="kpi-pending" class="status-warn">$6,840.00</span>
+              <span class="scope-row-sub delta-neutral" id="kpi-settled-note">$108,367.52 settled</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Working area: Trajectory chart + Deductions ledger + Payout distribution -->
+      <div class="work">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div>
+              <h2 class="sheet-title" id="chart-heading">Daily trajectory</h2>
+              <p class="sheet-finding" id="chart-finding">Averaged $5,536.57 per day, peaking Dec 14 at $10,842.00 on the holiday shipping cutoff.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Chart metric">
+              <button type="button" data-chart-metric="net" aria-pressed="true">Net USD</button>
+              <button type="button" data-chart-metric="orders" aria-pressed="false">Orders</button>
+            </div>
+          </div>
+
+          <div class="chart-readout tabular" id="chart-readout" aria-live="polite"></div>
+
+          <div class="chart-wrap">
+            <svg class="chart-svg" id="sales-chart" viewBox="0 0 780 250" role="img" aria-label="Daily net sales comparison chart"></svg>
+          </div>
+        </div>
+
+        <div class="sheet split-ledger">
+          <div>
+            <div class="sheet-head" style="margin-bottom: 0.75rem;">
+              <div>
+                <h2 class="sheet-title">Gross-to-net deductions</h2>
+                <p class="sheet-finding">Every claim reconciled in USD against gross volume for the active scope.</p>
+              </div>
+              <span class="scope-unit tabular" id="claims-unit-note">Unit: USD · Sum traced to channels</span>
+            </div>
+
+            <div class="claims-list" id="claims-list" role="table" aria-label="Gross-to-net deductions"></div>
+          </div>
+
+          <div class="transfer-block" aria-labelledby="transfer-heading">
+            <div class="transfer-head">
+              <div>
+                <h3 class="sheet-title" id="transfer-heading">Cleared payout distribution</h3>
+                <p class="sheet-finding" style="margin-top: 0.15rem;">Allocate cleared balance across shop accounts in USD. Preview both sides before scheduling.</p>
+              </div>
+              <div class="transfer-pool-tag tabular">
+                Cleared pool: <strong id="cleared-pool-val">$34,280.00 USD</strong>
+              </div>
+            </div>
+
+            <div class="alloc-rows" id="alloc-rows"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left detail pane: Two-sided transfer preview -->
+      <aside class="detail" aria-labelledby="preview-heading" aria-live="polite">
+        <div class="detail-heading">
+          <h2 class="sheet-title" id="preview-heading">Transfer preview</h2>
+          <span class="scope-unit">USD</span>
+        </div>
+
+        <div class="effect-status" id="transfer-status" data-state="ready">
+          Balanced: $34,280.00 allocated across 3 accounts, $0.00 left in pool.
+        </div>
+
+        <ul class="effect-list" id="effect-list" data-list></ul>
+
+        <div class="detail-footnote" id="detail-footnote"></div>
+      </aside>
+
+      <!-- Actions row with .ts-button -->
+      <div class="actions">
+        <button type="button" class="ts-button" id="commit-transfer">Schedule payout transfer</button>
+        <button type="button" class="ghost-btn" id="cancel-transfer" disabled>Cancel changes</button>
+        <button type="button" class="ghost-btn" id="balance-transfer">Put remainder in checking</button>
+        <button type="button" class="ghost-btn" id="undo-transfer" hidden>Undo last payout</button>
+        <span class="action-feedback" id="transfer-feedback" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- Band 2: Channel Mix & Conversion Rate Comparison -->
+    <section class="section-band" id="channels" aria-labelledby="channels-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="channels-heading">Channel mix and conversion</h2>
+          <p class="section-summary" id="channel-finding">Weighted conversion rose from 3.30% to 3.74% (+0.44 pp). Excluding Email campaigns isolates core store conversion.</p>
+        </div>
+        <button type="button" class="ghost-btn" id="restore-channels" hidden>Restore all channels</button>
+      </div>
+
+      <div class="exclusion-banner" id="exclusion-banner" hidden>
+        <span id="exclusion-text"></span>
+        <button type="button" class="ghost-btn ghost-btn--small" id="banner-restore-channels">Restore excluded channels</button>
+      </div>
+
+      <div class="channel-grid">
+        <div class="sheet">
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Channel mix and conversion comparison">
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col" class="num">Gross sales</th>
+                  <th scope="col" class="num">Net revenue</th>
+                  <th scope="col" class="num">Orders</th>
+                  <th scope="col" class="num">Visits / clicks</th>
+                  <th scope="col" class="num">Conversion</th>
+                  <th scope="col" class="num">Rate scope</th>
+                </tr>
+              </thead>
+              <tbody id="channel-tbody"></tbody>
+              <tfoot id="channel-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head" style="margin-bottom: 1rem;">
+            <div>
+              <h3 class="sheet-title">Net share and fee retention</h3>
+              <p class="sheet-finding">Select any channel name to filter the entire workspace.</p>
+            </div>
+          </div>
+
+          <div class="share-bars" id="channel-shares"></div>
+
+          <div class="rate-insight-box" id="rate-insight-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Product Catalog & Inventory Ledger -->
+    <section class="section-band" id="products" aria-labelledby="products-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="products-heading">Product catalog and inventory</h2>
+          <p class="section-summary" id="products-summary">Eight cookware SKUs reconciled to active channel and period totals. Select any row to inspect unit economics.</p>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-pills" id="category-pills" role="group" aria-label="Product category">
+          <button type="button" class="pill-btn" data-category="all" aria-pressed="true">All categories</button>
+          <button type="button" class="pill-btn" data-category="Cast Iron" aria-pressed="false">Cast Iron</button>
+          <button type="button" class="pill-btn" data-category="Stainless" aria-pressed="false">Stainless</button>
+          <button type="button" class="pill-btn" data-category="Carbon Steel" aria-pressed="false">Carbon Steel</button>
+          <button type="button" class="pill-btn" data-category="Prep & Tools" aria-pressed="false">Prep &amp; Tools</button>
+          <button type="button" class="pill-btn" data-category="Bakeware" aria-pressed="false">Bakeware</button>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="search-field">
+            <span class="sr-only">Filter products by SKU or name</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input type="search" id="product-search" class="control-input" placeholder="Filter SKU or product">
+          </label>
+          <label class="sr-only" for="product-sort">Sort products</label>
+          <span class="select-wrap">
+            <select id="product-sort" class="control-select">
+              <option value="net">Sort: Net revenue</option>
+              <option value="units">Sort: Units sold</option>
+              <option value="refundRate">Sort: Refund rate</option>
+              <option value="stock">Sort: Lowest stock</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="master-detail">
+        <div class="sheet">
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Product catalog ledger">
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Product</th>
+                  <th scope="col" class="num">Units</th>
+                  <th scope="col" class="num">Gross</th>
+                  <th scope="col" class="num">Refunds</th>
+                  <th scope="col" class="num">Net</th>
+                  <th scope="col" class="num">Margin</th>
+                  <th scope="col">Stock status</th>
+                </tr>
+              </thead>
+              <tbody id="product-tbody"></tbody>
+              <tfoot id="product-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <aside class="inspector" id="product-inspector" aria-label="Selected product detail"></aside>
+      </div>
+    </section>
+
+    <!-- Band 4: Recent Orders & Settlement Audit -->
+    <section class="section-band" id="orders" aria-labelledby="orders-heading">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="orders-heading">Recent orders and settlement audit</h2>
+          <p class="section-summary" id="orders-summary">Latest transactions with line-level fees and capture actions tied directly to pending settlements.</p>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-pills" id="order-status-pills" role="group" aria-label="Order settlement status">
+          <button type="button" class="pill-btn" data-order-status="all" aria-pressed="true">All orders</button>
+          <button type="button" class="pill-btn" data-order-status="Settled" aria-pressed="false">Settled</button>
+          <button type="button" class="pill-btn" data-order-status="Pending capture" aria-pressed="false">Pending capture</button>
+          <button type="button" class="pill-btn" data-order-status="Flagged review" aria-pressed="false">Flagged review</button>
+          <button type="button" class="pill-btn" data-order-status="Refunded" aria-pressed="false">Refunded</button>
+        </div>
+        <span class="scope-unit tabular" id="orders-count-note">Showing 10 recent orders</span>
+      </div>
+
+      <div class="master-detail">
+        <div class="sheet">
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Recent orders ledger">
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Placed</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Channel</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">Gross</th>
+                  <th scope="col" class="num">Net</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+              <tfoot id="orders-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <aside class="inspector" id="order-inspector" aria-label="Selected order audit detail"></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dashboard-footer">
+    <div>
+      <strong>Camber Cookware</strong> · Strip District Warehouse #2, Pittsburgh, PA · Sales ledger in USD
+    </div>
+    <div>
+      Finance and fulfillment desk: <a href="mailto:ops@cambercookware.com">ops@cambercookware.com</a> · Ext. 204 (Mon–Sat 08:00–18:00 EST)
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         1. Canonical Reconciled Dataset (Camber Cookware · Dec 27, 2026)
+      ------------------------------------------------------------------- */
+      const CHANNEL_META = [
+        { id: "storefront", name: "Direct storefront", short: "Storefront", note: "cambercookware.com · 2.9% card fee" },
+        { id: "shop_app", name: "Shop App", short: "Shop App", note: "Mobile express checkout · 3.2% fee" },
+        { id: "marketplace", name: "Marketplace (Faire)", short: "Faire", note: "Wholesale stockists · 15% commission" },
+        { id: "email", name: "Email campaigns", short: "Email", note: "Returning buyers · holiday offers" }
+      ];
+
+      const PERIODS = {
+        "7d": {
+          title: "Last 7 days sales reconciliation",
+          label: "Dec 21–27, 2026",
+          priorLabel: "Dec 14–20, 2026",
+          unitAxis: "Daily",
+          settledShare: 0.64,
+          pendingBase: 5120,
+          dates: ["Dec 21", "Dec 22", "Dec 23", "Dec 24", "Dec 25", "Dec 26", "Dec 27"],
+          peakNote: "Post-holiday gift card spike",
+          dailyWeights: {
+            storefront: [1.14, 1.06, 0.92, 0.74, 0.62, 1.38, 1.14],
+            shop_app:   [1.10, 1.04, 0.96, 0.78, 0.68, 1.32, 1.12],
+            marketplace:[1.26, 1.18, 0.98, 0.55, 0.34, 1.41, 1.28],
+            email:      [0.92, 0.88, 0.80, 0.62, 0.74, 1.72, 1.32]
+          },
+          priorWeights: [1.32, 1.24, 1.10, 1.02, 0.94, 0.72, 0.66],
+          channels: {
+            storefront:  { gross: 23840.00, discounts: 1668.80, refunds: 953.60, fees: 691.36,  shipping: 564.00, orders: 141, sessions: 4620, prior: { gross: 27420.00, net: 22990.00, orders: 162, sessions: 5310 } },
+            shop_app:    { gross: 11460.00, discounts: 916.80,  refunds: 515.70, fees: 366.72,  shipping: 304.00, orders: 76,  sessions: 1890, prior: { gross: 12940.00, net: 10580.00, orders: 86,  sessions: 2180 } },
+            marketplace: { gross: 6920.00,  discounts: 346.00,  refunds: 276.80, fees: 1038.00, shipping: 105.00, orders: 21,  sessions: 418,  prior: { gross: 8140.00,  net: 6055.00,  orders: 25,  sessions: 512  } },
+            email:       { gross: 5480.00,  discounts: 767.20,  refunds: 246.60, fees: 158.92,  shipping: 155.00, orders: 62,  sessions: 880,  prior: { gross: 6210.00,  net: 4712.00,  orders: 68,  sessions: 1040 } }
+          }
+        },
+        "mtd": {
+          title: "December sales reconciliation",
+          label: "Dec 1–27, 2026",
+          priorLabel: "Nov 4–30, 2026",
+          unitAxis: "Daily",
+          settledShare: 0.725,
+          pendingBase: 6840,
+          dates: Array.from({ length: 27 }, (_, i) => `Dec ${i + 1}`),
+          peakNote: "Holiday shipping cutoff",
+          dailyWeights: {
+            storefront: [0.84, 0.90, 0.88, 0.94, 1.04, 1.12, 1.08, 0.96, 1.02, 1.09, 1.16, 1.24, 1.42, 1.88, 1.34, 1.18, 1.10, 1.04, 0.98, 0.92, 0.88, 0.84, 0.76, 0.62, 0.52, 1.18, 1.06],
+            shop_app:   [0.82, 0.86, 0.92, 0.96, 1.02, 1.16, 1.12, 0.98, 1.04, 1.08, 1.18, 1.28, 1.46, 1.82, 1.30, 1.16, 1.08, 1.04, 0.96, 0.94, 0.90, 0.84, 0.78, 0.64, 0.56, 1.12, 1.04],
+            marketplace:[0.96, 1.04, 1.10, 1.12, 1.18, 0.84, 0.76, 1.14, 1.18, 1.24, 1.32, 1.36, 1.08, 1.54, 1.22, 1.18, 1.08, 0.98, 0.92, 0.72, 0.88, 0.96, 0.82, 0.48, 0.30, 1.32, 1.28],
+            email:      [0.64, 0.72, 1.18, 0.86, 0.78, 0.82, 1.24, 0.80, 0.76, 1.36, 1.12, 0.96, 1.44, 2.16, 1.28, 0.94, 0.88, 1.22, 0.92, 0.78, 0.74, 0.70, 0.68, 0.52, 0.62, 1.68, 1.20]
+          },
+          priorWeights: [0.80, 0.84, 0.82, 0.86, 0.90, 0.94, 0.92, 0.88, 0.92, 0.96, 0.94, 0.98, 1.02, 1.06, 1.00, 0.96, 1.02, 1.04, 1.08, 1.12, 1.16, 1.22, 1.28, 1.38, 1.32, 1.18, 1.14],
+          channels: {
+            storefront:  { gross: 92480.00, discounts: 6473.60, refunds: 3699.20, fees: 2681.92, shipping: 2184.00, orders: 546, sessions: 18200, prior: { gross: 79820.00, net: 66940.00, orders: 478, sessions: 16800 } },
+            shop_app:    { gross: 44120.00, discounts: 3529.60, refunds: 1985.40, fees: 1411.84, shipping: 1176.00, orders: 294, sessions: 7350,  prior: { gross: 35910.00, net: 29380.00, orders: 241, sessions: 6520  } },
+            marketplace: { gross: 28640.00, discounts: 1432.00, refunds: 1145.60, fees: 4296.00, shipping: 430.00,  orders: 86,  sessions: 1720,  prior: { gross: 24480.00, net: 18210.00, orders: 74,  sessions: 1610  } },
+            email:       { gross: 19380.00, discounts: 2713.20, refunds: 872.10,  fees: 562.02,  shipping: 540.00,  orders: 216, sessions: 3240,  prior: { gross: 10240.00, net: 7820.00,  orders: 112, sessions: 2490  } }
+          }
+        },
+        "q4": {
+          title: "Q4 sales reconciliation",
+          label: "Oct 1–Dec 27, 2026",
+          priorLabel: "Jul 5–Sep 30, 2026",
+          unitAxis: "Weekly",
+          settledShare: 0.89,
+          pendingBase: 6840,
+          dates: ["Oct 4", "Oct 11", "Oct 18", "Oct 25", "Nov 1", "Nov 8", "Nov 15", "Nov 22", "Nov 29", "Dec 6", "Dec 13", "Dec 20", "Dec 27"],
+          peakNote: "Holiday peak week",
+          dailyWeights: {
+            storefront: [0.68, 0.72, 0.76, 0.82, 0.84, 0.90, 0.96, 1.18, 1.32, 1.16, 1.48, 1.24, 0.94],
+            shop_app:   [0.64, 0.70, 0.74, 0.78, 0.84, 0.92, 0.98, 1.22, 1.36, 1.18, 1.46, 1.22, 0.96],
+            marketplace:[0.82, 0.88, 0.94, 0.98, 1.04, 1.08, 1.12, 1.14, 1.10, 1.08, 1.18, 0.92, 0.72],
+            email:      [0.52, 0.60, 0.66, 0.72, 0.78, 0.86, 0.94, 1.38, 1.56, 1.22, 1.66, 1.14, 0.96]
+          },
+          priorWeights: [0.88, 0.92, 0.90, 0.95, 0.98, 1.02, 1.00, 1.04, 1.08, 1.06, 1.10, 1.05, 1.02],
+          channels: {
+            storefront:  { gross: 248600.00, discounts: 16159.00, refunds: 9446.80, fees: 7209.40,  shipping: 5840.00, orders: 1482, sessions: 51100, prior: { gross: 196400.00, net: 165900.00, orders: 1190, sessions: 44200 } },
+            shop_app:    { gross: 114800.00, discounts: 8610.00,  refunds: 4821.60, fees: 3673.60,  shipping: 3040.00, orders: 760,  sessions: 19850, prior: { gross: 86200.00,  net: 70940.00,  orders: 584,  sessions: 16600 } },
+            marketplace: { gross: 82400.00,  discounts: 4120.00,  refunds: 3131.20, fees: 12360.00, shipping: 1240.00, orders: 248,  sessions: 5210,  prior: { gross: 68900.00,  net: 51480.00,  orders: 212,  sessions: 4720  } },
+            email:       { gross: 46200.00,  discounts: 6006.00,  refunds: 1940.40, fees: 1339.80,  shipping: 1290.00, orders: 512,  sessions: 8820,  prior: { gross: 29400.00,  net: 22620.00,  orders: 334,  sessions: 7450  } }
+          }
+        }
+      };
+
+      const PRODUCTS = [
+        {
+          sku: "CC-208",
+          name: "5.5-qt Dutch Oven (Slate)",
+          category: "Cast Iron",
+          price: 265,
+          cogs: 108,
+          stock: 14,
+          stockState: "warn",
+          stockLabel: "14 left · 6d cover",
+          pendingReturns: 1,
+          returnReason: "Lid enamel nick in transit (58%)",
+          restockNote: "Next kiln batch of 180 units arrives Jan 6",
+          refundBias: 1.05,
+          weights: { storefront: 0.27, shop_app: 0.24, marketplace: 0.30, email: 0.16 },
+          spark: [6, 7, 8, 9, 11, 14, 19, 12, 10, 9, 8, 12, 11]
+        },
+        {
+          sku: "CC-104",
+          name: "10-inch Enameled Skillet",
+          category: "Cast Iron",
+          price: 148,
+          cogs: 58,
+          stock: 142,
+          stockState: "ok",
+          stockLabel: "142 in stock",
+          pendingReturns: 0,
+          returnReason: "Weight heavier than expected (71%)",
+          restockNote: "Healthy cover through Feb 2027",
+          refundBias: 0.85,
+          weights: { storefront: 0.20, shop_app: 0.23, marketplace: 0.18, email: 0.25 },
+          spark: [9, 10, 12, 11, 14, 17, 22, 15, 13, 12, 10, 15, 14]
+        },
+        {
+          sku: "CC-312",
+          name: "3-ply Stainless Saucier, 3-qt",
+          category: "Stainless",
+          price: 185,
+          cogs: 79,
+          stock: 88,
+          stockState: "ok",
+          stockLabel: "88 in stock",
+          pendingReturns: 0,
+          returnReason: "Swapped for larger 4-qt size (64%)",
+          restockNote: "Healthy cover through mid-Feb",
+          refundBias: 0.90,
+          weights: { storefront: 0.15, shop_app: 0.14, marketplace: 0.14, email: 0.12 },
+          spark: [4, 5, 5, 6, 7, 9, 12, 8, 7, 6, 6, 8, 7]
+        },
+        {
+          sku: "CC-607",
+          name: "Braising Pan, Brass Handles",
+          category: "Cast Iron",
+          price: 230,
+          cogs: 102,
+          stock: 36,
+          stockState: "ok",
+          stockLabel: "36 in stock · 3 pending",
+          pendingReturns: 3,
+          returnReason: "3 returns awaiting brass handle inspection",
+          restockNote: "Reorder triggered at 25 units",
+          refundBias: 1.55,
+          weights: { storefront: 0.13, shop_app: 0.11, marketplace: 0.16, email: 0.10 },
+          spark: [3, 4, 4, 5, 5, 8, 10, 7, 6, 5, 4, 6, 5]
+        },
+        {
+          sku: "CC-401",
+          name: "Carbon Steel Wok, 13-inch",
+          category: "Carbon Steel",
+          price: 124,
+          cogs: 49,
+          stock: 0,
+          stockState: "alert",
+          stockLabel: "0 units · Jan 4 PO",
+          pendingReturns: 0,
+          returnReason: "Not flat enough on induction (62%)",
+          restockNote: "PO-4190 (240 units) clears customs Jan 4",
+          refundBias: 1.15,
+          weights: { storefront: 0.09, shop_app: 0.11, marketplace: 0.07, email: 0.11 },
+          spark: [6, 7, 8, 9, 10, 12, 11, 7, 5, 2, 0, 0, 0]
+        },
+        {
+          sku: "CC-519",
+          name: "Walnut Cutting Board",
+          category: "Prep & Tools",
+          price: 96,
+          cogs: 42,
+          stock: 64,
+          stockState: "ok",
+          stockLabel: "64 in stock",
+          pendingReturns: 0,
+          returnReason: "Grain tone variation (100%, 2 returns)",
+          restockNote: "Mill workshop delivers 80 boards monthly",
+          refundBias: 0.65,
+          weights: { storefront: 0.07, shop_app: 0.07, marketplace: 0.08, email: 0.10 },
+          spark: [4, 4, 5, 5, 6, 8, 11, 7, 6, 6, 5, 9, 8]
+        },
+        {
+          sku: "CC-822",
+          name: "Roasting Sheet & Wire Rack",
+          category: "Bakeware",
+          price: 78,
+          cogs: null,
+          stock: 112,
+          stockState: "ok",
+          stockLabel: "112 in stock",
+          pendingReturns: 0,
+          returnReason: "1 return (bent corner in carrier bag)",
+          restockNote: "New Nov release · supplier invoice #INV-884 pending COGS",
+          refundBias: 0.40,
+          weights: { storefront: 0.05, shop_app: 0.06, marketplace: 0.04, email: 0.09 },
+          spark: [3, 4, 4, 5, 6, 8, 9, 7, 6, 5, 6, 8, 7]
+        },
+        {
+          sku: "CC-714",
+          name: "Fish Spatula & Tongs Set",
+          category: "Prep & Tools",
+          price: 54,
+          cogs: 19,
+          stock: 215,
+          stockState: "ok",
+          stockLabel: "215 in stock",
+          pendingReturns: 0,
+          returnReason: "0 refunds recorded in period",
+          restockNote: "High add-on attach rate on cookware orders",
+          refundBias: 0,
+          weights: { storefront: 0.04, shop_app: 0.04, marketplace: 0.03, email: 0.07 },
+          spark: [4, 5, 5, 6, 7, 9, 13, 8, 8, 7, 7, 11, 9]
+        }
+      ];
+
+      const INITIAL_ORDERS = [
+        {
+          id: "ORD-9415",
+          placed: "Dec 27 · 04:42",
+          customer: "Hannah Kowalski",
+          location: "Columbus, OH",
+          channel: "storefront",
+          payment: "Visa •••• 3914",
+          status: "Settled",
+          items: [
+            { sku: "CC-208", name: "5.5-qt Dutch Oven (Slate)", qty: 1, unitPrice: 265 },
+            { sku: "CC-714", name: "Fish Spatula & Tongs Set", qty: 1, unitPrice: 54 }
+          ],
+          promo: 0,
+          fee: 9.25,
+          shippingCost: 11.40,
+          note: "Captured and batched into Dec 27 cleared pool."
+        },
+        {
+          id: "ORD-9414",
+          placed: "Dec 27 · 03:18",
+          customer: "David Lindholm",
+          location: "Madison, WI",
+          channel: "shop_app",
+          payment: "Shop Pay •••• 7741",
+          status: "Pending capture",
+          items: [
+            { sku: "CC-312", name: "3-ply Stainless Saucier, 3-qt", qty: 1, unitPrice: 185 },
+            { sku: "CC-822", name: "Roasting Sheet & Wire Rack", qty: 1, unitPrice: 78 }
+          ],
+          promo: 26.30,
+          fee: 7.57,
+          shippingCost: 9.80,
+          note: "Authorization holds for 72h; ready to capture before carrier pickup."
+        },
+        {
+          id: "ORD-9413",
+          placed: "Dec 26 · 22:50",
+          customer: "Keiko Takahashi",
+          location: "Seattle, WA",
+          channel: "email",
+          payment: "Apple Pay •••• 1108",
+          status: "Settled",
+          items: [
+            { sku: "CC-104", name: "10-inch Enameled Skillet", qty: 2, unitPrice: 148 }
+          ],
+          promo: 41.44,
+          fee: 7.38,
+          shippingCost: 12.60,
+          note: "Holiday VIP code WINTER14 applied."
+        },
+        {
+          id: "ORD-9412",
+          placed: "Dec 26 · 19:14",
+          customer: "Rafael Mendoza",
+          location: "Austin, TX",
+          channel: "storefront",
+          payment: "Mastercard •••• 6029",
+          status: "Flagged review",
+          items: [
+            { sku: "CC-208", name: "5.5-qt Dutch Oven (Slate)", qty: 2, unitPrice: 265 },
+            { sku: "CC-607", name: "Braising Pan, Brass Handles", qty: 1, unitPrice: 230 }
+          ],
+          promo: 0,
+          fee: 22.04,
+          shippingCost: 18.50,
+          note: "Billing ZIP differs from freight-forwarder shipping address. Review before capture."
+        },
+        {
+          id: "ORD-9411",
+          placed: "Dec 26 · 16:05",
+          customer: "Claire Beaumont",
+          location: "Burlington, VT",
+          channel: "marketplace",
+          payment: "Faire Net-60",
+          status: "Pending capture",
+          items: [
+            { sku: "CC-104", name: "10-inch Enameled Skillet", qty: 4, unitPrice: 148 },
+            { sku: "CC-519", name: "Walnut Cutting Board", qty: 4, unitPrice: 96 }
+          ],
+          promo: 48.80,
+          fee: 139.08,
+          shippingCost: 24.00,
+          note: "Wholesale stockist restock order (Lakeview Kitchen Goods)."
+        },
+        {
+          id: "ORD-9410",
+          placed: "Dec 26 · 14:22",
+          customer: "Samuel Boateng",
+          location: "Atlanta, GA",
+          channel: "shop_app",
+          payment: "Shop Pay •••• 8842",
+          status: "Settled",
+          items: [
+            { sku: "CC-607", name: "Braising Pan, Brass Handles", qty: 1, unitPrice: 230 }
+          ],
+          promo: 0,
+          fee: 7.36,
+          shippingCost: 10.20,
+          note: "Delivered via UPS Ground."
+        },
+        {
+          id: "ORD-9409",
+          placed: "Dec 26 · 11:48",
+          customer: "Miriam Rosenblatt",
+          location: "Philadelphia, PA",
+          channel: "storefront",
+          payment: "Amex •••• 2047",
+          status: "Refunded",
+          items: [
+            { sku: "CC-607", name: "Braising Pan, Brass Handles", qty: 1, unitPrice: 230 }
+          ],
+          promo: 0,
+          fee: 6.67,
+          shippingCost: 10.20,
+          refundedAmount: 230.00,
+          note: "Full refund issued after chipped handle reported on arrival."
+        },
+        {
+          id: "ORD-9408",
+          placed: "Dec 25 · 20:31",
+          customer: "Owen MacAllister",
+          location: "Denver, CO",
+          channel: "email",
+          payment: "Visa •••• 5519",
+          status: "Settled",
+          items: [
+            { sku: "CC-519", name: "Walnut Cutting Board", qty: 1, unitPrice: 96 },
+            { sku: "CC-714", name: "Fish Spatula & Tongs Set", qty: 2, unitPrice: 54 }
+          ],
+          promo: 28.56,
+          fee: 5.09,
+          shippingCost: 8.50,
+          note: "Gift card and newsletter redemption."
+        },
+        {
+          id: "ORD-9407",
+          placed: "Dec 25 · 15:10",
+          customer: "Nadia Benali",
+          location: "Chicago, IL",
+          channel: "storefront",
+          payment: "Visa •••• 9301",
+          status: "Settled",
+          items: [
+            { sku: "CC-312", name: "3-ply Stainless Saucier, 3-qt", qty: 1, unitPrice: 185 },
+            { sku: "CC-104", name: "10-inch Enameled Skillet", qty: 1, unitPrice: 148 }
+          ],
+          promo: 0,
+          fee: 9.66,
+          shippingCost: 11.40,
+          note: "Settled in Dec 26 batch."
+        },
+        {
+          id: "ORD-9406",
+          placed: "Dec 25 · 10:04",
+          customer: "Trevor Callahan",
+          location: "Cleveland, OH",
+          channel: "shop_app",
+          payment: "Shop Pay •••• 4416",
+          status: "Settled",
+          items: [
+            { sku: "CC-822", name: "Roasting Sheet & Wire Rack", qty: 2, unitPrice: 78 }
+          ],
+          promo: 15.60,
+          fee: 4.49,
+          shippingCost: 8.90,
+          note: "Standard parcel dispatch."
+        }
+      ];
+
+      const PAYOUT_ACCOUNTS = [
+        { id: "ACC-4812", name: "Operating checking", sub: "PNC Business •••• 4812", balance: 48620.00, minTransfer: 0 },
+        { id: "ACC-9104", name: "Inventory restock reserve", sub: "Foundry PO account •••• 9104", balance: 19400.00, minTransfer: 0 },
+        { id: "ACC-2270", name: "Refund and tax escrow", sub: "Minimum $4,500.00 required", balance: 12150.00, minTransfer: 4500 }
+      ];
+
+      /* -------------------------------------------------------------------
+         2. Application State
+      ------------------------------------------------------------------- */
+      const state = {
+        period: "mtd",
+        channel: "all",
+        chartMetric: "net",
+        activePointIndex: null,
+        chartCache: null,
+        excludedChannels: new Set(),
+        category: "all",
+        productSearch: "",
+        productSort: "net",
+        selectedSku: "CC-208",
+        orderStatus: "all",
+        selectedOrderId: "ORD-9412",
+        orders: INITIAL_ORDERS.map(o => ({ ...o })),
+        pendingDelta: 0,
+        clearedPool: 34280.00,
+        escrowFunded: false,
+        accounts: PAYOUT_ACCOUNTS.map(a => ({ ...a })),
+        draftAlloc: { "ACC-4812": 21000, "ACC-9104": 8780, "ACC-2270": 4500 },
+        lastValidAlloc: { "ACC-4812": 21000, "ACC-9104": 8780, "ACC-2270": 4500 },
+        lastCommitSnapshot: null,
+        transferCommittedMsg: "",
+        lastOrderActionUndo: null,
+        orderActionMsg: ""
+      };
+
+      /* -------------------------------------------------------------------
+         3. Formatting & Reconciliation Helpers
+      ------------------------------------------------------------------- */
+      const fmtUSD = (n, decimals = 2) => {
+        const sign = n < 0 ? "−" : "";
+        const abs = Math.abs(n);
+        return `${sign}$${abs.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+      };
+
+      const fmtCompactUSD = (n) => {
+        const abs = Math.abs(n);
+        const sign = n < 0 ? "−" : "";
+        if (abs >= 100000) return `${sign}$${(abs / 1000).toFixed(0)}k`;
+        if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(1)}k`;
+        return `${sign}$${Math.round(abs)}`;
+      };
+
+      const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+      const round2 = (n) => Math.round(n * 100) / 100;
+
+      function getActiveChannelIds() {
+        return state.channel === "all" ? CHANNEL_META.map(c => c.id) : [state.channel];
+      }
+
+      function computeScopeSummary() {
+        const p = PERIODS[state.period];
+        const ids = getActiveChannelIds();
+        const agg = {
+          gross: 0, discounts: 0, refunds: 0, fees: 0, shipping: 0, net: 0,
+          orders: 0, sessions: 0,
+          priorGross: 0, priorNet: 0, priorOrders: 0, priorSessions: 0
+        };
+
+        ids.forEach(id => {
+          const ch = p.channels[id];
+          agg.gross += ch.gross;
+          agg.discounts += ch.discounts;
+          agg.refunds += ch.refunds;
+          agg.fees += ch.fees;
+          agg.shipping += ch.shipping;
+          agg.orders += ch.orders;
+          agg.sessions += ch.sessions;
+          agg.priorGross += ch.prior.gross;
+          agg.priorNet += ch.prior.net;
+          agg.priorOrders += ch.prior.orders;
+          agg.priorSessions += ch.prior.sessions;
+        });
+
+        agg.gross = round2(agg.gross);
+        agg.discounts = round2(agg.discounts);
+        agg.refunds = round2(agg.refunds);
+        agg.fees = round2(agg.fees);
+        agg.shipping = round2(agg.shipping);
+        agg.deductions = round2(agg.discounts + agg.refunds + agg.fees + agg.shipping);
+        agg.net = round2(agg.gross - agg.deductions);
+        agg.priorGross = round2(agg.priorGross);
+        agg.priorNet = round2(agg.priorNet);
+
+        const totalPeriodGross = CHANNEL_META.reduce((s, c) => s + p.channels[c.id].gross, 0);
+        const share = totalPeriodGross > 0 ? agg.gross / totalPeriodGross : 0;
+        agg.pending = Math.max(0, round2(p.pendingBase * share + state.pendingDelta));
+        agg.settled = round2(Math.max(0, agg.net * p.settledShare));
+        agg.refundCount = Math.max(1, Math.round(agg.orders * (agg.refunds / agg.gross)));
+
+        return agg;
+      }
+
+      function computeTimeSeries(summary) {
+        const p = PERIODS[state.period];
+        const ids = getActiveChannelIds();
+        const len = p.dates.length;
+        const rawCur = new Array(len).fill(0);
+        const rawOrders = new Array(len).fill(0);
+
+        ids.forEach(id => {
+          const ch = p.channels[id];
+          const chNet = round2(ch.gross - ch.discounts - ch.refunds - ch.fees - ch.shipping);
+          const w = p.dailyWeights[id];
+          const wSum = w.reduce((a, b) => a + b, 0);
+          w.forEach((wt, i) => {
+            rawCur[i] += (chNet * wt) / wSum;
+            rawOrders[i] += (ch.orders * wt) / wSum;
+          });
+        });
+
+        const curNet = rawCur.map(v => round2(v));
+        const netDiff = round2(summary.net - curNet.reduce((a, b) => a + b, 0));
+        curNet[len - 1] = round2(curNet[len - 1] + netDiff);
+
+        const curOrders = rawOrders.map(v => Math.max(1, Math.round(v)));
+        const ordDiff = summary.orders - curOrders.reduce((a, b) => a + b, 0);
+        curOrders[len - 1] = Math.max(0, curOrders[len - 1] + ordDiff);
+
+        const pwSum = p.priorWeights.reduce((a, b) => a + b, 0);
+        const priorNet = p.priorWeights.map(wt => round2((summary.priorNet * wt) / pwSum));
+        const priorOrders = p.priorWeights.map(wt => Math.max(1, Math.round((summary.priorOrders * wt) / pwSum)));
+
+        const curGross = curNet.map(n => round2(summary.net > 0 ? n * (summary.gross / summary.net) : 0));
+
+        return p.dates.map((date, i) => ({
+          date,
+          net: curNet[i],
+          gross: curGross[i],
+          deductions: round2(curGross[i] - curNet[i]),
+          orders: curOrders[i],
+          priorNet: priorNet[i],
+          priorOrders: priorOrders[i]
+        }));
+      }
+
+      function computeProductRows(summary) {
+        const p = PERIODS[state.period];
+        const ids = getActiveChannelIds();
+
+        const rows = PRODUCTS.map(prod => {
+          let gross = 0;
+          let net = 0;
+          const byChannel = {};
+
+          ids.forEach(id => {
+            const ch = p.channels[id];
+            const chNet = round2(ch.gross - ch.discounts - ch.refunds - ch.fees - ch.shipping);
+            const wt = prod.weights[id];
+            const g = ch.gross * wt;
+            const n = chNet * wt;
+            gross += g;
+            net += n;
+            byChannel[id] = round2(n);
+          });
+
+          return {
+            ...prod,
+            gross: round2(gross),
+            net: round2(net),
+            rawRefundWeight: gross * prod.refundBias,
+            byChannel
+          };
+        });
+
+        // Reconcile gross & net sums exactly to active scope summary
+        const gSum = round2(rows.reduce((s, r) => s + r.gross, 0));
+        const nSum = round2(rows.reduce((s, r) => s + r.net, 0));
+        rows[0].gross = round2(rows[0].gross + (summary.gross - gSum));
+        rows[0].net = round2(rows[0].net + (summary.net - nSum));
+
+        const totalRefWeight = rows.reduce((s, r) => s + r.rawRefundWeight, 0);
+        let refAccum = 0;
+        rows.forEach((r, idx) => {
+          if (r.refundBias === 0 || totalRefWeight === 0) {
+            r.refunds = 0;
+          } else if (idx === rows.length - 2) {
+            r.refunds = round2(Math.max(0, summary.refunds - refAccum));
+          } else {
+            r.refunds = round2((summary.refunds * r.rawRefundWeight) / totalRefWeight);
+            refAccum = round2(refAccum + r.refunds);
+          }
+          r.units = Math.max(1, Math.round(r.gross / r.price));
+          r.refundRate = r.gross > 0 ? (r.refunds / r.gross) * 100 : 0;
+          r.avgRealized = r.units > 0 ? r.net / r.units : 0;
+          r.marginPct = r.cogs === null ? null : ((r.net - r.cogs * r.units) / r.net) * 100;
+        });
+
+        const refDiff = round2(summary.refunds - rows.reduce((s, r) => s + r.refunds, 0));
+        if (Math.abs(refDiff) > 0) {
+          rows[0].refunds = round2(rows[0].refunds + refDiff);
+          rows[0].refundRate = rows[0].gross > 0 ? (rows[0].refunds / rows[0].gross) * 100 : 0;
+        }
+
+        return rows;
+      }
+
+      /* -------------------------------------------------------------------
+         4. Rendering: Band 1 (.ts-distribution)
+      ------------------------------------------------------------------- */
+      function renderReconciliation() {
+        const p = PERIODS[state.period];
+        const s = computeScopeSummary();
+        const chObj = CHANNEL_META.find(c => c.id === state.channel);
+        const chLabel = chObj ? chObj.name : "All 4 channels";
+
+        document.getElementById("page-title").textContent = p.title;
+        document.getElementById("scope-caption").textContent =
+          `${p.label} compared with ${p.priorLabel} · USD · ${chLabel}`;
+
+        const isFiltered = state.period !== "mtd" || state.channel !== "all";
+        document.getElementById("reset-scope").hidden = !isFiltered;
+
+        document.querySelectorAll("[data-period]").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.period === state.period));
+        });
+        document.getElementById("channel-select").value = state.channel;
+
+        document.getElementById("kpi-net").textContent = fmtUSD(s.net);
+        const netDeltaAmt = round2(s.net - s.priorNet);
+        const netDeltaPct = s.priorNet > 0 ? (netDeltaAmt / s.priorNet) * 100 : 0;
+        const netSign = netDeltaAmt >= 0 ? "+" : "";
+        const netDeltaEl = document.getElementById("kpi-net-delta");
+        netDeltaEl.className = `delta-line ${netDeltaAmt >= 0 ? "delta-up" : "delta-down"}`;
+        netDeltaEl.innerHTML = `<span>${netSign}${netDeltaPct.toFixed(1)}% (${netSign}${fmtUSD(netDeltaAmt)})</span><span class="delta-neutral">vs ${p.priorLabel.split(",")[0]}</span>`;
+
+        const retainRatio = s.gross > 0 ? Math.max(0, Math.min(1, s.net / s.gross)) : 0;
+        const retainPct = retainRatio * 100;
+        const claimsPct = 100 - retainPct;
+        document.getElementById("retention-fill").style.transform = `scaleX(${retainRatio.toFixed(4)})`;
+        document.getElementById("retention-pct").textContent = `${retainPct.toFixed(1)}% retained`;
+        document.getElementById("claims-pct").textContent = `${claimsPct.toFixed(1)}% claims`;
+
+        document.getElementById("kpi-gross").textContent = fmtUSD(s.gross);
+        const gPct = s.priorGross > 0 ? ((s.gross - s.priorGross) / s.priorGross) * 100 : 0;
+        const gEl = document.getElementById("kpi-gross-delta");
+        gEl.textContent = `${gPct >= 0 ? "+" : ""}${gPct.toFixed(1)}% vs prior`;
+        gEl.className = `scope-row-sub ${gPct >= 0 ? "delta-up" : "delta-down"}`;
+
+        document.getElementById("kpi-orders").textContent = `${fmtInt(s.orders)} orders`;
+        const aov = s.orders > 0 ? s.net / s.orders : 0;
+        document.getElementById("kpi-aov-note").textContent = `${fmtUSD(aov)} net per order`;
+        const oPct = s.priorOrders > 0 ? ((s.orders - s.priorOrders) / s.priorOrders) * 100 : 0;
+        const oEl = document.getElementById("kpi-orders-delta");
+        oEl.textContent = `${oPct >= 0 ? "+" : ""}${oPct.toFixed(1)}% vs prior`;
+        oEl.className = `scope-row-sub ${oPct >= 0 ? "delta-up" : "delta-down"}`;
+
+        const refRate = s.gross > 0 ? (s.refunds / s.gross) * 100 : 0;
+        document.getElementById("kpi-refund-rate").textContent = `${refRate.toFixed(1)}% of gross`;
+        document.getElementById("kpi-refund-usd").textContent = fmtUSD(s.refunds);
+        document.getElementById("kpi-refund-count").textContent = `${fmtInt(s.refundCount)} orders refunded`;
+
+        document.getElementById("kpi-pending").textContent = fmtUSD(s.pending);
+        document.getElementById("kpi-settled-note").textContent = `${fmtUSD(s.settled)} settled`;
+
+        renderSalesChart(s);
+        renderClaimsTable(s);
+        renderTransferWorkspace();
+      }
+
+      /* Directly-labeled SVG trajectory chart with focus-preserving scrubbing */
+      function renderSalesChart(summary) {
+        const p = PERIODS[state.period];
+        const series = computeTimeSeries(summary);
+        const isNet = state.chartMetric === "net";
+
+        document.querySelectorAll("[data-chart-metric]").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.chartMetric === state.chartMetric));
+        });
+
+        const curVals = series.map(d => (isNet ? d.net : d.orders));
+        const priVals = series.map(d => (isNet ? d.priorNet : d.priorOrders));
+
+        let peakIdx = 0;
+        curVals.forEach((v, i) => {
+          if (v > curVals[peakIdx]) peakIdx = i;
+        });
+
+        const avgVal = curVals.reduce((a, b) => a + b, 0) / curVals.length;
+        document.getElementById("chart-heading").textContent = isNet
+          ? `${p.unitAxis} trajectory`
+          : `${p.unitAxis} order volume`;
+        document.getElementById("chart-finding").textContent = isNet
+          ? `Averaged ${fmtUSD(avgVal)} per ${p.unitAxis === "Weekly" ? "week" : "day"}, peaking ${series[peakIdx].date} at ${fmtUSD(curVals[peakIdx])} (${p.peakNote.toLowerCase()}).`
+          : `Averaged ${Math.round(avgVal)} orders per ${p.unitAxis === "Weekly" ? "week" : "day"}, peaking ${series[peakIdx].date} at ${fmtInt(curVals[peakIdx])} orders (${p.peakNote.toLowerCase()}).`;
+
+        const activeIdx = state.activePointIndex !== null && state.activePointIndex < series.length
+          ? state.activePointIndex
+          : series.length - 1;
+
+        const svg = document.getElementById("sales-chart");
+        const W = 780;
+        const H = 250;
+        const padL = 58;
+        const padR = 132;
+        const padT = 34;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxRaw = Math.max(...curVals, ...priVals, 1);
+        const niceStep = isNet
+          ? Math.ceil(maxRaw / 3 / 500) * 500 || 500
+          : Math.ceil(maxRaw / 3 / 10) * 10 || 10;
+        const yMax = niceStep * 3.4;
+
+        const xAt = (i) => padL + (series.length === 1 ? plotW / 2 : (i / (series.length - 1)) * plotW);
+        const yAt = (v) => padT + plotH - (v / yMax) * plotH;
+
+        const curPts = curVals.map((v, i) => [xAt(i), yAt(v)]);
+        const priPts = priVals.map((v, i) => [xAt(i), yAt(v)]);
+        state.chartCache = { series, curPts, priorLabel: p.priorLabel, padT, plotH };
+
+        const toPath = (pts) => pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+        const curLinePath = toPath(curPts);
+        const priLinePath = toPath(priPts);
+        const areaPath = `${curLinePath} L${curPts[curPts.length - 1][0].toFixed(1)},${(padT + plotH).toFixed(1)} L${curPts[0][0].toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        const ticks = [0, niceStep, niceStep * 2, niceStep * 3];
+        const gridMarkup = ticks.map(t => {
+          const y = yAt(t).toFixed(1);
+          const lbl = isNet ? fmtCompactUSD(t) : fmtInt(t);
+          return `
+            <line class="chart-grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" />
+            <text class="chart-axis-text" x="${padL - 10}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${lbl}</text>
+          `;
+        }).join("");
+
+        const xIndices = series.length <= 7
+          ? series.map((_, i) => i)
+          : [0, Math.floor((series.length - 1) * 0.25), Math.floor((series.length - 1) * 0.5), Math.floor((series.length - 1) * 0.75), series.length - 1];
+        const xMarkup = xIndices.map(i => {
+          const x = xAt(i).toFixed(1);
+          const anchor = i === 0 ? "start" : i === series.length - 1 ? "end" : "middle";
+          return `<text class="chart-axis-text" x="${x}" y="${H - 8}" text-anchor="${anchor}">${series[i].date}</text>`;
+        }).join("");
+
+        // Direct series end labels with vertical anti-collision spacing
+        const endCurY = curPts[curPts.length - 1][1];
+        const endPriY = priPts[priPts.length - 1][1];
+        let lblCurY = endCurY;
+        let lblPriY = endPriY;
+        if (Math.abs(lblCurY - lblPriY) < 34) {
+          const mid = (lblCurY + lblPriY) / 2;
+          if (lblCurY <= lblPriY) {
+            lblCurY = Math.max(padT + 8, mid - 18);
+            lblPriY = Math.min(padT + plotH - 4, mid + 18);
+          } else {
+            lblPriY = Math.max(padT + 8, mid - 18);
+            lblCurY = Math.min(padT + plotH - 4, mid + 18);
+          }
+        }
+
+        const endX = W - padR + 12;
+        const curTotalLbl = isNet ? fmtCompactUSD(summary.net) : `${fmtInt(summary.orders)} ord`;
+        const priTotalLbl = isNet ? fmtCompactUSD(summary.priorNet) : `${fmtInt(summary.priorOrders)} ord`;
+
+        // Peak annotation with safe edge flip
+        const peakX = curPts[peakIdx][0];
+        const peakY = curPts[peakIdx][1];
+        const flipLeft = peakX > padL + plotW * 0.62;
+        const noteX = flipLeft ? peakX - 16 : peakX + 16;
+        const noteAnchor = flipLeft ? "end" : "start";
+        const noteY = Math.max(15, peakY - 12);
+        const peakValText = isNet ? fmtCompactUSD(curVals[peakIdx]) : `${fmtInt(curVals[peakIdx])} orders`;
+
+        const colW = plotW / Math.max(series.length - 1, 1);
+        const hitsMarkup = series.map((d, i) => {
+          const cx = xAt(i);
+          const x = Math.max(padL, cx - colW / 2);
+          const w = i === 0 || i === series.length - 1 ? colW / 2 : colW;
+          return `<rect class="chart-hit-target" data-idx="${i}" x="${x.toFixed(1)}" y="${padT}" width="${Math.max(w, 16).toFixed(1)}" height="${plotH}" tabindex="${i === activeIdx ? "0" : "-1"}" role="button" aria-label="${d.date}: ${isNet ? fmtUSD(d.net) : fmtInt(d.orders) + ' orders'}"></rect>`;
+        }).join("");
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="netAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" class="chart-grad-top"/>
+              <stop offset="100%" class="chart-grad-bottom"/>
+            </linearGradient>
+          </defs>
+          ${gridMarkup}
+          ${xMarkup}
+          <path d="${areaPath}" fill="url(#netAreaGrad)"/>
+          <path class="chart-prior-line" d="${priLinePath}"/>
+          <path class="chart-current-line" d="${curLinePath}"/>
+
+          <line id="chart-active-rule" class="chart-active-rule" x1="${curPts[activeIdx][0].toFixed(1)}" y1="${padT}" x2="${curPts[activeIdx][0].toFixed(1)}" y2="${(padT + plotH).toFixed(1)}"/>
+          <circle cx="${peakX.toFixed(1)}" cy="${peakY.toFixed(1)}" r="3.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <line class="chart-annotation-line" x1="${peakX.toFixed(1)}" y1="${(peakY - 4).toFixed(1)}" x2="${(flipLeft ? peakX - 12 : peakX + 12).toFixed(1)}" y2="${noteY.toFixed(1)}"/>
+          <text class="chart-annotation-text" x="${noteX.toFixed(1)}" y="${(noteY + 3).toFixed(1)}" text-anchor="${noteAnchor}">${series[peakIdx].date} · ${peakValText}</text>
+
+          <circle cx="${curPts[curPts.length - 1][0].toFixed(1)}" cy="${endCurY.toFixed(1)}" r="5.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+          <circle id="chart-active-dot" cx="${curPts[activeIdx][0].toFixed(1)}" cy="${curPts[activeIdx][1].toFixed(1)}" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" opacity="${activeIdx === series.length - 1 ? "0" : "1"}"/>
+
+          <text class="chart-series-label" x="${endX}" y="${(lblCurY - 2).toFixed(1)}" fill="var(--accent)">${p.label.split(",")[0]}</text>
+          <text class="chart-series-sub" x="${endX}" y="${(lblCurY + 13).toFixed(1)}" fill="var(--ink)">${curTotalLbl}</text>
+
+          <text class="chart-series-label" x="${endX}" y="${(lblPriY - 2).toFixed(1)}" fill="var(--ink-3)">${p.priorLabel.split(",")[0]}</text>
+          <text class="chart-series-sub" x="${endX}" y="${(lblPriY + 13).toFixed(1)}" fill="var(--ink-2)">${priTotalLbl}</text>
+
+          ${hitsMarkup}
+        `;
+
+        updateChartHighlight(activeIdx);
+
+        const targets = Array.from(svg.querySelectorAll(".chart-hit-target"));
+        targets.forEach(rect => {
+          const selectIdx = () => {
+            const idx = Number(rect.dataset.idx);
+            state.activePointIndex = idx;
+            updateChartHighlight(idx);
+          };
+          rect.addEventListener("mouseenter", selectIdx);
+          rect.addEventListener("focus", selectIdx);
+          rect.addEventListener("click", selectIdx);
+          rect.addEventListener("keydown", (e) => {
+            const idx = Number(rect.dataset.idx);
+            if (e.key === "ArrowRight" && idx < targets.length - 1) {
+              e.preventDefault();
+              targets[idx + 1].focus();
+            } else if (e.key === "ArrowLeft" && idx > 0) {
+              e.preventDefault();
+              targets[idx - 1].focus();
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              targets[0].focus();
+            } else if (e.key === "End") {
+              e.preventDefault();
+              targets[targets.length - 1].focus();
+            }
+          });
+        });
+      }
+
+      function updateChartHighlight(idx) {
+        if (!state.chartCache) return;
+        const { series, curPts, priorLabel } = state.chartCache;
+        const pt = series[idx];
+        const coords = curPts[idx];
+        const rule = document.getElementById("chart-active-rule");
+        const dot = document.getElementById("chart-active-dot");
+        if (rule) {
+          rule.setAttribute("x1", coords[0].toFixed(1));
+          rule.setAttribute("x2", coords[0].toFixed(1));
+        }
+        if (dot) {
+          dot.setAttribute("cx", coords[0].toFixed(1));
+          dot.setAttribute("cy", coords[1].toFixed(1));
+          dot.setAttribute("opacity", idx === series.length - 1 ? "0" : "1");
+        }
+        document.querySelectorAll(".chart-hit-target").forEach((el, i) => {
+          el.setAttribute("tabindex", i === idx ? "0" : "-1");
+        });
+        updateChartReadout(pt, priorLabel);
+      }
+
+      function updateChartReadout(pt, priorLabel) {
+        const el = document.getElementById("chart-readout");
+        const diff = round2(pt.net - pt.priorNet);
+        const sign = diff >= 0 ? "+" : "";
+        el.innerHTML = `
+          <span><strong>${pt.date}</strong></span>
+          <span>Gross <strong>${fmtUSD(pt.gross)}</strong></span>
+          <span>Deductions <strong>−${fmtUSD(pt.deductions)}</strong></span>
+          <span>Net <strong>${fmtUSD(pt.net)}</strong> (${sign}${fmtUSD(diff)} vs ${priorLabel.split(",")[0]})</span>
+          <span><strong>${fmtInt(pt.orders)} orders</strong></span>
+        `;
+      }
+
+      function renderClaimsTable(s) {
+        const rows = [
+          { code: "REV-00", label: "Gross sales", amount: s.gross, share: 100, kind: "gross" },
+          { code: "DED-01", label: "Discounts and promos", amount: -s.discounts, share: (s.discounts / s.gross) * 100, kind: "ded" },
+          { code: "DED-02", label: "Refunds and returns", amount: -s.refunds, share: (s.refunds / s.gross) * 100, kind: "neg" },
+          { code: "DED-03", label: "Payment and marketplace fees", amount: -s.fees, share: (s.fees / s.gross) * 100, kind: "ded" },
+          { code: "DED-04", label: "Shipping subsidy absorbed", amount: -s.shipping, share: (s.shipping / s.gross) * 100, kind: "ded" },
+          { code: "NET-01", label: "Net revenue retained", amount: s.net, share: (s.net / s.gross) * 100, kind: "total" }
+        ];
+
+        const container = document.getElementById("claims-list");
+        const headerHtml = `
+          <div class="claim-row claim-row--head" role="row">
+            <span class="claim-code" role="columnheader">Code</span>
+            <span role="columnheader">Line item</span>
+            <span role="columnheader">Share of gross</span>
+            <span class="num" role="columnheader">Amount (USD)</span>
+            <span class="num" role="columnheader">Share</span>
+          </div>
+        `;
+
+        const bodyHtml = rows.map(r => {
+          const isTotal = r.kind === "total";
+          const fillCls = r.kind === "total"
+            ? "claim-bar-fill claim-bar-fill--accent"
+            : r.kind === "neg"
+              ? "claim-bar-fill claim-bar-fill--neg"
+              : "claim-bar-fill";
+          const ratio = Math.max(0.015, Math.min(1, r.share / 100));
+          const amtClass = r.kind === "neg" ? "num delta-down" : "num";
+
+          return `
+            <div class="claim-row ${isTotal ? "claim-row--total" : ""}" role="row">
+              <span class="claim-code" role="cell">${r.code}</span>
+              <span role="cell">${r.label}</span>
+              <span class="claim-bar-track" role="cell" aria-hidden="true">
+                <span class="${fillCls}" style="transform:scaleX(${ratio.toFixed(4)})"></span>
+              </span>
+              <span class="${amtClass}" role="cell">${fmtUSD(r.amount)}</span>
+              <span class="num" role="cell">${r.share.toFixed(1)}%</span>
+            </div>
+          `;
+        }).join("");
+
+        container.innerHTML = headerHtml + bodyHtml;
+      }
+
+      /* Payout distribution: live two-sided preview, conflicts, cancel restore */
+      function evaluateTransfer() {
+        let totalAllocated = 0;
+        const conflicts = [];
+        const invalidIds = new Set();
+
+        state.accounts.forEach(acc => {
+          const val = Number(state.draftAlloc[acc.id]);
+          const needsMin = acc.minTransfer > 0 && !state.escrowFunded && state.clearedPool >= acc.minTransfer;
+          if (!Number.isFinite(val) || val < 0) {
+            conflicts.push(`${acc.name} cannot be negative.`);
+            invalidIds.add(acc.id);
+          } else {
+            totalAllocated = round2(totalAllocated + val);
+            if (needsMin && val < acc.minTransfer) {
+              conflicts.push(`${acc.name} requires at least ${fmtUSD(acc.minTransfer)} before payout.`);
+              invalidIds.add(acc.id);
+            }
+          }
+        });
+
+        const remaining = round2(state.clearedPool - totalAllocated);
+        if (remaining < -0.001) {
+          conflicts.unshift(`Allocations exceed cleared pool by ${fmtUSD(Math.abs(remaining))}.`);
+          state.accounts.forEach(a => {
+            if ((Number(state.draftAlloc[a.id]) || 0) > 0) invalidIds.add(a.id);
+          });
+        }
+
+        const isDirty = state.accounts.some(acc =>
+          round2(Number(state.draftAlloc[acc.id]) || 0) !== round2(Number(state.lastValidAlloc[acc.id]) || 0)
+        );
+
+        const canCommit = conflicts.length === 0 && totalAllocated > 0 && state.clearedPool > 0;
+        return { totalAllocated, remaining, conflicts, invalidIds, isDirty, canCommit };
+      }
+
+      function renderTransferWorkspace() {
+        const evalRes = evaluateTransfer();
+        document.getElementById("cleared-pool-val").textContent = `${fmtUSD(state.clearedPool)} USD`;
+
+        const rowsEl = document.getElementById("alloc-rows");
+        rowsEl.innerHTML = state.accounts.map(acc => {
+          const val = state.draftAlloc[acc.id];
+          const sharePct = state.clearedPool > 0 ? ((Number(val) || 0) / state.clearedPool) * 100 : 0;
+          const invalid = evalRes.invalidIds.has(acc.id);
+          const subText = acc.id === "ACC-2270" && state.escrowFunded
+            ? "Escrow minimum met · Now " + fmtUSD(acc.balance)
+            : `${acc.sub} · Now ${fmtUSD(acc.balance)}`;
+
+          return `
+            <div class="alloc-row" data-invalid="${invalid}">
+              <span class="claim-code">${acc.id}</span>
+              <div>
+                <label class="alloc-dest-name" for="alloc-${acc.id}">${acc.name}</label>
+                <span class="alloc-dest-meta">${subText}</span>
+              </div>
+              <div class="alloc-input-group">
+                <button type="button" class="step-btn" data-step="-500" data-acc="${acc.id}" aria-label="Subtract $500 from ${acc.name}">−</button>
+                <span class="usd-field">
+                  <span class="usd-prefix" aria-hidden="true">$</span>
+                  <input
+                    id="alloc-${acc.id}"
+                    class="usd-input"
+                    type="number"
+                    min="0"
+                    step="100"
+                    value="${val}"
+                    data-acc-input="${acc.id}"
+                    aria-label="Transfer amount in USD for ${acc.name}"
+                  >
+                </span>
+                <button type="button" class="step-btn" data-step="500" data-acc="${acc.id}" aria-label="Add $500 to ${acc.name}">+</button>
+              </div>
+              <span class="num" style="font-size:0.875rem;color:var(--ink-2)">${sharePct.toFixed(1)}% of pool</span>
+            </div>
+          `;
+        }).join("");
+
+        rowsEl.querySelectorAll("[data-acc-input]").forEach(input => {
+          input.addEventListener("input", () => {
+            const id = input.dataset.accInput;
+            const parsed = input.value === "" ? 0 : Number(input.value);
+            state.draftAlloc[id] = Number.isFinite(parsed) ? parsed : 0;
+            state.transferCommittedMsg = "";
+            updateTransferPreviewOnly();
+          });
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              state.draftAlloc = { ...state.lastValidAlloc };
+              document.getElementById("transfer-feedback").textContent = "Restored last valid allocation.";
+              renderTransferWorkspace();
+            }
+          });
+        });
+
+        rowsEl.querySelectorAll("[data-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.acc;
+            const delta = Number(btn.dataset.step);
+            const next = Math.max(0, round2((Number(state.draftAlloc[id]) || 0) + delta));
+            state.draftAlloc[id] = next;
+            state.transferCommittedMsg = "";
+            renderTransferWorkspace();
+          });
+        });
+
+        updateTransferPreviewOnly();
+      }
+
+      function updateTransferPreviewOnly() {
+        const evalRes = evaluateTransfer();
+        const statusEl = document.getElementById("transfer-status");
+
+        state.accounts.forEach(acc => {
+          const input = document.getElementById(`alloc-${acc.id}`);
+          if (!input) return;
+          const row = input.closest(".alloc-row");
+          row.dataset.invalid = String(evalRes.invalidIds.has(acc.id));
+          const pctEl = row.querySelector(".num");
+          const sharePct = state.clearedPool > 0 ? ((Number(state.draftAlloc[acc.id]) || 0) / state.clearedPool) * 100 : 0;
+          if (pctEl) pctEl.textContent = `${sharePct.toFixed(1)}% of pool`;
+        });
+
+        if (state.transferCommittedMsg && !evalRes.isDirty) {
+          statusEl.dataset.state = "committed";
+          statusEl.textContent = state.transferCommittedMsg;
+        } else if (evalRes.conflicts.length > 0) {
+          statusEl.dataset.state = "conflict";
+          statusEl.textContent = evalRes.conflicts[0];
+        } else if (state.clearedPool === 0) {
+          statusEl.dataset.state = "committed";
+          statusEl.textContent = "Cleared pool fully scheduled ($0.00 remaining). Next batch clears Dec 28.";
+        } else {
+          statusEl.dataset.state = "ready";
+          statusEl.textContent = evalRes.remaining === 0
+            ? `Balanced: ${fmtUSD(evalRes.totalAllocated)} allocated across 3 accounts, $0.00 left in pool.`
+            : `Valid draft: ${fmtUSD(evalRes.totalAllocated)} to transfer, ${fmtUSD(evalRes.remaining)} kept in cleared pool.`;
+        }
+
+        const listEl = document.getElementById("effect-list");
+        const poolAfter = evalRes.remaining;
+        const poolAfterCls = poolAfter < 0 ? "effect-after is-error" : evalRes.totalAllocated > 0 ? "effect-after is-changed" : "effect-after";
+
+        const sourceHtml = `
+          <li class="effect-item">
+            <div>
+              <span class="effect-name">Cleared payout pool</span>
+              <span class="effect-id">Source · Stripe &amp; Shop Pay</span>
+            </div>
+            <div class="effect-values">
+              <span class="effect-before">${fmtUSD(state.clearedPool)} →</span>
+              <span class="${poolAfterCls}">${fmtUSD(poolAfter)}</span>
+            </div>
+          </li>
+        `;
+
+        let accountsBefore = 0;
+        let accountsAfter = 0;
+        const destHtml = state.accounts.map(acc => {
+          const move = round2(Number(state.draftAlloc[acc.id]) || 0);
+          const after = round2(acc.balance + move);
+          accountsBefore = round2(accountsBefore + acc.balance);
+          accountsAfter = round2(accountsAfter + after);
+          const isBad = evalRes.invalidIds.has(acc.id);
+          const afterCls = isBad ? "effect-after is-error" : move > 0 ? "effect-after is-changed" : "effect-after";
+          return `
+            <li class="effect-item">
+              <div>
+                <span class="effect-name">${acc.name}</span>
+                <span class="effect-id">${acc.id} · ${move > 0 ? "+" + fmtUSD(move) : "$0.00"}</span>
+              </div>
+              <div class="effect-values">
+                <span class="effect-before">${fmtUSD(acc.balance)} →</span>
+                <span class="${afterCls}">${fmtUSD(after)}</span>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        listEl.innerHTML = sourceHtml + destHtml;
+
+        const footEl = document.getElementById("detail-footnote");
+        footEl.innerHTML = `
+          <div class="detail-total-row">
+            <span>Combined destination cash</span>
+            <span class="tabular">${fmtUSD(accountsBefore)} → ${fmtUSD(accountsAfter)}</span>
+          </div>
+          <span>ACH cutoff: Dec 28, 17:00 EST · Zero transfer fee · Press Esc to restore draft.</span>
+        `;
+
+        const commitBtn = document.getElementById("commit-transfer");
+        const cancelBtn = document.getElementById("cancel-transfer");
+        const balanceBtn = document.getElementById("balance-transfer");
+        const undoBtn = document.getElementById("undo-transfer");
+
+        commitBtn.disabled = !evalRes.canCommit;
+        cancelBtn.disabled = !evalRes.isDirty;
+        balanceBtn.disabled = state.clearedPool === 0 || Math.abs(evalRes.remaining) < 0.01;
+        undoBtn.hidden = !state.lastCommitSnapshot;
+      }
+
+      /* -------------------------------------------------------------------
+         5. Rendering: Band 2 (Channel Mix & Conversion Rates)
+      ------------------------------------------------------------------- */
+      function renderChannels() {
+        const p = PERIODS[state.period];
+        const tbody = document.getElementById("channel-tbody");
+        const tfoot = document.getElementById("channel-tfoot");
+        const sharesEl = document.getElementById("channel-shares");
+        const bannerEl = document.getElementById("exclusion-banner");
+        const restoreTopBtn = document.getElementById("restore-channels");
+
+        let incOrders = 0, incSessions = 0, incPriorOrders = 0, incPriorSessions = 0;
+        let incGross = 0, incNet = 0;
+        let allOrders = 0, allSessions = 0, allPriorOrders = 0, allPriorSessions = 0;
+        let allNet = 0;
+
+        const rowsData = CHANNEL_META.map(meta => {
+          const ch = p.channels[meta.id];
+          const net = round2(ch.gross - ch.discounts - ch.refunds - ch.fees - ch.shipping);
+          const conv = ch.sessions > 0 ? (ch.orders / ch.sessions) * 100 : 0;
+          const priorConv = ch.prior.sessions > 0 ? (ch.prior.orders / ch.prior.sessions) * 100 : 0;
+          const ppDiff = conv - priorConv;
+          const excluded = state.excludedChannels.has(meta.id);
+          const retainPct = ch.gross > 0 ? (net / ch.gross) * 100 : 0;
+
+          allOrders += ch.orders;
+          allSessions += ch.sessions;
+          allPriorOrders += ch.prior.orders;
+          allPriorSessions += ch.prior.sessions;
+          allNet = round2(allNet + net);
+
+          if (!excluded) {
+            incOrders += ch.orders;
+            incSessions += ch.sessions;
+            incPriorOrders += ch.prior.orders;
+            incPriorSessions += ch.prior.sessions;
+            incGross = round2(incGross + ch.gross);
+            incNet = round2(incNet + net);
+          }
+
+          return { meta, ch, net, conv, priorConv, ppDiff, excluded, retainPct };
+        });
+
+        const canExcludeMore = rowsData.filter(r => !r.excluded).length > 1;
+
+        tbody.innerHTML = rowsData.map(r => {
+          const ppSign = r.ppDiff >= 0 ? "+" : "";
+          const ppCls = r.ppDiff >= 0 ? "delta-up" : "delta-down";
+          const isFocused = state.channel === r.meta.id;
+
+          return `
+            <tr class="${r.excluded ? "is-excluded" : ""} ${isFocused ? "is-selected" : ""}">
+              <td>
+                <span class="cell-main">${r.meta.name}</span>
+                <span class="cell-sub">${r.meta.note}</span>
+              </td>
+              <td class="num">${fmtUSD(r.ch.gross)}</td>
+              <td class="num">
+                <strong>${fmtUSD(r.net)}</strong>
+                <span class="cell-sub">${r.retainPct.toFixed(1)}% kept</span>
+              </td>
+              <td class="num">
+                ${fmtInt(r.ch.orders)}
+                <span class="cell-sub">was ${fmtInt(r.ch.prior.orders)}</span>
+              </td>
+              <td class="num">
+                ${fmtInt(r.ch.sessions)}
+                <span class="cell-sub">was ${fmtInt(r.ch.prior.sessions)}</span>
+              </td>
+              <td class="num">
+                <strong>${r.conv.toFixed(2)}%</strong>
+                <span class="cell-sub ${ppCls}">${ppSign}${r.ppDiff.toFixed(2)} pp</span>
+              </td>
+              <td class="num">
+                <button
+                  type="button"
+                  class="ghost-btn ghost-btn--small"
+                  data-toggle-exclude="${r.meta.id}"
+                  ${!r.excluded && !canExcludeMore ? "disabled" : ""}
+                >${r.excluded ? "Restore" : "Exclude"}</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const incConv = incSessions > 0 ? (incOrders / incSessions) * 100 : 0;
+        const incPriorConv = incPriorSessions > 0 ? (incPriorOrders / incPriorSessions) * 100 : 0;
+        const incPp = incConv - incPriorConv;
+        const incPpSign = incPp >= 0 ? "+" : "";
+
+        tfoot.innerHTML = `
+          <tr>
+            <td>${state.excludedChannels.size > 0 ? `Included (${4 - state.excludedChannels.size} of 4 channels)` : "All 4 channels reconciled"}</td>
+            <td class="num">${fmtUSD(incGross)}</td>
+            <td class="num">${fmtUSD(incNet)}</td>
+            <td class="num">${fmtInt(incOrders)}</td>
+            <td class="num">${fmtInt(incSessions)}</td>
+            <td class="num">
+              ${incConv.toFixed(2)}%
+              <span class="cell-sub ${incPp >= 0 ? "delta-up" : "delta-down"}">${incPpSign}${incPp.toFixed(2)} pp</span>
+            </td>
+            <td class="num">${state.excludedChannels.size > 0 ? `${state.excludedChannels.size} excluded` : "Full pop."}</td>
+          </tr>
+        `;
+
+        const allConv = allSessions > 0 ? (allOrders / allSessions) * 100 : 0;
+        const allPriorConv = allPriorSessions > 0 ? (allPriorOrders / allPriorSessions) * 100 : 0;
+        const allPp = allConv - allPriorConv;
+
+        const excludedNames = rowsData.filter(r => r.excluded).map(r => r.meta.name);
+        bannerEl.hidden = excludedNames.length === 0;
+        restoreTopBtn.hidden = excludedNames.length === 0;
+        if (excludedNames.length > 0) {
+          document.getElementById("exclusion-text").textContent =
+            `Excluded from both ${p.label} and ${p.priorLabel}: ${excludedNames.join(", ")}. Totals and rates recomputed from raw counts.`;
+        }
+
+        const findingEl = document.getElementById("channel-finding");
+        if (excludedNames.length === 0) {
+          findingEl.textContent =
+            `Weighted conversion moved from ${allPriorConv.toFixed(2)}% to ${allConv.toFixed(2)}% (${allPp >= 0 ? "+" : ""}${allPp.toFixed(2)} pp across ${fmtInt(allSessions)} visits). Exclude a fast-growing channel to test mix shift.`;
+        } else {
+          findingEl.textContent =
+            `Excluding ${excludedNames.join(" & ")} from both periods sets conversion at ${incConv.toFixed(2)}% vs ${incPriorConv.toFixed(2)}% (${incPpSign}${incPp.toFixed(2)} pp), compared with ${allPp >= 0 ? "+" : ""}${allPp.toFixed(2)} pp overall.`;
+        }
+
+        sharesEl.innerHTML = rowsData.map(r => {
+          const ratio = allNet > 0 ? Math.max(0.015, Math.min(1, r.net / allNet)) : 0;
+          const share = ratio * 100;
+          const active = state.channel === r.meta.id || (state.channel === "all" && r.meta.id === "storefront");
+          return `
+            <div class="share-item" data-active="${active}">
+              <div class="share-item-head">
+                <button type="button" class="row-select-btn share-item-name" data-focus-channel="${r.meta.id}" style="width:auto;">
+                  ${r.meta.name}
+                </button>
+                <span class="share-item-val tabular">${fmtUSD(r.net)} · ${share.toFixed(1)}%</span>
+              </div>
+              <div class="share-track" aria-hidden="true">
+                <div class="share-fill" style="transform:scaleX(${ratio.toFixed(4)})"></div>
+              </div>
+              <div class="share-item-foot tabular">
+                <span>${r.retainPct.toFixed(1)}% net retention after fees</span>
+                <span>${fmtInt(r.ch.orders)} orders</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const emailCh = p.channels.email;
+        const emailGrowth = emailCh.prior.orders > 0
+          ? ((emailCh.orders - emailCh.prior.orders) / emailCh.prior.orders) * 100
+          : 0;
+        const faireRow = rowsData.find(r => r.meta.id === "marketplace");
+        const storeRow = rowsData.find(r => r.meta.id === "storefront");
+        const insightEl = document.getElementById("rate-insight-box");
+        insightEl.innerHTML = `
+          <strong>Mix note:</strong> Email campaigns convert at ${((emailCh.orders / emailCh.sessions) * 100).toFixed(2)}% and changed ${emailGrowth >= 0 ? "+" : ""}${emailGrowth.toFixed(1)}% in order volume versus ${p.priorLabel}. Marketplace (Faire) carries a 15% commission, keeping ${faireRow.retainPct.toFixed(1)}% of gross versus ${storeRow.retainPct.toFixed(1)}% on Direct storefront.
+        `;
+
+        tbody.querySelectorAll("[data-toggle-exclude]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.toggleExclude;
+            if (state.excludedChannels.has(id)) {
+              state.excludedChannels.delete(id);
+            } else {
+              state.excludedChannels.add(id);
+            }
+            renderChannels();
+          });
+        });
+
+        sharesEl.querySelectorAll("[data-focus-channel]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.focusChannel;
+            state.channel = state.channel === id ? "all" : id;
+            state.activePointIndex = null;
+            renderAll();
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. Rendering: Band 3 (Product Catalog & Inventory Ledger)
+      ------------------------------------------------------------------- */
+      function renderProducts() {
+        const s = computeScopeSummary();
+        const allRows = computeProductRows(s);
+        const query = state.productSearch.trim().toLowerCase();
+
+        document.querySelectorAll("#category-pills [data-category]").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.category === state.category));
+        });
+
+        const filtered = allRows.filter(r => {
+          const catMatch = state.category === "all" || r.category === state.category;
+          const qMatch = !query || r.sku.toLowerCase().includes(query) || r.name.toLowerCase().includes(query);
+          return catMatch && qMatch;
+        });
+
+        filtered.sort((a, b) => {
+          if (state.productSort === "units") return b.units - a.units;
+          if (state.productSort === "refundRate") return b.refundRate - a.refundRate;
+          if (state.productSort === "stock") return a.stock - b.stock;
+          return b.net - a.net;
+        });
+
+        if (filtered.length > 0 && !filtered.some(r => r.sku === state.selectedSku)) {
+          state.selectedSku = filtered[0].sku;
+        }
+
+        const tbody = document.getElementById("product-tbody");
+        const tfoot = document.getElementById("product-tfoot");
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="empty-row">
+                No SKUs match “${escapeHtml(state.productSearch)}”.
+                <button type="button" class="ghost-btn ghost-btn--small" id="clear-prod-filter" style="margin-left:0.65rem;">Clear filters</button>
+              </td>
+            </tr>
+          `;
+          tfoot.innerHTML = "";
+          document.getElementById("clear-prod-filter").addEventListener("click", () => {
+            state.category = "all";
+            state.productSearch = "";
+            document.getElementById("product-search").value = "";
+            renderProducts();
+          });
+          renderProductInspector(null);
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(r => {
+          const selected = r.sku === state.selectedSku;
+          const marginTxt = r.marginPct === null
+            ? `<span class="status-warn">Missing</span>`
+            : `${r.marginPct.toFixed(1)}%`;
+          const refundTxt = r.refunds === 0
+            ? `<span class="status-muted">$0.00</span>`
+            : `${fmtUSD(r.refunds)}<span class="cell-sub">${r.refundRate.toFixed(1)}%</span>`;
+          const stockCls = r.stockState === "alert"
+            ? "status-alert"
+            : r.stockState === "warn"
+              ? "status-warn"
+              : "status-ok";
+
+          return `
+            <tr class="${selected ? "is-selected" : ""}">
+              <td class="claim-code">${r.sku}</td>
+              <td>
+                <button type="button" class="row-select-btn" data-select-sku="${r.sku}" aria-pressed="${selected}">
+                  <span class="cell-main">${r.name}</span>
+                  <span class="cell-sub">${r.category} · ${fmtUSD(r.price, 0)} list</span>
+                </button>
+              </td>
+              <td class="num">${fmtInt(r.units)}</td>
+              <td class="num">${fmtUSD(r.gross)}</td>
+              <td class="num">${refundTxt}</td>
+              <td class="num"><strong>${fmtUSD(r.net)}</strong></td>
+              <td class="num">${marginTxt}</td>
+              <td>
+                <span class="status-text ${stockCls}">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  ${r.stockLabel}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const sumUnits = filtered.reduce((acc, r) => acc + r.units, 0);
+        const sumGross = round2(filtered.reduce((acc, r) => acc + r.gross, 0));
+        const sumRef = round2(filtered.reduce((acc, r) => acc + r.refunds, 0));
+        const sumNet = round2(filtered.reduce((acc, r) => acc + r.net, 0));
+        const costed = filtered.filter(r => r.cogs !== null);
+        const costedNet = costed.reduce((acc, r) => acc + r.net, 0);
+        const costedCogs = costed.reduce((acc, r) => acc + r.cogs * r.units, 0);
+        const avgMargin = costedNet > 0 ? ((costedNet - costedCogs) / costedNet) * 100 : null;
+        const missingCount = filtered.length - costed.length;
+
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="2">Showing ${filtered.length} of ${allRows.length} SKUs</td>
+            <td class="num">${fmtInt(sumUnits)}</td>
+            <td class="num">${fmtUSD(sumGross)}</td>
+            <td class="num">${fmtUSD(sumRef)}</td>
+            <td class="num">${fmtUSD(sumNet)}</td>
+            <td class="num">${avgMargin !== null ? `${avgMargin.toFixed(1)}%` : "Pending"}</td>
+            <td>${missingCount ? `${missingCount} missing COGS` : "All costed"}</td>
+          </tr>
+        `;
+
+        tbody.querySelectorAll("[data-select-sku]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedSku = btn.dataset.selectSku;
+            renderProducts();
+          });
+        });
+
+        const activeProd = filtered.find(r => r.sku === state.selectedSku) || filtered[0];
+        renderProductInspector(activeProd);
+      }
+
+      function renderProductInspector(prod) {
+        const el = document.getElementById("product-inspector");
+        if (!prod) {
+          el.innerHTML = `<p class="inline-note">Select a product row to inspect unit economics, channel mix, and stock cover.</p>`;
+          return;
+        }
+
+        const sparkMax = Math.max(...prod.spark, 1);
+        const sw = 320, sh = 76;
+        const pts = prod.spark.map((v, i) => {
+          const x = 6 + (i / (prod.spark.length - 1)) * (sw - 12);
+          const y = sh - 10 - (v / sparkMax) * (sh - 22);
+          return [x, y];
+        });
+        const path = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+        const lastPt = pts[pts.length - 1];
+
+        const channelLines = Object.entries(prod.byChannel).map(([id, val]) => {
+          const meta = CHANNEL_META.find(c => c.id === id);
+          return `<li class="audit-line"><span>${meta.name}</span><strong>${fmtUSD(val)}</strong></li>`;
+        }).join("");
+
+        const cogsLine = prod.cogs === null
+          ? `<span class="status-warn">Pending #INV-884</span>`
+          : `${fmtUSD(prod.cogs, 2)} / unit`;
+        const marginLine = prod.marginPct === null
+          ? `<span class="status-warn">Missing COGS</span>`
+          : `${prod.marginPct.toFixed(1)}% gross`;
+
+        el.innerHTML = `
+          <div class="inspector-top">
+            <div>
+              <span class="inspector-code">${prod.sku} · ${prod.category}</span>
+              <h3 class="inspector-title">${prod.name}</h3>
+              <p class="inspector-sub">List ${fmtUSD(prod.price, 2)} · Realized ${fmtUSD(prod.avgRealized, 2)} net / unit</p>
+            </div>
+          </div>
+
+          <dl class="inspector-facts">
+            <div>
+              <dt>Units sold</dt>
+              <dd>${fmtInt(prod.units)} units</dd>
+            </div>
+            <div>
+              <dt>Net revenue</dt>
+              <dd>${fmtUSD(prod.net)}</dd>
+            </div>
+            <div>
+              <dt>Landed COGS</dt>
+              <dd>${cogsLine}</dd>
+            </div>
+            <div>
+              <dt>Margin</dt>
+              <dd>${marginLine}</dd>
+            </div>
+          </dl>
+
+          <div>
+            <div class="mini-spark-head tabular">
+              <span>Unit velocity (recent cadence)</span>
+              <strong>Peak ${Math.max(...prod.spark)} / day</strong>
+            </div>
+            <svg viewBox="0 0 ${sw} ${sh}" style="width:100%;height:auto;display:block;" role="img" aria-label="Unit sales sparkline for ${prod.name}">
+              <line x1="6" y1="${sh - 10}" x2="${sw - 6}" y2="${sh - 10}" stroke="var(--line)" stroke-width="1"/>
+              <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="${lastPt[0].toFixed(1)}" cy="${lastPt[1].toFixed(1)}" r="4" fill="var(--accent)"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="mini-spark-head">
+              <span>Net by active channel</span>
+              <span>USD</span>
+            </div>
+            <ul class="audit-lines" data-list>${channelLines}</ul>
+          </div>
+
+          <div>
+            <div class="mini-spark-head"><span>Returns &amp; stock note</span></div>
+            <p class="inline-note"><strong>Returns:</strong> ${prod.returnReason}${prod.pendingReturns > 0 ? ` (${prod.pendingReturns} open inspections)` : ""}.</p>
+            <p class="inline-note" style="margin-top:0.35rem;"><strong>Warehouse:</strong> ${prod.restockNote}.</p>
+          </div>
+        `;
+      }
+
+      /* -------------------------------------------------------------------
+         7. Rendering: Band 4 (Recent Orders & Settlement Audit)
+      ------------------------------------------------------------------- */
+      function calcOrderNumbers(order) {
+        const gross = round2(order.items.reduce((s, it) => s + it.qty * it.unitPrice, 0));
+        const refunded = order.refundedAmount || 0;
+        const net = round2(gross - order.promo - refunded - order.fee - order.shippingCost);
+        return { gross, refunded, net };
+      }
+
+      function renderOrders() {
+        document.querySelectorAll("#order-status-pills [data-order-status]").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.orderStatus === state.orderStatus));
+        });
+
+        const filtered = state.orders.filter(o => {
+          const chOk = state.channel === "all" || o.channel === state.channel;
+          const stOk = state.orderStatus === "all" || o.status === state.orderStatus;
+          return chOk && stOk;
+        });
+
+        document.getElementById("orders-count-note").textContent =
+          `Showing ${filtered.length} of ${state.orders.length} recent orders`;
+
+        if (filtered.length > 0 && !filtered.some(o => o.id === state.selectedOrderId)) {
+          state.selectedOrderId = filtered[0].id;
+        }
+
+        const tbody = document.getElementById("orders-tbody");
+        const tfoot = document.getElementById("orders-tfoot");
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="empty-row">No orders match the current channel and status filters.</td></tr>`;
+          tfoot.innerHTML = "";
+          renderOrderInspector(null);
+          return;
+        }
+
+        let sumGross = 0;
+        let sumNet = 0;
+
+        tbody.innerHTML = filtered.map(o => {
+          const calc = calcOrderNumbers(o);
+          sumGross = round2(sumGross + calc.gross);
+          sumNet = round2(sumNet + calc.net);
+
+          const chName = CHANNEL_META.find(c => c.id === o.channel)?.short || o.channel;
+          const selected = o.id === state.selectedOrderId;
+          const stCls = o.status === "Settled"
+            ? "status-ok"
+            : o.status === "Pending capture"
+              ? "status-warn"
+              : o.status === "Flagged review"
+                ? "status-alert"
+                : "status-muted";
+
+          return `
+            <tr class="${selected ? "is-selected" : ""}">
+              <td>
+                <button type="button" class="row-select-btn" data-select-order="${o.id}" aria-pressed="${selected}">
+                  <span class="cell-main">${o.id}</span>
+                </button>
+              </td>
+              <td style="white-space:nowrap;color:var(--ink-2)">${o.placed}</td>
+              <td>
+                <span class="cell-main">${o.customer}</span>
+                <span class="cell-sub">${o.location}</span>
+              </td>
+              <td>${chName}</td>
+              <td>
+                <span class="status-text ${stCls}">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  ${o.status}
+                </span>
+              </td>
+              <td class="num">${fmtUSD(calc.gross)}</td>
+              <td class="num ${calc.net < 0 ? "delta-down" : ""}"><strong>${fmtUSD(calc.net)}</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="5">Visible orders subtotal (${filtered.length} orders)</td>
+            <td class="num">${fmtUSD(sumGross)}</td>
+            <td class="num">${fmtUSD(sumNet)}</td>
+          </tr>
+        `;
+
+        tbody.querySelectorAll("[data-select-order]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedOrderId = btn.dataset.selectOrder;
+            state.orderActionMsg = "";
+            renderOrders();
+          });
+        });
+
+        const activeOrder = filtered.find(o => o.id === state.selectedOrderId) || filtered[0];
+        renderOrderInspector(activeOrder);
+      }
+
+      function renderOrderInspector(order) {
+        const el = document.getElementById("order-inspector");
+        if (!order) {
+          el.innerHTML = `<p class="inline-note">Select an order row to review line items, payment fees, and capture options.</p>`;
+          return;
+        }
+
+        const calc = calcOrderNumbers(order);
+        const chName = CHANNEL_META.find(c => c.id === order.channel)?.name || order.channel;
+        const canCapture = order.status === "Pending capture" || order.status === "Flagged review";
+        const canUndo = state.lastOrderActionUndo && state.lastOrderActionUndo.orderId === order.id;
+
+        const itemsHtml = order.items.map(it => `
+          <li class="audit-line">
+            <span>${it.qty} × ${it.name} <span class="claim-code">(${it.sku})</span></span>
+            <strong>${fmtUSD(it.qty * it.unitPrice)}</strong>
+          </li>
+        `).join("");
+
+        el.innerHTML = `
+          <div class="inspector-top">
+            <div>
+              <span class="inspector-code">${order.id} · ${order.status}</span>
+              <h3 class="inspector-title">${order.customer}</h3>
+              <p class="inspector-sub">${order.location} · ${chName} · ${order.payment}</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="mini-spark-head"><span>Items ordered</span><span>Subtotal</span></div>
+            <ul class="audit-lines" data-list>${itemsHtml}</ul>
+          </div>
+
+          <div style="padding:0.9rem 1rem;border-radius:var(--radius-md);background:var(--surface-2);">
+            <ul class="audit-lines" data-list>
+              <li class="audit-line"><span>Gross subtotal</span><span>${fmtUSD(calc.gross)}</span></li>
+              <li class="audit-line"><span>Promo discount</span><span>${order.promo > 0 ? "−" + fmtUSD(order.promo) : "$0.00"}</span></li>
+              ${calc.refunded > 0 ? `<li class="audit-line delta-down"><span>Refund issued</span><span>−${fmtUSD(calc.refunded)}</span></li>` : ""}
+              <li class="audit-line"><span>Processing / channel fee</span><span>−${fmtUSD(order.fee)}</span></li>
+              <li class="audit-line"><span>Shipping label cost</span><span>−${fmtUSD(order.shippingCost)}</span></li>
+              <li class="audit-line audit-line--net"><span>Net settlement</span><span class="${calc.net < 0 ? "delta-down" : ""}">${fmtUSD(calc.net)}</span></li>
+            </ul>
+          </div>
+
+          <p class="inline-note">${order.note}</p>
+
+          <div class="inspector-actions">
+            ${canCapture ? `<button type="button" class="primary-inline-btn" id="btn-capture-order">Approve and capture ${fmtUSD(calc.net)}</button>` : ""}
+            ${canUndo ? `<button type="button" class="ghost-btn" id="btn-undo-order">Undo capture</button>` : ""}
+            <button type="button" class="ghost-btn" id="btn-copy-order">Copy audit summary</button>
+          </div>
+          <p class="inline-note" id="order-action-msg" aria-live="polite">${escapeHtml(state.orderActionMsg)}</p>
+        `;
+
+        const captureBtn = document.getElementById("btn-capture-order");
+        if (captureBtn) {
+          captureBtn.addEventListener("click", () => {
+            state.lastOrderActionUndo = {
+              orderId: order.id,
+              prevStatus: order.status,
+              prevNote: order.note,
+              delta: calc.net
+            };
+            order.status = "Settled";
+            order.note = `Approved and captured Dec 27. Added ${fmtUSD(calc.net)} to cleared payout pool.`;
+            state.pendingDelta = round2(state.pendingDelta - calc.net);
+            state.clearedPool = round2(state.clearedPool + calc.net);
+            state.orderActionMsg = `Captured ${order.id}. Pending reduced by ${fmtUSD(calc.net)} and added to cleared pool.`;
+            renderAll();
+          });
+        }
+
+        const undoOrderBtn = document.getElementById("btn-undo-order");
+        if (undoOrderBtn && state.lastOrderActionUndo) {
+          undoOrderBtn.addEventListener("click", () => {
+            const snap = state.lastOrderActionUndo;
+            order.status = snap.prevStatus;
+            order.note = snap.prevNote;
+            state.pendingDelta = round2(state.pendingDelta + snap.delta);
+            state.clearedPool = Math.max(0, round2(state.clearedPool - snap.delta));
+            state.lastOrderActionUndo = null;
+            state.orderActionMsg = `Reversed capture on ${order.id} and restored pending balance.`;
+            renderAll();
+          });
+        }
+
+        const copyBtn = document.getElementById("btn-copy-order");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            const summaryText = `${order.id} | ${order.customer} (${order.location}) | ${chName} | ${order.status} | Gross ${fmtUSD(calc.gross)} | Net ${fmtUSD(calc.net)}`;
+            const msgEl = document.getElementById("order-action-msg");
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(summaryText);
+                state.orderActionMsg = "Copied plain-text order summary to clipboard.";
+              } else {
+                state.orderActionMsg = `Summary ready: ${summaryText}`;
+              }
+            } catch {
+              state.orderActionMsg = `Clipboard unavailable. Summary: ${summaryText}`;
+            }
+            if (msgEl) msgEl.textContent = state.orderActionMsg;
+          });
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+
+      function renderAll() {
+        renderReconciliation();
+        renderChannels();
+        renderProducts();
+        renderOrders();
+      }
+
+      /* -------------------------------------------------------------------
+         8. Event Wiring & Theme Synchronization
+      ------------------------------------------------------------------- */
+      function syncThemeButton() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const btn = document.getElementById("theme-toggle");
+        const lbl = document.getElementById("theme-toggle-label");
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+        lbl.textContent = isDark ? "Light" : "Dark";
+      }
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+        syncThemeButton();
+      });
+
+      new MutationObserver(syncThemeButton).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+      syncThemeButton();
+
+      document.querySelectorAll("[data-period]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.period = btn.dataset.period;
+          state.activePointIndex = null;
+          renderAll();
+        });
+      });
+
+      document.getElementById("channel-select").addEventListener("change", (e) => {
+        state.channel = e.target.value;
+        state.activePointIndex = null;
+        renderAll();
+      });
+
+      document.getElementById("reset-scope").addEventListener("click", () => {
+        state.period = "mtd";
+        state.channel = "all";
+        state.activePointIndex = null;
+        renderAll();
+      });
+
+      document.querySelectorAll("[data-chart-metric]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.chartMetric = btn.dataset.chartMetric;
+          renderReconciliation();
+        });
+      });
+
+      document.getElementById("commit-transfer").addEventListener("click", () => {
+        const evalRes = evaluateTransfer();
+        if (!evalRes.canCommit) return;
+
+        state.lastCommitSnapshot = {
+          clearedPool: state.clearedPool,
+          escrowFunded: state.escrowFunded,
+          accounts: state.accounts.map(a => ({ ...a })),
+          alloc: { ...state.draftAlloc }
+        };
+
+        state.accounts.forEach(acc => {
+          acc.balance = round2(acc.balance + (Number(state.draftAlloc[acc.id]) || 0));
+        });
+        if ((Number(state.draftAlloc["ACC-2270"]) || 0) >= 4500) {
+          state.escrowFunded = true;
+        }
+        state.clearedPool = evalRes.remaining;
+
+        const nextAlloc = {};
+        state.accounts.forEach(acc => { nextAlloc[acc.id] = 0; });
+        state.draftAlloc = nextAlloc;
+        state.lastValidAlloc = { ...nextAlloc };
+        state.transferCommittedMsg = `Scheduled batch #PY-1227 (${fmtUSD(evalRes.totalAllocated)}). Remaining pool: ${fmtUSD(state.clearedPool)}.`;
+        document.getElementById("transfer-feedback").textContent = "Batch #PY-1227 queued for next ACH window.";
+
+        renderTransferWorkspace();
+      });
+
+      document.getElementById("cancel-transfer").addEventListener("click", () => {
+        state.draftAlloc = { ...state.lastValidAlloc };
+        document.getElementById("transfer-feedback").textContent = "Restored last valid allocation.";
+        renderTransferWorkspace();
+      });
+
+      document.getElementById("balance-transfer").addEventListener("click", () => {
+        const evalRes = evaluateTransfer();
+        const curChecking = Number(state.draftAlloc["ACC-4812"]) || 0;
+        const target = Math.max(0, round2(curChecking + evalRes.remaining));
+        state.draftAlloc["ACC-4812"] = target;
+        state.transferCommittedMsg = "";
+        renderTransferWorkspace();
+      });
+
+      document.getElementById("undo-transfer").addEventListener("click", () => {
+        if (!state.lastCommitSnapshot) return;
+        state.clearedPool = state.lastCommitSnapshot.clearedPool;
+        state.escrowFunded = state.lastCommitSnapshot.escrowFunded;
+        state.accounts = state.lastCommitSnapshot.accounts.map(a => ({ ...a }));
+        state.draftAlloc = { ...state.lastCommitSnapshot.alloc };
+        state.lastValidAlloc = { ...state.lastCommitSnapshot.alloc };
+        state.lastCommitSnapshot = null;
+        state.transferCommittedMsg = "";
+        document.getElementById("transfer-feedback").textContent = "Reversed batch #PY-1227 and restored cleared balances.";
+        renderTransferWorkspace();
+      });
+
+      const restoreAllChannels = () => {
+        state.excludedChannels.clear();
+        renderChannels();
+      };
+      document.getElementById("restore-channels").addEventListener("click", restoreAllChannels);
+      document.getElementById("banner-restore-channels").addEventListener("click", restoreAllChannels);
+
+      document.querySelectorAll("#category-pills [data-category]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.category;
+          renderProducts();
+        });
+      });
+
+      document.getElementById("product-search").addEventListener("input", (e) => {
+        state.productSearch = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById("product-sort").addEventListener("change", (e) => {
+        state.productSort = e.target.value;
+        renderProducts();
+      });
+
+      document.querySelectorAll("#order-status-pills [data-order-status]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.orderStatus = btn.dataset.orderStatus;
+          state.orderActionMsg = "";
+          renderOrders();
+        });
+      });
+
+      const navLinks = Array.from(document.querySelectorAll(".top-nav a"));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && sections.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              navLinks.forEach(a => {
+                if (a.getAttribute("href") === `#${entry.target.id}`) {
+                  a.setAttribute("aria-current", "location");
+                } else {
+                  a.removeAttribute("aria-current");
+                }
+              });
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px" });
+        sections.forEach(sec => io.observe(sec));
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
