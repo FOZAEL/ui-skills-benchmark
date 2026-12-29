@@ -1,7 +1,7 @@
 import { db } from "./db";
 import { rateSkills } from "./rating";
 import { median, parseUsage, type Usage } from "./usage";
-import { slot, type Board, type Model, type Output, type PageType, type Shot, type Skill, type SkillFile } from "./types";
+import { slot, type Board, type Logo, type Model, type Output, type PageType, type Shot, type Skill, type SkillFile } from "./types";
 
 const all = <T>(sql: string, ...args: unknown[]) => db().prepare(sql).all(...args) as T[];
 const one = <T>(sql: string, ...args: unknown[]) => db().prepare(sql).get(...args) as T | undefined;
@@ -26,6 +26,8 @@ export function filesOf(s: Skill): SkillFile[] {
   }
 }
 
+export const logoOf = (s: { author: string; repo_url: string }): Logo | undefined => (s.author === "Anthropic" ? "anthropic" : s.repo_url.startsWith("https://github.com/") ? "github" : undefined);
+
 /** Skills, models, page types and every page on show, in the order the tables use. */
 export function board(): Board {
   const skills = testedSkills(), models = activeModels(), types = activeTypes(), base = skills.find((s) => s.baseline);
@@ -38,7 +40,7 @@ export function board(): Board {
   }
   const items = skills.map((x) => {
     const r = rated.get(x.id);
-    return { slug: x.slug, name: x.name, author: x.author, baseline: !!x.baseline, votes: r?.votes ?? 0, lift: r?.rating != null && !x.baseline ? r.rating - 1000 : null };
+    return { slug: x.slug, name: x.name, author: x.author, logo: logoOf(x), baseline: !!x.baseline, votes: r?.votes ?? 0, lift: r?.rating != null && !x.baseline ? r.rating - 1000 : null };
   });
   // Best lift first, then the order set in the admin page, with "no skill" last.
   items.sort((a, b) => Number(a.baseline) - Number(b.baseline) || (b.lift ?? -1e9) - (a.lift ?? -1e9));
@@ -49,6 +51,9 @@ export function board(): Board {
     shots,
   };
 }
+
+/** The first page made with a skill, looking through the models in the order of the tables. */
+export const shotOf = (b: Board, skill: string, types = b.types) => types.flatMap((t) => b.models.map((m) => b.shots[slot(skill, m.slug, t.slug)])).find(Boolean);
 
 /** Finds the page to lead with: one that exists both with a skill and without. */
 export function featured(b: Board): { skill: string; model: string; type: string } | null {

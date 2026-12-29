@@ -11,8 +11,8 @@ export type Reveal = { a: Side; b: Side; waits: boolean };
 
 const pick = <T>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
-/** Chooses two pages for the same prompt that differ in one thing only: the skill or the model. */
-export function nextPair(voter: string): Next {
+/** Chooses two pages for the same prompt that differ in one thing only: the skill or the model. A skipped pair can come back, but not as the very next one. */
+export function nextPair(voter: string, skipped = ""): Next {
   if (setting("voting") !== "open") return { state: "closed" };
   const round = roundOf(voter), waiting = round.ask === "required" && !round.as ? round.done : 0;
   if (waiting >= round.size) return { state: "submit", round };
@@ -34,7 +34,8 @@ export function nextPair(voter: string): Next {
     }
   if (!possible) return { state: "empty" };
   // Skills are the point of the site, so most pairs compare two skills on one model.
-  const pool = bySkill.length && (!byModel.length || Math.random() < 0.75) ? bySkill : byModel;
+  const all = bySkill.length && (!byModel.length || Math.random() < 0.75) ? bySkill : byModel, last = skipped ? pairById(skipped) : undefined;
+  const fresh = last ? all.filter(([a, b]) => [a.id, b.id].sort().join() !== [last.a_id, last.b_id].sort().join()) : all, pool = fresh.length ? fresh : all;
   if (!pool.length) return waiting ? { state: "submit", round: { ...round, size: waiting } } : { state: "done" };
   // Of a few random pairs, take the one judged least so far, so votes spread evenly.
   const use = ([a, b]: [Output, Output]) => (uses.get(a.id) ?? 0) + (uses.get(b.id) ?? 0);

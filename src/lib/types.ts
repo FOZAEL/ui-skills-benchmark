@@ -17,10 +17,17 @@ export type Output = {
 export type Shot = { id: string; thumbs: boolean; use?: Usage };
 export type SkillFile = { name: string; what: string; size: string };
 
-export type BoardSkill = { slug: string; name: string; author: string; baseline: boolean; lift: number | null; votes: number };
+/** Whose mark stands next to a skill's author. */
+export type Logo = "anthropic" | "github";
+export type BoardSkill = { slug: string; name: string; author: string; logo?: Logo; baseline: boolean; lift: number | null; votes: number };
 export type BoardModel = { slug: string; name: string; maker: string };
 export type BoardType = { slug: string; name: string; prompt: string };
 /** Everything the tables need. shots is keyed by "skill/model/type" slugs. */
 export type Board = { skills: BoardSkill[]; models: BoardModel[]; types: BoardType[]; shots: Record<string, Shot> };
 export const slot = (skill: string, model: string, type: string) => `${skill}/${model}/${type}`;
+const COUNTS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+/** Small counts read better as words inside a sentence. */
+export const words = (n: number) => COUNTS[n] ?? n.toLocaleString("en-US");
+export const plural = (n: number, one: string, more = `${one}s`) => `${words(n)} ${n === 1 ? one : more}`;
+export const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
 export const signed = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `\u2212${-v}` : "0");

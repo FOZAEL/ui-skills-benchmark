@@ -13,7 +13,8 @@ const { chromium } = (() => { try { return createRequire(import.meta.url)("playw
 const [base, zip] = process.argv.slice(2), browser = await chromium.launch(), errors = [];
 const open = async (path, opts = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, baseURL: base, acceptDownloads: true, ...opts }), page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
+  // A few tested pages use heavy effects and paint slowly on a machine without a graphics card.
+  page.setDefaultTimeout(25000);
   page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
   // "Blocked autofocusing" is the browser refusing focus to a locked-in tested page, which is what we want.
   page.on("console", (m) => { if (m.type() === "error" && !/status of (4\d\d)|^Blocked autofocusing/.test(m.text())) errors.push(`${page.url()}: ${m.text()}`); });
@@ -27,49 +28,66 @@ const check = async (name, run) => {
   try { await run(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${String(e.message).split("\n").slice(0, 6).join("\n     ")}`); }
 };
 
-await check("the switch turns the whole site dark and is remembered", async () => {
-  const p = await open("/");
-  await btn(p, "Dark").first().click();
-  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
-  assert.equal(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(13, 15, 19)");
-  await p.goto("/skills");
-  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
+const ready = (p) => p.getByRole("heading", { name: "Output A" }).waitFor();
+await check("the theme button turns the whole site dark and is remembered", async () => {
+  const p = await open("/"), dark = async () => { assert.equal(await p.locator("html").getAttribute("data-theme"), "dark"); assert.equal(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(16, 16, 16)"); };
+  await btn(p, "Switch to dark mode").click();
+  await dark();
+  for (const path of ["/skills", "/compare", "/ranking", "/vote"]) { await p.goto(path); await dark(); }
+  await btn(p, "Switch to light mode").click();
+  await p.goto("/");
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "light");
+  await p.locator("#stage").getByRole("button", { name: "Dark", exact: true }).click();
+  await dark();
 });
-await check("a result opens under its row, slides and closes", async () => {
-  const p = await open("/"), cell = p.locator("button.cell").first();
-  await cell.click();
-  assert.equal(await cell.getAttribute("aria-expanded"), "true");
-  await p.locator(".detail h3").waitFor();
-  if (await cell.locator("xpath=..").locator(".use").count()) assert.match(await p.locator(".detail .use-table tbody tr").first().textContent(), /^Time.*\d s/);
-  const slider = p.locator(".detail input[type=range]");
-  if (await slider.count()) { await slider.focus(); await p.keyboard.press("End"); assert.equal(await slider.inputValue(), "100"); }
-  await p.locator(".detail").getByRole("button", { name: "Close" }).click();
-  assert.equal(await p.locator(".detail").count(), 0);
+await check("the menu at the bottom leads everywhere", async () => {
+  const p = await open("/"), dock = p.locator("nav.dock");
+  for (const [name, path] of [["Skills", "/skills"], ["Compare", "/compare"], ["Ranking", "/ranking"], [/^Vote/, "/vote"]]) {
+    await dock.getByRole("link", { name }).click();
+    await p.waitForURL(`**${path}`);
+    assert.equal(await dock.locator('[aria-current="page"]').getAttribute("href"), path);
+  }
 });
-await check("the header search finds skills", async () => {
-  const p = await open("/");
-  await p.locator("header input[name=q]").fill("anthropic");
-  await p.keyboard.press("Enter");
-  await p.waitForURL("**/skills?q=anthropic");
-  assert.equal(await p.locator(".tile").count(), 1);
-  await p.getByLabel("Search skills by name, author or purpose").fill("zzz");
+await check("home compares two skills with a slider, and either side can change", async () => {
+  const p = await open("/"), stage = p.locator("#stage"), caps = () => stage.locator(".caps b").allTextContents(), picks = stage.locator(".pick");
+  const [left, right] = await caps(), slider = stage.locator("input[type=range]");
+  if (await slider.count()) { await slider.focus(); await p.keyboard.press("End"); assert.equal(await slider.inputValue(), "100"); await p.keyboard.press("Home"); assert.equal(await slider.inputValue(), "0"); }
+  if (await picks.count() < 3) return;
+  await picks.filter({ hasText: right }).click();
+  assert.deepEqual(await caps(), [right, left], "picking the skill on the other side swaps them");
+  await stage.locator(".slots button").nth(1).click();
+  const names = await picks.locator("b").allTextContents(), third = names.find((n) => n !== left && n !== right);
+  await picks.filter({ hasText: third }).click();
+  assert.deepEqual(await caps(), [right, third]);
+  await p.locator(".wall a.cell").last().click();
+  assert.equal((await caps())[0], names.at(-1));
+  assert.ok(await stage.evaluate((x) => Math.abs(x.getBoundingClientRect().top) < 40), "a page picked below opens in view");
+  assert.equal(await stage.locator('.tabs [aria-pressed="true"]').textContent(), await p.locator(".wall-head span").last().textContent());
+});
+await check("search finds skills", async () => {
+  const p = await open("/skills?q=anthropic"), found = p.locator(".list article");
+  assert.equal(await found.count(), 1);
+  await p.getByLabel("Search").fill("zzz");
   await p.getByText("No skill matches that search").waitFor();
+  await p.getByLabel("Search").fill("");
+  assert.ok(await found.count() > 1);
 });
-await check("a skill page shows its table and safety check", async () => {
-  const p = await open("/skills");
-  await p.locator(".tile").first().click();
-  await p.getByRole("heading", { name: "Page types by AI model" }).waitFor();
-  await p.getByRole("heading", { name: "Safety check" }).waitFor();
-  await btn(p, "Without it").click();
-  assert.equal(await btn(p, "Without it").getAttribute("aria-pressed"), "true");
+await check("a skill page shows its pages and safety check", async () => {
+  const p = await open("/skills"), name = await p.locator(".list article h2").first().textContent();
+  await p.locator(".list article h2 a").first().click();
+  await p.getByRole("heading", { name: "Every page it made" }).waitFor();
+  await p.getByRole("heading", { name: "Safety check: passed" }).waitFor();
+  await p.locator(".by-type a.cell").first().click();
+  await p.waitForURL(/\/compare\?type=/);
+  assert.ok((await p.locator(".cap h2").first().textContent()).startsWith(`${name} on `));
 });
 await check("compare keeps its choice in the address", async () => {
-  const p = await open("/compare"), cells = p.locator("button.cell"), n = await cells.count();
+  const p = await open("/compare"), cells = p.locator("button.cell"), n = await cells.count(), names = () => p.locator(".cap h2").allTextContents();
   await cells.nth(n - 1).click();
   assert.match(p.url(), /type=.+&a=.+&b=.+/);
-  const names = await p.locator(".duo h2").allTextContents();
+  const before = await names();
   await p.reload();
-  assert.deepEqual(await p.locator(".duo h2").allTextContents(), names);
+  assert.deepEqual(await names(), before);
   await btn(p, "Enlarge").first().click();
   await p.locator("dialog[open] iframe").waitFor();
   await p.keyboard.press("Escape");
@@ -77,41 +95,63 @@ await check("compare keeps its choice in the address", async () => {
 });
 await check("voting hides names, then reveals them, and takes one vote a pair", async () => {
   const p = await open("/vote");
-  await p.getByRole("heading", { name: "Output A" }).waitFor();
-  const frames = await p.locator(".duo iframe").evaluateAll((f) => f.map((x) => x.getAttribute("src")));
-  assert.ok(frames.every((s) => /^\/pair\/[\w-]+\/[ab]\?theme=light$/.test(s)), frames.join());
+  await ready(p);
+  const frames = await p.locator(".outs iframe").evaluateAll((f) => f.map((x) => x.getAttribute("src")));
+  assert.ok(frames.length === 2 && frames.every((s) => /^\/pair\/[\w-]+\/[ab]\?theme=light$/.test(s)), frames.join());
   const sent = p.waitForRequest("**/api/vote");
-  assert.equal(await p.locator(".use-line").count(), 0, "time and tokens would give the names away");
+  assert.equal(await p.locator(".told").count(), 0, "names, time and tokens stay hidden before the vote");
   await btn(p, "A is better").click();
   const req = await sent;
   await p.getByText("Vote saved.").waitFor();
   await btn(p, "Finish early").waitFor();
-  assert.match(await p.locator(".duo h2").first().textContent(), / on .+, your pick/);
-  assert.match(await p.locator(".use-line").first().textContent(), /^Made in .+ tokens$|not recorded/);
+  assert.match(await p.locator(".told h3").first().textContent(), / on ./);
+  assert.deepEqual(await p.locator(".told .yours").allTextContents(), ["Your pick", ""]);
+  assert.match(await p.locator(".told .num").first().textContent(), /^Made in .+ tokens$|not recorded/);
   const again = await p.request.post("/api/vote", { data: req.postDataJSON() });
   assert.equal(again.status(), 409);
   await btn(p, "Next pair").click();
-  await p.getByRole("heading", { name: "Output A" }).waitFor();
+  await p.locator(".votes").waitFor();
+  assert.equal(await p.locator(".told").count(), 0);
+});
+await check("keys 1 to 4 vote, also in the large view, and a pair can be skipped", async () => {
+  const p = await open("/vote"), src = () => p.locator(".outs iframe").first().getAttribute("src");
+  await ready(p);
+  const first = await src();
+  await btn(p, "Skip this pair").click();
+  await p.waitForFunction((s) => { const f = document.querySelector(".outs iframe"); return f && f.getAttribute("src") !== s; }, first);
+  await p.getByText("Pair 1 of").waitFor();
+  for (const [key, choice] of [["2", "b"], ["3", "tie"], ["4", "bad"], ["1", "a"]]) {
+    await p.locator(".votes").waitFor();
+    const now = await src();
+    if (key === "1") { await btn(p, "Enlarge").first().click(); await p.locator("dialog[open]").waitFor(); await p.keyboard.press("b"); await p.locator('dialog [aria-pressed="true"]', { hasText: "Output B" }).waitFor(); }
+    const sent = p.waitForRequest("**/api/vote");
+    await p.keyboard.press(key);
+    assert.equal((await sent).postDataJSON().choice, choice);
+    await p.getByText("Vote saved.").waitFor();
+    assert.equal(await p.locator("dialog").count(), 0);
+    await btn(p, "Next pair").click();
+    await p.waitForFunction((s) => { const f = document.querySelector(".outs iframe"); return f && f.getAttribute("src") !== s; }, now);
+  }
 });
 await check("votes from other sites or for other people's pairs are refused", async () => {
   const p = await open("/vote");
-  await p.getByRole("heading", { name: "Output A" }).waitFor();
-  const id = (await p.locator(".duo iframe").first().getAttribute("src")).split("/")[2], q = await open("/ranking");
+  await ready(p);
+  const id = (await p.locator(".outs iframe").first().getAttribute("src")).split("/")[2], q = await open("/ranking");
   assert.equal((await q.request.post("/api/vote", { data: { pair: id, choice: "a", mode: "light" } })).status(), 409);
   assert.equal((await q.request.post("/api/pair", { headers: { "Sec-Fetch-Site": "cross-site" } })).status(), 403);
 });
 await check("tested pages are locked in and only open inside the site", async () => {
-  const p = await open("/compare"), src = await p.locator(".duo iframe").first().getAttribute("src"), r = await p.request.get(src);
+  const p = await open("/compare"), src = await p.locator(".outs iframe").first().getAttribute("src"), r = await p.request.get(src);
   assert.match(r.headers()["content-security-policy"], /^sandbox allow-scripts; default-src 'none'/);
   await p.goto(src);
   assert.ok(new URL(p.url()).pathname === "/compare");
 });
 await check("ranking filters live in the address", async () => {
-  const p = await open("/ranking");
-  await p.getByRole("link", { name: "AI models" }).click();
-  await p.waitForURL("**/ranking?by=models");
+  const p = await open("/ranking?by=models");
   await p.getByLabel("Page type").selectOption({ index: 1 });
   await p.waitForURL("**type=*");
+  await p.getByRole("link", { name: "Skills", exact: true }).first().click();
+  await p.waitForURL((u) => !u.search.includes("by=models") && u.search.includes("type="));
   await p.getByRole("link", { name: "Dark", exact: true }).click();
   await p.waitForURL("**mode=dark*");
 });
@@ -177,7 +217,7 @@ await check("admin can add, use and delete a skill", async () => {
   await btn(p, "Upload page").click();
   await p.getByText("The page was added.").waitFor();
   const slot = p.locator(".slot").first();
-  assert.match(await slot.locator(".use").textContent(), /1m 15s.*1\.2M/);
+  assert.match(await slot.locator(".use").textContent(), /1 min 15 s.*1\.2M/);
   await slot.getByText("Hide").click();
   await slot.getByText("Hidden").waitFor();
   const src = await slot.locator("iframe").getAttribute("src"), out = await open("/");
@@ -201,7 +241,7 @@ await check("admin can add and delete a page type and a model", async () => {
     await btn(p, label).click();
     const made = p.getByRole("region", { name: tag });
     await made.waitFor();
-    const site = await open("/");
+    const site = await open("/compare");
     await site.getByText(tag, { exact: true }).first().waitFor();
     await made.getByRole("button", { name: "Delete" }).click();
     await made.getByRole("button", { name: "Delete it with all its pages?" }).click();

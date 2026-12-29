@@ -21,8 +21,14 @@ export function ModeSwitch() {
   const { mode, set } = useMode();
   return (
     <div className="seg" role="group" aria-label="Show pages in">
-      <button type="button" aria-pressed={mode === "light"} onClick={() => set("light")}><Sun />Light</button>
-      <button type="button" aria-pressed={mode === "dark"} onClick={() => set("dark")}><Moon />Dark</button>
+      <button type="button" aria-pressed={mode === "light"} onClick={() => set("light")}>Light</button>
+      <button type="button" aria-pressed={mode === "dark"} onClick={() => set("dark")}>Dark</button>
     </div>
   );
+}
+
+/** The same switch as one button, for the header. */
+export function ModeButton() {
+  const { mode, set } = useMode(), other = mode === "dark" ? "light" : "dark";
+  return <button type="button" className="mode" aria-label={`Switch to ${other} mode`} onClick={() => set(other)}>{mode === "dark" ? <Sun /> : <Moon />}</button>;
 }

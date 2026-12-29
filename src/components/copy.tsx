@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { Copy } from "./icons";
 
 export function CopyButton({ text }: { text: string }) {
   const [label, setLabel] = useState("Copy");
@@ -9,5 +8,5 @@ export function CopyButton({ text }: { text: string }) {
     setLabel(ok ? "Copied" : "Select and copy");
     setTimeout(() => setLabel("Copy"), 2500);
   };
-  return <button type="button" className="btn small" onClick={copy}><Copy /><span aria-live="polite">{label}</span></button>;
+  return <button type="button" onClick={copy}><span aria-live="polite">{label}</span></button>;
 }
